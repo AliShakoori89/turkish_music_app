@@ -47,9 +47,13 @@ class ApiBaseHelper {
 
     try {
 
+      print("url                   "+url);
+      print("query                   "+query);
       final Uri address =
       Uri(host: baseUrl, scheme: "https", query: query, path: url);
       //https://api.turkishmusicapi.ir/api/User/FirstStepLogin
+
+      print("address                   "+address.toString());
       Map<String, String> headers;
 
       headers = {

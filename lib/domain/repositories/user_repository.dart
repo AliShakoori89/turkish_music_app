@@ -13,7 +13,12 @@ class UserRepository {
     var body = jsonEncode({
       'email': email});
 
+    print("body                "+body);
+
     final response = await api.post("/api/User/registerPublic",body);
+
+    print("response                "+response.statusCode);
+
     if (response.statusCode == 200) {
       return 'sent';
     }
@@ -34,6 +39,7 @@ class UserRepository {
 
     var body = jsonEncode({'email': email, "verificationToken": apiKey});
     final response = await api.post("/api/User/FirstStepLogin", body);
+
     var responseData = jsonDecode(response.body);
     print("Response message: ${responseData['message']}");
 
@@ -57,8 +63,6 @@ class UserRepository {
     var body = jsonEncode({'email': email, "verificationToken": apiKey});
     final response = await api.post("/api/User/FirstStepLogin", body);
     var responseData = jsonDecode(response.body);
-    print("Response message: ${responseData['message']}");
-
     return responseData['message'];
   }
 

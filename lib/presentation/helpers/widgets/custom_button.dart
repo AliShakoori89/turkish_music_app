@@ -82,7 +82,7 @@ class _CustomButtonState extends State<CustomButton> {
 
                   if(userExist != "رکورد با مشخصات وارد شده یافت نشد"){
 
-                    loginUserBloc.add(FirstLoginEvent(email: widget.emailController.text));
+                    // loginUserBloc.add(FirstLoginEvent(email: widget.emailController.text));
 
                     showDialog(
                       context: context,
@@ -91,93 +91,116 @@ class _CustomButtonState extends State<CustomButton> {
                         return AlertDialog(
                           title: Container(
                             width: size.width / 1.1,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text('Enter Code : '),
-                                    IconButton(
-                                        onPressed: () => Navigator.pop(context),
-                                        icon: Icon(Icons.close))
-                                  ],
-                                ),
-                                Text("Please wait for the code by email ...",
-                                  style: TextStyle(
-                                      fontSize: 14,
-                                      color: Colors.grey
-                                  ),),
-                              ],
-                            ),
-                          ),
-                          content:  Container(
-                            // color: Colors.amber,
-                            height: size.height / 7,
+                            height: size.height / 4,
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.end,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                SizedBox(
-                                    height: 5),
-                                OtpTextField(
-                                  numberOfFields: 6,
-                                  borderColor: Colors.white,
-                                  fillColor: Colors.white.withValues(alpha: 0.5),
-                                  borderWidth: 0.25,
-                                  margin: EdgeInsets.only(
-                                      right: 2,
-                                      left: 2
+                                Expanded(
+                                  flex: 1,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      const Text('Enter Code : '),
+                                      IconButton(
+                                          onPressed: () => Navigator.pop(context),
+                                          icon: Icon(Icons.close))
+                                    ],
                                   ),
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly, // This allows only digits
-                                  ],
-                                  focusedBorderColor: const Color(0xffb188ef),
-                                  keyboardType: TextInputType.number,
-                                  fieldWidth: 35,
-                                  filled: true,
-                                  showFieldAsBox: true,
-                                  handleControllers: (controllers) {
-                                    //get all textFields controller, if needed
-                                    verificationCodeController = controllers;
-                                  },
-                                  onSubmit: (String verificationCode) async{
-
-                                    final loginUserBloc = BlocProvider.of<LoginUserBloc>(context);
-
-                                    bool isTrue = await loginUserBloc.userRepository.secondLogin(widget.emailController.text, verificationCode);
-
-                                    if(isTrue){
-
-                                      CustomToast(title: "Authentication Success...  Welcome .", toastColor: const Color(
-                                          0xFF00B01E).withValues(alpha: 0.2)).show();
-
-                                      Navigator.of(context).push(
-                                        MaterialPageRoute(
-                                          builder: (context) => MainPage(),
-                                        ),
-                                      );
-                                    } else {
-
-                                      CustomToast(title: "Verification code is not true .", toastColor: const Color(
-                                          0xFFC20808).withValues(alpha: 0.2)).show();
-                                    }
-                                  },
                                 ),
                                 Spacer(),
-                                OtpTimerButton(
-                                  controller: widget.controller,
-                                  onPressed: () {
-                                    widget.controller.startTimer();
-                                    loginUserBloc.add(FirstLoginEvent(email: widget.emailController.text));
-                                  },
-                                  text: Text('Resend OTP'),
-                                  duration: 120,
+                                Expanded(
+                                  flex: 3,
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        flex: 1,
+                                        child: Text("Please wait for the code by email ...",
+                                          style: TextStyle(
+                                              fontSize: 14,
+                                              color: Colors.grey
+                                          ),),
+                                      ),
+                                      SizedBox(
+                                          height: 10),
+                                      Expanded(
+                                        flex: 4,
+                                        child: OtpTextField(
+                                          numberOfFields: 6,
+                                          fillColor: Colors.white.withValues(alpha: 0.2),
+                                          margin: EdgeInsets.only(
+                                              right: 2,
+                                              left: 2
+                                          ),
+                                          borderWidth: 0,
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(1),
+                                            FilteringTextInputFormatter.digitsOnly, // This allows only digits
+                                          ],
+                                          focusedBorderColor: const Color(0xffb188ef),
+                                          keyboardType: TextInputType.number,
+                                          filled: true,
+                                          showFieldAsBox: true,
+                                          handleControllers: (controllers) {
+                                            //get all textFields controller, if needed
+                                            verificationCodeController = controllers;
+                                          },
+                                          onSubmit: (String verificationCode) async{
+
+                                            final loginUserBloc = BlocProvider.of<LoginUserBloc>(context);
+
+                                            bool isTrue = await loginUserBloc.userRepository.secondLogin(widget.emailController.text, verificationCode);
+
+                                            if(isTrue){
+
+                                              CustomToast(title: "Authentication Success...  Welcome .", toastColor: const Color(
+                                                  0xFF00B01E).withValues(alpha: 0.2)).show();
+
+                                              Navigator.of(context).push(
+                                                MaterialPageRoute(
+                                                  builder: (context) => MainPage(),
+                                                ),
+                                              );
+                                            } else {
+
+                                              CustomToast(title: "Verification code is not true .", toastColor: const Color(
+                                                  0xFFC20808).withValues(alpha: 0.2)).show();
+                                            }
+                                          },
+                                        ),
+                                      ),
+                                      Spacer(),
+                                    ],
+                                  ),
+                                ),
+                                Expanded(
+                                  flex: 1,
+                                  child: OtpTimerButton(
+                                    controller: widget.controller,
+                                    onPressed: () {
+                                      widget.controller.startTimer();
+                                    },
+                                    text: Text('Resend OTP'),
+                                    duration: 120,
+                                  ),
                                 ),
                               ],
                             ),
                           ),
+                          // content:  Container(
+                          //   // color: Colors.amber,
+                          //   height: size.height / 7,
+                          //   width: size.width / 0.9,
+                          //   child: Column(
+                          //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          //     crossAxisAlignment: CrossAxisAlignment.end,
+                          //     children: [
+                          //
+                          //     ],
+                          //   ),
+                          // ),
                         );
                       },
                     );
