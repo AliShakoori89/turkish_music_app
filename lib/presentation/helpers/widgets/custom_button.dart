@@ -129,34 +129,32 @@ class _CustomButtonState extends State<CustomButton> {
                                         flex: 4,
                                         child: OtpTextField(
                                           numberOfFields: 6,
-                                          fillColor: Colors.white.withValues(alpha: 0.2),
-                                          margin: EdgeInsets.only(
-                                              right: 2,
-                                              left: 2
-                                          ),
+                                          fillColor: Colors.white.withAlpha(50),
+                                          margin: const EdgeInsets.symmetric(horizontal: 2),
                                           borderWidth: 0,
                                           inputFormatters: [
                                             LengthLimitingTextInputFormatter(1),
-                                            FilteringTextInputFormatter.digitsOnly, // This allows only digits
+                                            FilteringTextInputFormatter.digitsOnly,
                                           ],
                                           focusedBorderColor: const Color(0xffb188ef),
                                           keyboardType: TextInputType.number,
                                           filled: true,
                                           showFieldAsBox: true,
                                           handleControllers: (controllers) {
-                                            //get all textFields controller, if needed
                                             verificationCodeController = controllers;
                                           },
-                                          onSubmit: (String verificationCode) async{
-
+                                          onSubmit: (String verificationCode) async {
                                             final loginUserBloc = BlocProvider.of<LoginUserBloc>(context);
+                                            bool isTrue = await loginUserBloc.userRepository.secondLogin(
+                                              widget.emailController.text,
+                                              verificationCode,
+                                            );
 
-                                            bool isTrue = await loginUserBloc.userRepository.secondLogin(widget.emailController.text, verificationCode);
-
-                                            if(isTrue){
-
-                                              CustomToast(title: "Authentication Success...  Welcome .", toastColor: const Color(
-                                                  0xFF00B01E).withValues(alpha: 0.2)).show();
+                                            if (isTrue) {
+                                              CustomToast(
+                                                title: "Authentication Success...  Welcome .",
+                                                toastColor: const Color(0xFF00B01E).withAlpha(50),
+                                              ).show();
 
                                               Navigator.of(context).push(
                                                 MaterialPageRoute(
@@ -164,12 +162,14 @@ class _CustomButtonState extends State<CustomButton> {
                                                 ),
                                               );
                                             } else {
-
-                                              CustomToast(title: "Verification code is not true .", toastColor: const Color(
-                                                  0xFFC20808).withValues(alpha: 0.2)).show();
+                                              CustomToast(
+                                                title: "Verification code is not true .",
+                                                toastColor: const Color(0xFFC20808).withAlpha(50),
+                                              ).show();
                                             }
                                           },
-                                        ),
+                                        )
+                                        ,
                                       ),
                                       Spacer(),
                                     ],

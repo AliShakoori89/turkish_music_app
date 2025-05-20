@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:whisper_ggml/whisper_ggml.dart';
 import '../../../../data/model/album_model.dart';
 import '../../../../data/model/save_song_model.dart';
 import '../../play_song_page/play_song_page_component/container_all_songs_list.dart';
@@ -14,7 +15,7 @@ import '../../play_song_page/play_song_page_component/progressbar.dart';
 import '../../play_song_page/play_song_page_component/repeat_button.dart';
 import '../title.dart';
 
-class PortraitPlaySongPage extends StatelessWidget {
+class PortraitPlaySongPage extends StatefulWidget {
   PortraitPlaySongPage({super.key, required this.songName, required this.singerName,
     required this.songID, required this.controller, required this.songFilePath,
     required this.saveSongModel, required this.minute, required this.second,
@@ -34,6 +35,33 @@ class PortraitPlaySongPage extends StatelessWidget {
   final int categoryID;
   final List<AlbumDataMusicModel> albumAllSongsList;
 
+  @override
+  State<PortraitPlaySongPage> createState() => _PortraitPlaySongPageState();
+}
+
+class _PortraitPlaySongPageState extends State<PortraitPlaySongPage> {
+  final model = WhisperModel.tiny;
+
+  final whisperController = WhisperController();
+
+  @override
+  void initState(){
+    _initialize();
+    super.initState();
+  }
+
+  void _initialize() async {
+    final result = await whisperController.transcribe(
+      model: model, /// Selected WhisperModel
+      audioPath: widget.songFilePath, /// Path to .wav file
+      lang: 'en', /// Language to transcribe
+    );
+    if (result?.transcription.text != null) {
+      /// Do something with the transcription
+      print("1111111111111111111111111111111111111111111111111111111111111111111111111111111111");
+      print(result!.transcription.text);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,13 +87,13 @@ class PortraitPlaySongPage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        songName,
+                        widget.songName,
                         style: TextStyle(
                             fontSize: MediaQuery.of(context).size.height / 60,
                             color: Colors.white),
                       ),
                       Text(
-                        singerName,
+                        widget.singerName,
                         style: TextStyle(
                             fontSize: MediaQuery.of(context).size.height / 70,
                             color: Colors.white60),
@@ -74,8 +102,8 @@ class PortraitPlaySongPage extends StatelessWidget {
                   ),
                   Spacer(flex: 10,),
                   FavoriteButton(
-                    controller: controller,
-                    songID: songID,
+                    controller: widget.controller,
+                    songID: widget.songID,
                   ),
                 ],
               ),
@@ -92,9 +120,9 @@ class PortraitPlaySongPage extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           DownloadButton(
-                              songFilePath: songFilePath,
-                              songName: songName,
-                              songModel : saveSongModel
+                              songFilePath: widget.songFilePath,
+                              songName: widget.songName,
+                              songModel : widget.saveSongModel
                           ),
                           repeatButton()
                         ],
@@ -103,9 +131,9 @@ class PortraitPlaySongPage extends StatelessWidget {
                     Expanded(
                       flex: 10,
                       child: Progressbar(
-                        minute: minute,
-                        second: second,
-                        songImage: songImagePath,
+                        minute: widget.minute,
+                        second: widget.second,
+                        songImage: widget.songImagePath,
                       ),
                     ),
                     Expanded(
@@ -114,14 +142,14 @@ class PortraitPlaySongPage extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           PreviousButton(
-                              albumSongs: albumAllSongsList,
-                              songID: songID,
-                              singerName: singerName),
+                              albumSongs: widget.albumAllSongsList,
+                              songID: widget.songID,
+                              singerName: widget.singerName),
                           PlayButton(),
                           NextButton(
-                              albumSongs : albumAllSongsList,
-                              songID: songID,
-                              singerName: singerName,
+                              albumSongs : widget.albumAllSongsList,
+                              songID: widget.songID,
+                              singerName: widget.singerName,
                           )
                         ],
                       ),
@@ -144,11 +172,16 @@ class PortraitPlaySongPage extends StatelessWidget {
                   ],
                 ),
               ),
+              Container(
+                height: 50,
+                width: double.infinity,
+                color: Colors.amber,
+              ),
               ContainerAllSongsList(
-                singerName: singerName,
-                categoryAllSongs: albumAllSongsList,
-                songName: songName,
-                songID: songID,)
+                singerName: widget.singerName,
+                categoryAllSongs: widget.albumAllSongsList,
+                songName: widget.songName,
+                songID: widget.songID,)
             ],
           ),
         )
