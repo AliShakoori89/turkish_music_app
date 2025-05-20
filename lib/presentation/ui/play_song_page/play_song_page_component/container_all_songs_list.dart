@@ -8,7 +8,6 @@ import '../../../../../data/model/song_model.dart';
 import '../../../bloc/play_button_state_bloc/bloc.dart';
 import '../../../bloc/play_button_state_bloc/event.dart';
 import '../../../bloc/song_control_bloc/audio_control_bloc.dart';
-import '../../../const/generate_new_path.dart';
 import '../../../const/shimmer_container/playing_page_album_song_list_shimmer.dart';
 
 class ContainerAllSongsList extends StatelessWidget {
@@ -35,7 +34,7 @@ class ContainerAllSongsList extends StatelessWidget {
         return InkWell(
           onTap: (){
 
-            var path = generateNewPath(categoryAllSongs[index].fileSource!);
+            var path = categoryAllSongs[index].fileSource!;
 
             var newPath = path.replaceAll(" ", "%20");
 

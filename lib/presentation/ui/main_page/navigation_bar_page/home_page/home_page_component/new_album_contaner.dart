@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:shaky_animated_listview/widgets/animated_gridview.dart';
 import 'package:turkish_music_app/presentation/bloc/album_bloc/bloc.dart';
 import 'package:turkish_music_app/presentation/bloc/album_bloc/state.dart';
-import 'package:turkish_music_app/presentation/const/generate_new_path.dart';
 import 'package:turkish_music_app/presentation/const/title.dart';
 import 'package:turkish_music_app/presentation/helpers/widgets/under_image_singar_and_song_name.dart';
 import '../../../../../../data/model/album_model.dart';
@@ -151,7 +150,7 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
                           return GestureDetector(
                             onTap: () {
 
-                              var path = generateNewPath(state.newAlbum[index].musics![0].fileSource!);
+                              var path = state.newAlbum[index].musics![0].fileSource!;
 
                               var newPath = path.replaceAll(" ", "%20");
 

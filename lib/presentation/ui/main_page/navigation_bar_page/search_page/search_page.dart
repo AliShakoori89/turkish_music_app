@@ -12,7 +12,6 @@ import '../../../../../data/model/song_model.dart';
 import '../../../../bloc/song_bloc/bloc.dart';
 import '../../../../bloc/song_bloc/event.dart';
 import '../../../../bloc/song_bloc/state.dart';
-import '../../../../const/generate_new_path.dart';
 import '../../../../helpers/widgets/song_card.dart';
 import '../../../play_song_page/play_song_page.dart';
 
@@ -165,7 +164,7 @@ class _searchPageState extends State<SearchPage> with SingleTickerProviderStateM
                                                           : 50,
                                                       child: InkWell(
                                                         onTap: () {
-                                                          var path = generateNewPath(allSong[index].fileSource);
+                                                          var path = allSong[index].fileSource!;
 
                                                           var newPath = path.replaceAll(" ", "%20");
 
@@ -294,7 +293,7 @@ class _searchPageState extends State<SearchPage> with SingleTickerProviderStateM
                                                       child: InkWell(
                                                         onTap: () {
 
-                                                          var path = generateNewPath(allAlbum[index].musics![0].fileSource!);
+                                                          var path = allAlbum[index].musics![0].fileSource!;
 
                                                           var newPath = path.replaceAll(" ", "%20");
 

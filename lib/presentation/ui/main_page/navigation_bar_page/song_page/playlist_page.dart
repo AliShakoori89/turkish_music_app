@@ -8,7 +8,6 @@ import '../../../../../data/model/song_model.dart';
 import '../../../../bloc/play_list_bloc/bloc.dart';
 import '../../../../bloc/play_list_bloc/state.dart';
 import '../../../../const/custom_indicator.dart';
-import '../../../../const/generate_new_path.dart';
 import '../../../play_song_page/play_song_page.dart';
 
 
@@ -56,7 +55,7 @@ class _PlaylistPageState extends State<PlaylistPage> {
                     return GestureDetector(
                       onTap: (){
 
-                        var path = generateNewPath(state.playlistSongs[index].fileSource!);
+                        var path = state.playlistSongs[index].fileSource!;
 
                         var newPath = path.replaceAll(" ", "%20");
 
