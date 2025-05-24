@@ -53,7 +53,6 @@ class DownloadRepository{
   Future<void> _prepareSaveDir(TargetPlatform platform) async {
     _localPath = (await _findLocalPath(platform))!;
 
-    print(_localPath);
     final savedDir = Directory(_localPath);
     bool hasExisted = await savedDir.exists();
     if (!hasExisted) {

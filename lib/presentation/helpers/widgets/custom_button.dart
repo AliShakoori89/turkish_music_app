@@ -132,8 +132,9 @@ class _CustomButtonState extends State<CustomButton> {
                                           fillColor: Colors.white.withAlpha(50),
                                           margin: const EdgeInsets.symmetric(horizontal: 2),
                                           borderWidth: 0,
+                                          autoFocus: true,
+
                                           inputFormatters: [
-                                            LengthLimitingTextInputFormatter(1),
                                             FilteringTextInputFormatter.digitsOnly,
                                           ],
                                           focusedBorderColor: const Color(0xffb188ef),

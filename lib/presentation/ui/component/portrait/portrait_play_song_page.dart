@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:whisper_ggml/whisper_ggml.dart';
+// import 'package:whisper_ggml/whisper_ggml.dart';
 import '../../../../data/model/album_model.dart';
 import '../../../../data/model/save_song_model.dart';
 import '../../play_song_page/play_song_page_component/container_all_songs_list.dart';
@@ -40,28 +40,30 @@ class PortraitPlaySongPage extends StatefulWidget {
 }
 
 class _PortraitPlaySongPageState extends State<PortraitPlaySongPage> {
-  final model = WhisperModel.tiny;
+  // final model = WhisperModel.tiny;
+  //
+  // final whisperController = WhisperController();
 
-  final whisperController = WhisperController();
-
-  @override
-  void initState(){
-    _initialize();
-    super.initState();
-  }
-
-  void _initialize() async {
-    final result = await whisperController.transcribe(
-      model: model, /// Selected WhisperModel
-      audioPath: widget.songFilePath, /// Path to .wav file
-      lang: 'en', /// Language to transcribe
-    );
-    if (result?.transcription.text != null) {
-      /// Do something with the transcription
-      print("1111111111111111111111111111111111111111111111111111111111111111111111111111111111");
-      print(result!.transcription.text);
-    }
-  }
+  // @override
+  // void initState(){
+  //   _initialize();
+  //   super.initState();
+  // }
+  //
+  // void _initialize() async {
+  //   print("1111111111111111111111111111111111111111111111111111111111111111111111111111111111");
+  //   final result = await whisperController.transcribe(
+  //     model: model, /// Selected WhisperModel
+  //     audioPath: widget.songFilePath, /// Path to .wav file
+  //     lang: 'en', /// Language to transcribe
+  //   );
+  //   print("222222222222222222222222222222222");
+  //   if (result?.transcription.text != null) {
+  //     /// Do something with the transcription
+  //     print("33333333333333333333333333333333333333");
+  //     print(result!.transcription.text);
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -171,11 +173,6 @@ class _PortraitPlaySongPageState extends State<PortraitPlaySongPage> {
                     ),
                   ],
                 ),
-              ),
-              Container(
-                height: 50,
-                width: double.infinity,
-                color: Colors.amber,
               ),
               ContainerAllSongsList(
                 singerName: widget.singerName,

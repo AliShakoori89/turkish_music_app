@@ -70,7 +70,6 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
 
   @override
   Future<void> skipToPrevious() async {
-    print("⏮ Skipping to previous song");
 
     if (_queue.isEmpty) return;
 
@@ -114,7 +113,6 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
 
   @override
   Future<void> skipToNext() async {
-    print("⏭ Skipping to next song");
 
     if (_queue.isEmpty) return;
 

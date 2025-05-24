@@ -10,7 +10,7 @@ class MiniPlayerRepo{
 
   MiniPlayerRepo._internal();
 
-  final StreamController<bool> _miniPlayerController = StreamController<bool>();
+  final StreamController<bool> _miniPlayerController = StreamController<bool>.broadcast();
 
   Stream<bool> getMiniPlayerStream() => _miniPlayerController.stream;
 
@@ -29,5 +29,9 @@ class MiniPlayerRepo{
     song = selectSong;
 
     _miniPlayerController.sink.add(true);
+  }
+
+  void dispose() {
+    _miniPlayerController.close();
   }
 }

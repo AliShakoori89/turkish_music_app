@@ -87,7 +87,6 @@ class _searchPageState extends State<SearchPage> with SingleTickerProviderStateM
                         // Only trigger events when the text field is not empty
 
                         debouncer.run((){
-                          print(val);
                           BlocProvider.of<SongBloc>(context).add(FetchAllSongsEvent(char: val));
                           BlocProvider.of<AlbumBloc>(context).add(GetAllAlbumEvent(char: val));
                         });
