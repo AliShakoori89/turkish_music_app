@@ -56,6 +56,8 @@ import 'package:turkish_music_app/presentation/ui/play_song_page/play_song_page.
 import 'package:turkish_music_app/presentation/ui/privacy_screen/privacy_screen.dart';
 import 'package:flutter/foundation.dart';
 
+import 'data/model/singer_model.dart';
+
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
 FlutterLocalNotificationsPlugin();
@@ -343,7 +345,11 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                       GoRoute(
                         path: SingerPage.routeName,
                         builder: (context, state){
-                          return SingerPage();
+
+                          final data = state.extra as Map<String, dynamic>;
+                          final singer = SingerDataModel.fromJson(data);
+
+                          return SingerPage(artistDetail: singer);
                         },
                       ),
                       GoRoute(
