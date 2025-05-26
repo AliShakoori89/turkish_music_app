@@ -44,7 +44,9 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
   AudioControlBloc({required this.audioHandler}) : super(AudioControlInitial()) {
 
     _audioStream = audioHandler.playbackState.listen((playbackState) {
+      print("🎵 Playback State: ${playbackState.processingState}");
       if (playbackState.processingState == AudioProcessingState.completed) {
+        print("✅ Song completed.");
         add(SongCompletedEvent());
       }
     });
@@ -348,7 +350,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
       id: song.id,
       name: song.name,
       imageSource: song.imageSource,
-      fileSource: song.fileSource!.replaceFirst('http', 'https'),
+      fileSource: song.fileSource,
       singerName: song.singerName,
       minute: song.minute,
       second: song.second,
