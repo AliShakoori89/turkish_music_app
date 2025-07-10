@@ -267,10 +267,13 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList> with Sing
                 ),
                 Center(
                   child: Container(
-                    child: Text(widget.translation,
-                    style: TextStyle(
-                      color: Colors.white
-                    ),),
+                    padding: EdgeInsets.all(16),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: _parseAndBuildTranslation(widget.translation),
+                      ),
+                    ),
                   ),
                 )
               ],
@@ -281,4 +284,43 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList> with Sing
       ),
     );
   }
+
+  List<Widget> _parseAndBuildTranslation(String rawText) {
+    // با فرض اینکه هر خط ترکی و فارسی پشت هم اومده و با فاصله جدا شده
+    final parts = rawText.split(RegExp(r'(?<=[آ-ی]) (?=[A-Z])')); // جداسازی بین فارسی و ترکی
+
+    List<Widget> widgets = [];
+
+    for (final part in parts) {
+      final lines = part.trim().split(RegExp(r'\s{2,}|\n+'));
+
+      for (int i = 0; i < lines.length; i += 2) {
+        final turkish = lines[i].trim();
+        final persian = (i + 1 < lines.length) ? lines[i + 1].trim() : "";
+
+        widgets.add(
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  turkish,
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                ),
+                SizedBox(height: 4),
+                Text(
+                  persian,
+                  style: TextStyle(color: Colors.white70, fontSize: 15),
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+    }
+
+    return widgets;
+  }
+
 }
