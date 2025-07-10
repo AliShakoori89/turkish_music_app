@@ -16,11 +16,25 @@ class FavoriteButton extends StatefulWidget {
 }
 
 class _FavoriteButtonState extends State<FavoriteButton> {
+
+  @override
+  void initState() {
+    BlocProvider.of<PlaylistBloc>(context).add(
+        SearchSongIDEvent(
+          songID: widget.songID
+        )
+    );
+    super.initState();
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<PlaylistBloc, PlaylistState>(
         builder: (context, state) {
           bool isFavorite = state.isFavorite;
+
+          print(isFavorite);
           return Expanded(
               flex: 1,
               child: GestureDetector(

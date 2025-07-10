@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
@@ -40,30 +41,33 @@ class ApiBaseHelper {
     }
   }
 
-  FutureOr<dynamic> post(String url, dynamic body, {String accessToken = '', String query = ''}) async {
-
+  Future<dynamic> post(String url, dynamic body, {String accessToken = '', String query = ''}) async {
     await dotenv.load();
     final String? apiKey = dotenv.get("apiKey");
 
     try {
+      final Uri address = Uri(
+          host: baseUrl, scheme: "https", query: query, path: url);
 
-      final Uri address =
-      Uri(host: baseUrl, scheme: "https", query: query, path: url);
-      //https://api.turkishmusicapi.ir/api/User/FirstStepLogin
-
-      Map<String, String> headers;
-
-      headers = {
-        'Content-type': 'application/json',
-        'ApiKey': '$apiKey',
-        'Authorization': 'bearer $accessToken'
+      Map<String, String> headers = {
+        'Content-Type': 'application/json',
+        'ApiKey': apiKey ?? '',
+        if (accessToken.isNotEmpty) 'Authorization': 'Bearer $accessToken',
       };
 
-      final response = await http.post(address, body: body, headers: headers);
-      var responseJson = _returnResponse(response);
-      return responseJson;
+      final response = await http.post(
+        address,
+        body: body, // already encoded as JSON
+        headers: headers,
+      ).timeout(Duration(seconds: 10));
+
+      return response;
     } on SocketException {
       throw FetchDataException('No Internet connection');
+    } catch (e, stack) {
+      print('Unexpected error: $e');
+      print('STACKTRACE:\n$stack');
+      rethrow;
     }
   }
 }

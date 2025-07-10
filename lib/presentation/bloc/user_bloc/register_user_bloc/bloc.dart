@@ -11,7 +11,6 @@ class RegisterUserBloc extends Bloc<RegisterUserEvent, RegisterUserState> {
 
       RegisterUserState.initial()){
     on<RegistrationUserEvent>(_mapRegisterUserEventToState);
-    on<UserExistEvent>(_mapUserExistEventToState);
   }
 
   void _mapRegisterUserEventToState(
@@ -19,29 +18,12 @@ class RegisterUserBloc extends Bloc<RegisterUserEvent, RegisterUserState> {
     try {
       emit(state.copyWith(status: UserStatus.loading));
 
-      await userRepository.requestPublic(event.email);
+      var requestPublic = await userRepository.requestPublic(event.email);
 
       emit(
         state.copyWith(
           status: UserStatus.success,
-        ),
-      );
-    } catch (error) {
-      emit(state.copyWith(status: UserStatus.error));
-    }
-  }
-
-  void _mapUserExistEventToState(
-      UserExistEvent event, Emitter<RegisterUserState> emit) async {
-    try {
-      emit(state.copyWith(status: UserStatus.loading));
-
-      final String? userExist = await userRepository.userExist(event.email);
-
-      emit(
-        state.copyWith(
-            status: UserStatus.success,
-            userExist: userExist
+          requestPublic: requestPublic == 'success' ? true : false
         ),
       );
     } catch (error) {

@@ -43,6 +43,7 @@ class AlbumDataModel {
   bool? isNew;
   AlbumDataSingerModel? singer;
   List<AlbumDataMusicModel>? musics;
+  String? translation;
 
   AlbumDataModel(
       {this.id,
@@ -51,7 +52,9 @@ class AlbumDataModel {
         this.singerId,
         this.isNew,
         this.singer,
-        this.musics});
+        this.musics,
+        this.translation
+      });
 
   AlbumDataModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -67,6 +70,7 @@ class AlbumDataModel {
         musics!.add(new AlbumDataMusicModel.fromJson(v));
       });
     }
+    translation = json['translation'];
   }
 
   Map<String, dynamic> toJson() {
@@ -82,6 +86,7 @@ class AlbumDataModel {
     if (this.musics != null) {
       data['musics'] = this.musics!.map((v) => v.toJson()).toList();
     }
+    data['translation'] = this.translation;
     return data;
   }
 }
@@ -122,6 +127,7 @@ class AlbumDataMusicModel {
   List<AlbumDataCategoriesModel>? categories;
   int? albumId;
   String? album;
+  String? translation;
 
   AlbumDataMusicModel(
       {this.id,
@@ -133,7 +139,8 @@ class AlbumDataMusicModel {
         this.singerName,
         this.categories,
         this.albumId,
-        this.album});
+        this.album,
+      this.translation});
 
   AlbumDataMusicModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -151,6 +158,7 @@ class AlbumDataMusicModel {
     }
     albumId = json['albumId'];
     album = json['album'];
+    translation = json['translation'];
   }
 
   Map<String, dynamic> toJson() {
@@ -167,6 +175,7 @@ class AlbumDataMusicModel {
     }
     data['albumId'] = this.albumId;
     data['album'] = this.album;
+    data['translation'] = this.translation;
     return data;
   }
 
@@ -180,6 +189,7 @@ class AlbumDataMusicModel {
       second: model.second,
       singerName: model.singerName,
       albumId: model.albumId,
+      translation: model.translation
     );
   }
 
@@ -193,6 +203,7 @@ class AlbumDataMusicModel {
       second: model.second,
       singerName: model.singerName,
       albumId: model.albumId,
+      translation: model.translation
     );
   }
 
@@ -206,6 +217,7 @@ class AlbumDataMusicModel {
       second: model.second,
       singerName: model.singerName,
       albumId: model.albumId,
+      translation: model.translation
     );
   }
 }

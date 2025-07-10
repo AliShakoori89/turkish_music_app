@@ -70,6 +70,7 @@ class _PlaylistPageState extends State<PlaylistPage> {
                           album: null,
                           albumId: state.playlistSongs[index].albumId,
                           categories: null,
+                          translation: state.playlistSongs[index].translation
                         );
 
                         List<AlbumDataMusicModel> playListSongs = [];
@@ -85,7 +86,8 @@ class _PlaylistPageState extends State<PlaylistPage> {
                               album: null,
                               albumId: state.playlistSongs[i].albumId,
                               second: state.playlistSongs[i].second,
-                              minute:state.playlistSongs[i].minute
+                              minute:state.playlistSongs[i].minute,
+                            translation: state.playlistSongs[i].translation
                           );
 
                           playListSongs.add(albumDataMusicModel);
@@ -105,7 +107,8 @@ class _PlaylistPageState extends State<PlaylistPage> {
                             'pageName': "PlaylistPage",
                             'albumSongList': playListSongs,
                             'songDataModel': songDataModel,
-                            'categoryID': 0
+                            'categoryID': 0,
+                            'translation': songDataModel.translation
                           },
                         );
                       },
@@ -138,6 +141,7 @@ class _PlaylistPageState extends State<PlaylistPage> {
                                     BlocProvider.of<PlaylistBloc>(context).add(
                                         RemoveMusicFromPlaylistEvent(musicID: state.playlistSongs[index].id!));
                                     BlocProvider.of<PlaylistBloc>(context).add(RemoveSongIDEvent(songID: state.playlistSongs[index].id!));
+
                                   },
                                   icon: Icon(Icons.close,
                                     size: 15,)),

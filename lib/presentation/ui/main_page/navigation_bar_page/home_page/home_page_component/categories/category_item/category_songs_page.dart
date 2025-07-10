@@ -117,6 +117,7 @@ class _CategorySongPageState extends State<CategorySongPage> {
                                   album: null,
                                   albumId: categoryAllSongs[index].albumId,
                                   categories: null,
+                                  translation: categoryAllSongs[index].translation
                                 );
 
                                 context.push(
@@ -132,7 +133,8 @@ class _CategorySongPageState extends State<CategorySongPage> {
                                     'albumSongList': state.category.musics!.map((categoryMusic) => AlbumDataMusicModel.fromCategoryMusicModel(categoryMusic))
                                         .toList(),
                                     'songDataModel': songDataModel,
-                                    'categoryID': widget.categoryID
+                                    'categoryID': widget.categoryID,
+                                    'translation': songDataModel.translation
                                   },
                                 );
                               },

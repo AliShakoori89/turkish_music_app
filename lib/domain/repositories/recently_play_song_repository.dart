@@ -34,7 +34,8 @@ class RecentlyPlaySongRepository {
             album: '',
             fileSource: recentlyPlayedSong[i].audioFilePath,
             imageSource: recentlyPlayedSong[i].imageFilePath,
-            categories: []
+            categories: [],
+          translation: recentlyPlayedSong[i].translation
         );
         allSong.add(albumDataMusicModel);
       }
@@ -51,7 +52,8 @@ class RecentlyPlaySongRepository {
             album: '',
             fileSource: recentlyPlayedSong[i].audioFilePath,
             imageSource: recentlyPlayedSong[i].imageFilePath,
-            categories: []
+            categories: [],
+            translation: recentlyPlayedSong[i].translation
         );
         allSong.add(albumDataMusicModel);
       }

@@ -155,7 +155,8 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
             audioFilePath: _currentSelectedSong!.fileSource,
             audioFileSec: _currentSelectedSong!.second,
             imageFilePath: _currentSelectedSong!.imageSource,
-            songName: _currentSelectedSong!.name
+            songName: _currentSelectedSong!.name,
+          translation: _currentSelectedSong!.translation
         );
 
         MiniPlayerModel song = MiniPlayerModel(
@@ -168,7 +169,9 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
             second: _currentSelectedSong!.second,
             categoryID: 0,
             albumID: _currentSelectedSong!.albumId,
-            songList: _currentAlbum);
+            songList: _currentAlbum,
+            translation: _currentSelectedSong!.translation
+        );
 
         MiniPlayerRepo().saveToMiniPlayer(song);
 
@@ -188,7 +191,8 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
             audioFilePath: _currentSelectedSong!.fileSource,
             audioFileSec: _currentSelectedSong!.second,
             imageFilePath: _currentSelectedSong!.imageSource,
-            songName: _currentSelectedSong!.name
+            songName: _currentSelectedSong!.name,
+          translation: _currentSelectedSong!.translation
         );
 
         MiniPlayerModel song = MiniPlayerModel(
@@ -201,7 +205,9 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
             second: _currentSelectedSong!.second,
             categoryID: 0,
             albumID: _currentSelectedSong!.albumId,
-            songList: _currentAlbum);
+            songList: _currentAlbum,
+            translation: _currentSelectedSong!.translation
+        );
 
         MiniPlayerRepo().saveToMiniPlayer(song);
 
@@ -228,7 +234,8 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
             audioFilePath: _currentSelectedSong!.fileSource,
             audioFileSec: _currentSelectedSong!.second,
             imageFilePath: _currentSelectedSong!.imageSource,
-            songName: _currentSelectedSong!.name
+            songName: _currentSelectedSong!.name,
+          translation: _currentSelectedSong!.translation
         );
 
         MiniPlayerModel song = MiniPlayerModel(
@@ -241,7 +248,9 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
             second: _currentSelectedSong!.second,
             categoryID: 0,
             albumID: _currentSelectedSong!.albumId,
-            songList: _currentAlbum);
+            songList: _currentAlbum,
+            translation: _currentSelectedSong!.translation
+        );
 
         MiniPlayerRepo().saveToMiniPlayer(song);
 
@@ -263,7 +272,8 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
             audioFilePath: _currentSelectedSong!.fileSource,
             audioFileSec: _currentSelectedSong!.second,
             imageFilePath: _currentSelectedSong!.imageSource,
-            songName: _currentSelectedSong!.name
+            songName: _currentSelectedSong!.name,
+          translation: _currentSelectedSong!.translation
         );
 
         MiniPlayerModel song = MiniPlayerModel(
@@ -276,7 +286,9 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
             second: _currentSelectedSong!.second,
             categoryID: 0,
             albumID: _currentSelectedSong!.albumId,
-            songList: _currentAlbum);
+            songList: _currentAlbum,
+            translation: _currentSelectedSong!.translation
+        );
 
         MiniPlayerRepo().saveToMiniPlayer(song);
 
@@ -303,6 +315,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
       audioFileSec: _currentSelectedSong!.second,
       imageFilePath: _currentSelectedSong!.imageSource,
       songName: _currentSelectedSong!.name,
+      translation: _currentSelectedSong!.translation,
     );
 
     await recentlyPlaySongRepository.saveRecentlyPlayedSong(saveSongModel);

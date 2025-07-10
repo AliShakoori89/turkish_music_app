@@ -79,9 +79,17 @@ class PlayListRepository {
 
     var response = await api.get('/api/PlayList/GetPlayListOfCurrentUser', accessToken: accessToken);
 
+    final body = response.body;
+    if (body.isEmpty) throw Exception("Empty response from server");
+
     final productJson = json.decode(response.body);
-    var PlayListData = PlaylistModel.fromJson(productJson);
-    return PlayListData.data!.musics;
+    final playlistData = PlaylistModel.fromJson(productJson);
+
+    if (playlistData.data != null && playlistData.data!.musics != null) {
+      return playlistData.data!.musics!;
+    } else {
+      return [];
+    }
   }
 
   getAccessTokenValue() async {
@@ -100,6 +108,7 @@ class PlayListRepository {
 
   bool isMusicInPlaylist(int id){
     bool exist = playlistIDs.contains(id);
+    print('exist                  '+exist.toString());
     if(exist){
       return true;
     }else{

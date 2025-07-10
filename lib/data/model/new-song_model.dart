@@ -44,6 +44,7 @@ class NewSongDataModel {
   int? albumId;
   NewSongAlbumModel? album;
   String? creationDate;
+  String? translation;
 
   NewSongDataModel(
       {this.id,
@@ -58,7 +59,8 @@ class NewSongDataModel {
         this.categories,
         this.albumId,
         this.album,
-        this.creationDate});
+        this.creationDate,
+      this.translation});
 
   NewSongDataModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -79,6 +81,7 @@ class NewSongDataModel {
     albumId = json['albumId'];
     album = json['album'] != null ? new NewSongAlbumModel.fromJson(json['album']) : null;
     creationDate = json['creationDate'];
+    translation = json['translation'];
   }
 
   Map<String, dynamic> toJson() {
@@ -100,6 +103,7 @@ class NewSongDataModel {
       data['album'] = this.album!.toJson();
     }
     data['creationDate'] = this.creationDate;
+    data['translation'] = this.translation;
     return data;
   }
 }

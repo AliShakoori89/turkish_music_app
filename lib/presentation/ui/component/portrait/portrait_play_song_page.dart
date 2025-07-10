@@ -20,7 +20,7 @@ class PortraitPlaySongPage extends StatefulWidget {
     required this.songID, required this.controller, required this.songFilePath,
     required this.saveSongModel, required this.minute, required this.second,
     required this.songImagePath, required this.albumAllSongsList,
-    required this.albumID, required this.categoryID});
+    required this.albumID, required this.categoryID, required this.translation});
 
   final String songName;
   final String singerName;
@@ -34,36 +34,13 @@ class PortraitPlaySongPage extends StatefulWidget {
   final AnimationController controller;
   final int categoryID;
   final List<AlbumDataMusicModel> albumAllSongsList;
+  final String translation;
 
   @override
   State<PortraitPlaySongPage> createState() => _PortraitPlaySongPageState();
 }
 
 class _PortraitPlaySongPageState extends State<PortraitPlaySongPage> {
-  // final model = WhisperModel.tiny;
-  //
-  // final whisperController = WhisperController();
-
-  // @override
-  // void initState(){
-  //   _initialize();
-  //   super.initState();
-  // }
-  //
-  // void _initialize() async {
-  //   print("1111111111111111111111111111111111111111111111111111111111111111111111111111111111");
-  //   final result = await whisperController.transcribe(
-  //     model: model, /// Selected WhisperModel
-  //     audioPath: widget.songFilePath, /// Path to .wav file
-  //     lang: 'en', /// Language to transcribe
-  //   );
-  //   print("222222222222222222222222222222222");
-  //   if (result?.transcription.text != null) {
-  //     /// Do something with the transcription
-  //     print("33333333333333333333333333333333333333");
-  //     print(result!.transcription.text);
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -149,9 +126,9 @@ class _PortraitPlaySongPageState extends State<PortraitPlaySongPage> {
                               singerName: widget.singerName),
                           PlayButton(),
                           NextButton(
-                              albumSongs : widget.albumAllSongsList,
-                              songID: widget.songID,
-                              singerName: widget.singerName,
+                            albumSongs : widget.albumAllSongsList,
+                            songID: widget.songID,
+                            singerName: widget.singerName,
                           )
                         ],
                       ),
@@ -178,9 +155,11 @@ class _PortraitPlaySongPageState extends State<PortraitPlaySongPage> {
                 singerName: widget.singerName,
                 categoryAllSongs: widget.albumAllSongsList,
                 songName: widget.songName,
-                songID: widget.songID,)
+                songID: widget.songID,
+                translation: widget.translation,
+              )
             ],
-          ),
+          )
         )
     );
   }

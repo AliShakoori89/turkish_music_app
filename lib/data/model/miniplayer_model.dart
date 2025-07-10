@@ -11,6 +11,7 @@ class MiniPlayerModel{
   int? categoryID;
   int? albumID;
   List<AlbumDataMusicModel>? songList;
+  String? translation;
 
   MiniPlayerModel({
     required this.songID,
@@ -22,6 +23,7 @@ class MiniPlayerModel{
     required this.second,
     required this.categoryID,
     required this.albumID,
-    required this.songList
+    required this.songList,
+    required this.translation
   });
 }

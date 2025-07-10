@@ -39,7 +39,9 @@ import 'package:turkish_music_app/presentation/bloc/song_bloc/bloc.dart';
 import 'package:turkish_music_app/presentation/bloc/song_control_bloc/audio_control_bloc.dart';
 import 'package:turkish_music_app/presentation/bloc/user_bloc/fetch_user_bloc/bloc.dart';
 import 'package:turkish_music_app/presentation/bloc/user_bloc/login_user_bloc/bloc.dart';
+import 'package:turkish_music_app/presentation/bloc/user_bloc/login_user_exist_bloc/login_user_bloc.dart';
 import 'package:turkish_music_app/presentation/bloc/user_bloc/register_user_bloc/bloc.dart';
+import 'package:turkish_music_app/presentation/bloc/user_bloc/register_user_exist_bloc/reg_user_bloc.dart';
 import 'package:turkish_music_app/presentation/const/error_internet_connection_page.dart';
 import 'package:turkish_music_app/presentation/helpers/audio_handler.dart';
 import 'package:turkish_music_app/presentation/ui/authentication_page/authenticate_page.dart';
@@ -260,6 +262,15 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 LoginUserBloc(UserRepository())),
         BlocProvider(
             create: (BuildContext context) =>
+                RegUserExistBloc(UserRepository())),
+        BlocProvider(
+            create: (BuildContext context) =>
+                LoginUserExistBloc(UserRepository())),
+        BlocProvider(
+            create: (BuildContext context) =>
+                FetchUserBloc(UserRepository())),
+        BlocProvider(
+            create: (BuildContext context) =>
                 FetchUserBloc(UserRepository())),
         BlocProvider(
             create: (context) =>
@@ -344,14 +355,12 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                         },),
                       GoRoute(
                         path: SingerPage.routeName,
-                        builder: (context, state){
-
-                          final data = state.extra as Map<String, dynamic>;
-                          final singer = SingerDataModel.fromJson(data);
-
+                        builder: (context, state) {
+                          final singer = state.extra as SingerDataModel;
                           return SingerPage(artistDetail: singer);
                         },
                       ),
+
                       GoRoute(
                         path: SearchPage.routeName,
                         builder: (context, state){

@@ -81,6 +81,7 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
                           album: null,
                           albumId: state.newAlbum[index].musics![0].id,
                           categories: null,
+                          translation: state.newAlbum[index].musics![0].translation
                         );
 
                         context.push(
@@ -99,6 +100,7 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
                             //     .toList(),
                             'songDataModel': songDataModel,
                             'categoryID': 0,
+                            'translation': songDataModel.translation
                           },
                         );
                       },
@@ -163,6 +165,7 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
                                 album: null,
                                 albumId: state.newAlbum[index].musics![0].id,
                                 categories: null,
+                                translation: state.newAlbum[index].musics![0].translation
                               );
 
                               context.push(
@@ -179,6 +182,7 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
                                       .toList(),
                                   'songDataModel': songDataModel,
                                   'categoryID': 0,
+                                  'translation': songDataModel.translation
                                 },
                               );
 
@@ -190,8 +194,7 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
                                     flex: 4,
                                     child: CachedNetworkImage(
                                       imageUrl: newAlbum[index].imageSource!,
-                                      imageBuilder: (context, imageProvider) =>
-                                          Container(
+                                      imageBuilder: (context, imageProvider) => Container(
                                         decoration: BoxDecoration(
                                             boxShadow: [
                                               BoxShadow(

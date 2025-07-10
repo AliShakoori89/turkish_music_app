@@ -13,37 +13,37 @@ class RegisterUserState extends Equatable{
 
   const RegisterUserState({
     required this.status,
-    required this.userExist,
+    required this.requestPublic,
     required this.firstRegisterStatus,
     required this.secondRegisterStatus,
   });
 
   static RegisterUserState initial() => RegisterUserState(
     status: UserStatus.initial,
-    userExist: '',
+    requestPublic: false,
     firstRegisterStatus: false,
     secondRegisterStatus: false,
   );
 
   final UserStatus status;
-  final String userExist;
   final bool firstRegisterStatus;
   final bool secondRegisterStatus;
+  final bool requestPublic;
 
   @override
   // TODO: implement props
-  List<Object?> get props => [status, userExist, firstRegisterStatus,
+  List<Object?> get props => [status, requestPublic, firstRegisterStatus,
     secondRegisterStatus];
 
   RegisterUserState copyWith({
     UserStatus? status,
-    String? userExist,
+    bool? requestPublic,
     bool? firstRegisterStatus,
     bool? secondRegisterStatus,
   }) {
     return RegisterUserState(
       status: status ?? this.status,
-      userExist: userExist ?? this.userExist,
+      requestPublic: requestPublic ?? this.requestPublic,
       firstRegisterStatus: firstRegisterStatus ?? this.firstRegisterStatus,
       secondRegisterStatus: secondRegisterStatus ?? this.secondRegisterStatus,
     );

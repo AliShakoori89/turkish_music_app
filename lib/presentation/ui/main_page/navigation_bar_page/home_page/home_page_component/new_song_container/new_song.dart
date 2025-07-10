@@ -81,6 +81,7 @@ class _NewSongState extends State<NewSong>{
                         album: null,
                         albumId: state.newSong[index].albumId,
                         categories: null,
+                        translation: state.newSong[index].translation
                       );
 
                       context.push(
@@ -99,7 +100,8 @@ class _NewSongState extends State<NewSong>{
                                       categoryMusic))
                               .toList(),
                           'songDataModel': songDataModel,
-                          'categoryID': 0
+                          'categoryID': 0,
+                          'translation': songDataModel.translation
                         },
                       );
                     },

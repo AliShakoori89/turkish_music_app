@@ -2,7 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:otp_timer_button/otp_timer_button.dart';
-import 'package:turkish_music_app/presentation/helpers/widgets/custom_button.dart';
+import 'package:turkish_music_app/presentation/helpers/widgets/login_button.dart';
+import 'package:turkish_music_app/presentation/helpers/widgets/register_button.dart';
 import 'package:turkish_music_app/presentation/helpers/widgets/custom_toast.dart';
 import 'package:turkish_music_app/presentation/helpers/widgets/music_icon_animation.dart';
 import '../../bloc/user_bloc/login_user_bloc/bloc.dart';
@@ -138,113 +139,108 @@ class _AuthenticatePageState extends State<AuthenticatePage> with TickerProvider
 
     return Scaffold(
         backgroundColor: const Color(0xff192028),
-        body: BlocConsumer <LoginUserBloc, LoginUserState>(
-          listener: (context, state){
-
-            if(state.status.isSuccess){
-
-              CustomToast(title: "Code sent to your email successfully .", toastColor: Color(
-                  0xFF00B01E).withValues(alpha: 0.2)).show();
-
-            }else if(state.status.isError){
-
-              CustomToast(title: "Code sent to your email Field .", toastColor: const Color(
-                  0xFFC20808).withValues(alpha: 0.2)).show();
-
-            }
-          },
-          builder: (context, state){
-            return SingleChildScrollView(
-              child: SizedBox(
-                height: size.height,
-                child: Stack(
-                  children: [
-                    AnimatedBuilder(
-                      animation: animation1,
-                      builder: (context, child) {
-                        return MusicIconAnimation(
-                          topValue: animation1.value,
-                          leftValue: .5,
-                          iconSize: 80,
-                          animation: animation2,
-                          icon: MyFlutterApp.music,
-                        );
-                      },
-                    ),
-                    MusicIconAnimation(topValue: .15, leftValue: .5, iconSize: 80, animation: animation2, icon: MyFlutterApp.music,),
-                    MusicIconAnimation(topValue: .2, leftValue: .05, iconSize: 110.0, animation: animation1, icon: MyFlutterApp.music,),
-                    MusicIconAnimation(topValue: .3, leftValue: .05, iconSize: 110.0, animation: animation1, icon: MyFlutterApp.music_note),
-                    MusicIconAnimation(topValue: .3, leftValue: .8, iconSize: 50.0, animation: animation3, icon: MyFlutterApp.music_note),
-                    MusicIconAnimation(topValue: .1, leftValue: .8, iconSize: 50.0, animation: animation2, icon: Icons.music_note_outlined),
-                    MusicIconAnimation(topValue: .8, leftValue: .9, iconSize: 50.0, animation: animation2, icon: MyFlutterApp.music_note),
-                    MusicIconAnimation(topValue: -.1, leftValue: .4, iconSize: 90.0, animation: animation3, icon: MyFlutterApp.music),
-                    MusicIconAnimation(topValue: .2, leftValue: .2, iconSize: 70.0, animation: animation2, icon: MyFlutterApp.music_note),
-                    MusicIconAnimation(topValue: .5, leftValue: .6, iconSize: 70.0, animation: animation1, icon: MyFlutterApp.music_note),
-                    MusicIconAnimation(topValue: .2, leftValue: .25, iconSize: 100.0, animation: animation3, icon: Icons.music_note_outlined),
-                    MusicIconAnimation(topValue: -.1, leftValue: .001, iconSize: 70.0, animation: animation3, icon: MyFlutterApp.music),
-                    MusicIconAnimation(topValue: .3, leftValue: .1, iconSize: 160.0, animation: animation1, icon: Icons.music_note_outlined),
-                    MusicIconAnimation(topValue: -.25, leftValue: .9, iconSize: 70.0, animation: animation3, icon: MyFlutterApp.music_note),
-                    MusicIconAnimation(topValue: .2, leftValue: .5, iconSize: 70.0, animation: animation3, icon: MyFlutterApp.music),
-                    MusicIconAnimation(topValue: .7, leftValue: .5, iconSize: 70.0, animation: animation2, icon: Icons.music_note_outlined),
-                    MusicIconAnimation(topValue: .4, leftValue: .6, iconSize: 70.0, animation: animation1, icon: MyFlutterApp.music),
-                    MusicIconAnimation(topValue: .5, leftValue: .5, iconSize: 60.0, animation: animation2, icon: Icons.music_note_outlined),
-                    MusicIconAnimation(topValue: .2, leftValue: .6, iconSize: 100.0, animation: animation3, icon: Icons.music_note_outlined),
-                    MusicIconAnimation(topValue: .2, leftValue: .6, iconSize: 80.0, animation: animation2, icon: Icons.music_note_outlined),
-                    MusicIconAnimation(topValue: .7, leftValue: .7, iconSize: 80.0, animation: animation2, icon: Icons.music_note_outlined),
-                    Container(
-                      margin: const EdgeInsets.only(
-                          right: 35,
-                          left: 35
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Text(
-                            'Login',
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.7),
-                              fontSize: 50,
-                              fontFamily: "Salsa",
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: 1,
-                              wordSpacing: 4,
-                            ),
-                          ),
-                          SizedBox(height: size.height / 8,),
-                          CustomTextField(
-                            icon: Icons.email_outlined,
-                            hintText: 'Email...',
-                            isEmail: true,
-                            isPassword: false,
-                            controller: emailController,
-                            emailFormKey: emailFormKey,
-                          ),
-                          const SizedBox(height: 10,),
-                          CustomButton(
-                              buttonTitle: 'LOGIN',
-                              width: 2.58,
-                              emailFormKey: emailFormKey,
-                              emailController: emailController,
-                              state: _state,
-                              controller: controller),
-                          const SizedBox(height: 10,),
-                          CustomButton(
-                              buttonTitle: 'SIGN UP',
-                              width: 2.58,
-                              emailFormKey: emailFormKey,
-                              emailController: emailController,
-                              state: _state,
-                              controller: controller),
-                          const SizedBox(height: 10,),
-                        ],
-                      ),
-                    ),
-                  ],
+        body: SingleChildScrollView(
+          child: SizedBox(
+            height: size.height,
+            width: size.width,
+            child: Stack(
+              children: [
+                AnimatedBuilder(
+                  animation: animation1,
+                  builder: (context, child) {
+                    return MusicIconAnimation(
+                      topValue: animation1.value,
+                      leftValue: .5,
+                      iconSize: 80,
+                      animation: animation2,
+                      icon: MyFlutterApp.music,
+                    );
+                  },
                 ),
-              ),
-            );
-          },
+                MusicIconAnimation(topValue: .15, leftValue: .5, iconSize: 80, animation: animation2, icon: MyFlutterApp.music,),
+                MusicIconAnimation(topValue: .2, leftValue: .05, iconSize: 110.0, animation: animation1, icon: MyFlutterApp.music,),
+                MusicIconAnimation(topValue: .3, leftValue: .05, iconSize: 110.0, animation: animation1, icon: MyFlutterApp.music_note),
+                MusicIconAnimation(topValue: .3, leftValue: .8, iconSize: 50.0, animation: animation3, icon: MyFlutterApp.music_note),
+                MusicIconAnimation(topValue: .1, leftValue: .8, iconSize: 50.0, animation: animation2, icon: Icons.music_note_outlined),
+                MusicIconAnimation(topValue: .8, leftValue: .9, iconSize: 50.0, animation: animation2, icon: MyFlutterApp.music_note),
+                MusicIconAnimation(topValue: -.1, leftValue: .4, iconSize: 90.0, animation: animation3, icon: MyFlutterApp.music),
+                MusicIconAnimation(topValue: .2, leftValue: .2, iconSize: 70.0, animation: animation2, icon: MyFlutterApp.music_note),
+                MusicIconAnimation(topValue: .5, leftValue: .6, iconSize: 70.0, animation: animation1, icon: MyFlutterApp.music_note),
+                MusicIconAnimation(topValue: .2, leftValue: .25, iconSize: 100.0, animation: animation3, icon: Icons.music_note_outlined),
+                MusicIconAnimation(topValue: -.1, leftValue: .001, iconSize: 70.0, animation: animation3, icon: MyFlutterApp.music),
+                MusicIconAnimation(topValue: .3, leftValue: .1, iconSize: 160.0, animation: animation1, icon: Icons.music_note_outlined),
+                MusicIconAnimation(topValue: -.25, leftValue: .9, iconSize: 70.0, animation: animation3, icon: MyFlutterApp.music_note),
+                MusicIconAnimation(topValue: .2, leftValue: .5, iconSize: 70.0, animation: animation3, icon: MyFlutterApp.music),
+                MusicIconAnimation(topValue: .7, leftValue: .5, iconSize: 70.0, animation: animation2, icon: Icons.music_note_outlined),
+                MusicIconAnimation(topValue: .4, leftValue: .6, iconSize: 70.0, animation: animation1, icon: MyFlutterApp.music),
+                MusicIconAnimation(topValue: .5, leftValue: .5, iconSize: 60.0, animation: animation2, icon: Icons.music_note_outlined),
+                MusicIconAnimation(topValue: .2, leftValue: .6, iconSize: 100.0, animation: animation3, icon: Icons.music_note_outlined),
+                MusicIconAnimation(topValue: .2, leftValue: .6, iconSize: 80.0, animation: animation2, icon: Icons.music_note_outlined),
+                MusicIconAnimation(topValue: .7, leftValue: .7, iconSize: 80.0, animation: animation2, icon: Icons.music_note_outlined),
+                Container(
+                  margin: EdgeInsets.only(
+                    left: 15,
+                    right: 15
+                  ),
+                  child: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Login',
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.7),
+                            fontSize: 50,
+                            fontFamily: "Salsa",
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 1,
+                            wordSpacing: 4,
+                          ),
+                        ),
+                        SizedBox(height: size.height / 8,),
+                        CustomTextField(
+                          icon: Icons.email_outlined,
+                          hintText: 'Email...',
+                          isEmail: true,
+                          isPassword: false,
+                          controller: emailController,
+                          emailFormKey: emailFormKey,
+                        ),
+                        const SizedBox(height: 10,),
+                        Container(
+                          width: 400,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              LoginButton(
+                                  buttonTitle: 'LOGIN',
+                                  width: 2.58,
+                                  emailFormKey: emailFormKey,
+                                  emailController: emailController,
+                                  state: _state,
+                                  controller: controller),
+                              const SizedBox(height: 10,),
+                              RegisterButton(
+                                  buttonTitle: 'SIGN UP',
+                                  width: 2.58,
+                                  emailFormKey: emailFormKey,
+                                  emailController: emailController,
+                                  state: _state,
+                                  controller: controller),
+                              const SizedBox(height: 10,),
+                            ],
+                          ),
+                        )
+
+                      ],
+                    ),
+                  ),
+                )
+              ],
+            ),
+          ),
         )
     );
   }

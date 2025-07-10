@@ -52,7 +52,9 @@ class PlaylistBloc extends Bloc<PlayListEvent, PlaylistState> {
           playlistSongs: playlistSongs
         ),
       );
-    } catch (error) {
+    } catch (error, stackTrace) {
+      print("Remove music error: $error");
+      print(stackTrace);
       emit(state.copyWith(status: PlayListStatus.error));
     }
   }

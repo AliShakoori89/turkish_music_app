@@ -104,7 +104,9 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
         second: _queue[_currentIndex].duration!.inSeconds.toString(),
         categoryID: 0,
         albumID: _queue[_currentIndex].extras!['albumID'],
-        songList: albumSongs);
+        songList: albumSongs,
+        translation: _queue[_currentIndex].extras!['translation']
+    );
 
     MiniPlayerRepo().saveToMiniPlayer(song);
 
@@ -137,7 +139,8 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
         album: mediaItem.album,
         albumId: mediaItem.extras!['albumID'],
         fileSource: mediaItem.extras!['url'],
-        categories: null
+        categories: null,
+        translation: mediaItem.extras!['translation']
       );
     }).toList();
 
@@ -151,7 +154,8 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
         second: _queue[_currentIndex].duration!.inSeconds.toString(),
         categoryID: 0,
         albumID: _queue[_currentIndex].extras!['albumID'],
-        songList: albumSongs);
+        songList: albumSongs,
+        translation: _queue[_currentIndex].extras!['translation']);
 
     MiniPlayerRepo().saveToMiniPlayer(song);
 

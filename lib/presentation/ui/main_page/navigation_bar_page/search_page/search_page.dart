@@ -177,7 +177,8 @@ class _searchPageState extends State<SearchPage> with SingleTickerProviderStateM
                                                               singerName: allSong[index].singerName,
                                                               album: null,
                                                               albumId: allSong[index].id,
-                                                              categories: null);
+                                                              categories: null,
+                                                          translation: allSong[index].translation);
 
                                                           context.push('/' + PlaySongPage.routeName,
                                                             extra: {
@@ -190,7 +191,8 @@ class _searchPageState extends State<SearchPage> with SingleTickerProviderStateM
                                                               'pageName': "SearchPage",
                                                               'albumSongList': <AlbumDataMusicModel>[],
                                                               'songDataModel': songDataModel,
-                                                              'categoryID': 0
+                                                              'categoryID': 0,
+                                                              'translation': songDataModel.translation
                                                             },
                                                           );
                                                         },
@@ -316,6 +318,7 @@ class _searchPageState extends State<SearchPage> with SingleTickerProviderStateM
                                                                   musics: [],
                                                                   title: '')
                                                             ],
+                                                                translation: allAlbum[index].musics![0].translation
                                                           );
 
                                                           context.push('/' + PlaySongPage.routeName,
@@ -329,7 +332,8 @@ class _searchPageState extends State<SearchPage> with SingleTickerProviderStateM
                                                               'pageName': "SearchPage",
                                                               'albumSongList': allAlbum[index].musics!,
                                                               'songDataModel': songDataModel,
-                                                              'categoryID': 0
+                                                              'categoryID': 0,
+                                                              'translation': songDataModel.translation
                                                             },
                                                           );
                                                         },

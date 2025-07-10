@@ -23,6 +23,7 @@ class DatabaseHelper{
   static const columnRecentlyPlayedAudioFileSec = 'audioFileSec';
   static const columnRecentlyPlayedAlbumName = 'albumName';
   static const columnRecentlyPlayedAudioFileAlbumId = 'audioFileAlbumId';
+  static const columnRecentlyPlayedTranslation = 'translation';
 
   DatabaseHelper._privateConstructor();
 
@@ -50,7 +51,8 @@ class DatabaseHelper{
         '$columnRecentlyPlayedAudioFileMin TEXT,'
         '$columnRecentlyPlayedAudioFileSec TEXT,'
         '$columnRecentlyPlayedAlbumName TEXT,'
-        '$columnRecentlyPlayedAudioFileAlbumId INTEGER'
+        '$columnRecentlyPlayedAudioFileAlbumId INTEGER,'
+        '$columnRecentlyPlayedTranslation TEXT'
         ')'
     );
   }
@@ -65,30 +67,6 @@ class DatabaseHelper{
 
     return true;
 
-    // print(recentlyPlayedSong.id);
-    //
-    // // Check if the song already exists in the database
-    // List<Map<String, dynamic>> existingRecords = await db.query(
-    //   recentlyPlaylistTable,
-    //   where: 'songName = ?', // Assuming 'id' is the unique identifier for the song
-    //   whereArgs: [recentlyPlayedSong.songName],
-    // );
-    //
-    // if (existingRecords.isEmpty) {
-    //   // Insert the song only if it doesn't exist in the database
-    //
-    //   print("saveRecentlyPlayedSong             "+recentlyPlayedSong.singerName.toString());
-    //   await db.insert(
-    //     recentlyPlaylistTable,
-    //     recentlyPlayedSong.toJson(),
-    //     conflictAlgorithm: ConflictAlgorithm.ignore, // Avoids inserting duplicates
-    //   );
-    //   return true;
-    // } else {
-    //   // Song already exists, do not insert it again
-    //   print("Song already exists in the recently played list.");
-    //   return false;
-    // }
   }
 
   Future<List<SaveSongModel>> getAllRecentlyPlayedSong() async {

@@ -57,6 +57,7 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
       String songFile = data['songFile'] as String;
       int categoryID = data["categoryID"] as int;
       int albumID = data['albumID'] as int;
+      String translation = data['translation'] as String;
       List<AlbumDataMusicModel> SongList = data['albumSongList'] as List<AlbumDataMusicModel>;
       BlocProvider.of<PlaylistBloc>(context).add(SearchSongIDEvent(songID: songID));
 
@@ -70,7 +71,8 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
           second: songDataModel.second,
           categoryID: categoryID,
           albumID: albumID,
-          songList: SongList
+          songList: SongList,
+        translation: translation
       );
 
       MiniPlayerRepo().saveToMiniPlayer(song);
@@ -103,19 +105,22 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
 
                   if (state is AudioPlayedState) {
 
+                    print(state.songModel.translation);
+
                     var songID = state.songModel.id;
 
                     var path = state.songModel.fileSource!.replaceRange(4, 5, "");
 
                     SaveSongModel recentlyPlayedSongIdModel = SaveSongModel(
-                        id: songID,
-                        singerName: state.songModel.singerName,
-                        audioFileAlbumId: albumID,
-                        audioFileSec: state.songModel.second,
-                        audioFileMin: state.songModel.minute,
-                        audioFilePath: path,
-                        imageFilePath: songImage,
-                        songName: songName
+                      id: songID,
+                      singerName: state.songModel.singerName,
+                      audioFileAlbumId: albumID,
+                      audioFileSec: state.songModel.second,
+                      audioFileMin: state.songModel.minute,
+                      audioFilePath: path,
+                      imageFilePath: songImage,
+                      songName: songName,
+                      translation: state.songModel.translation
                     );
 
                     BlocProvider.of<RecentlyPlaySongBloc>(context).add(
@@ -161,6 +166,7 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
                               albumAllSongsList: albumSongList,
                               albumID: albumID,
                               categoryID: categoryID,
+                              translation: state.songModel.translation ?? "This song no translation",
                             )
                                 : LandscapePlaySongPage(
                               controller: _controller,
@@ -176,7 +182,8 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
                               albumID: albumID,
                               categoryID: categoryID,
                               orientation: orientation,
-                              pageName: pageName,),
+                              pageName: pageName,
+                              translation: state.songModel.translation! ?? ""),
                           );
                         }
                     );

@@ -1,7 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:turkish_music_app/data/model/register_model.dart';
+import 'package:turkish_music_app/data/model/user_exist_model.dart';
+import '../../data/model/login_model.dart';
 import '../../data/model/user_model.dart';
 import '../../data/network/api_base_helper.dart';
 
@@ -14,70 +17,116 @@ class UserRepository {
       'email': email});
 
     final response = await api.post("/api/User/registerPublic",body);
-
-    if (response.statusCode == 200) {
-      return 'sent';
+    var responseModel = RegisterModel.fromJson(jsonDecode(response.body));
+    if (responseModel.success!) {
+      var accessToken = responseModel.data;
+      await savedAccessTokenValue(accessToken!);
+      return 'success';
     }
     else {
-      var parsedJson = json.decode(response.body);
-      var message = parsedJson['message'];
-      return message;
+      var parsedJson = RegisterModel.fromJson(jsonDecode(response.body));
+      return parsedJson.message;
     }
   }
 
+  //alishakoori89@gmail.com
 
-  firstLogin(String email) async {
 
-    await dotenv.load();
-    final String? apiKey = dotenv.get("apiKey");
-
+  FutureOr<String?> firstStepLogin(String email) async {
     ApiBaseHelper api = ApiBaseHelper();
 
-    var body = jsonEncode({'email': email, "verificationToken": apiKey});
-    final response = await api.post("/api/User/FirstStepLogin", body);
-
-    var responseData = jsonDecode(response.body);
-
-    if (response.statusCode == 200) {
-      return true;
-    }
-    else if (response.statusCode == 401){
-      return false;
-    }
-    else if (response.statusCode == 404){
-      return false;
-    }
-  }
-
-  Future<String> userExist(String email) async{
-    await dotenv.load();
-    final String? apiKey = dotenv.get("apiKey");
-
-    ApiBaseHelper api = ApiBaseHelper();
-
-    var body = jsonEncode({'email': email, "verificationToken": apiKey});
-    final response = await api.post("/api/User/FirstStepLogin", body);
-    var responseData = jsonDecode(response.body);
-    return responseData['message'];
-  }
-
-  FutureOr<bool> secondLogin(String email, String verificationToken) async {
-
-    ApiBaseHelper api = ApiBaseHelper();
     var body = jsonEncode({
       'email': email,
-      "verificationToken": verificationToken});
-    final response = await api.post("/api/User/SecondStepLogin", body);
-    var parsedJson = json.decode(response.body);
+      "verificationToken": 'string',
+    });
 
-    var accessToken = parsedJson['data'];
+    print('email: $email');
+    print('body: $body');
 
-    if (response.statusCode == 200) {
-      await savedAccessTokenValue(accessToken);
-      return true;
+    try {
+      final response = await api.post("/api/User/FirstStepLogin", body);
+
+      print('response: $response');
+
+      if (response['success'] == true) {
+        print('Login success');
+        return 'success';
+      } else {
+        print('Login failed response');
+        var parsedJson = RegisterModel.fromJson(response);
+        print('Parsed error message: ${parsedJson.message}');
+        return parsedJson.message ?? 'خطایی رخ داده است';
+      }
+    } catch (e, stackTrace) {
+      print('Exception during firstStepLogin: $e');
+      print('StackTrace: $stackTrace');
+      if (e is DioException) {
+        // اگر از Dio استفاده می‌کنی
+        print('DioException details:');
+        print('Type: ${e.type}');
+        print('Message: ${e.message}');
+        print('Response: ${e.response?.data}');
+        return e.response?.data.toString() ?? 'خطای شبکه یا سرور';
+      }
+      return 'خطای نامشخص: ${e.toString()}';
     }
-    else {
-      return false;
+  }
+
+  Future<Map<String, dynamic>> userExist(String email) async{
+
+    ApiBaseHelper api = ApiBaseHelper();
+
+    var body = jsonEncode({'email': email, "isAdmin": false});
+    final response = await api.post("/api/User/registerPublic", body);
+    var responseModel = UserExistModel.fromJson(jsonDecode(response.body));
+    return {"message": responseModel.message!, "statusCode": responseModel.success};
+  }
+
+  FutureOr<String?> secondLogin(String email, String verificationToken) async {
+    final ApiBaseHelper api = ApiBaseHelper();
+
+    final body = jsonEncode({
+      'email': email,
+      'verificationToken': verificationToken,
+    });
+
+    print('📤 secondLogin request');
+    print('email: $email');
+    print('body: $body');
+
+    try {
+      final response = await api.post("/api/User/SecondStepLogin", body);
+
+      print('📥 secondLogin response: $response');
+
+      final json = response is Map<String, dynamic>
+          ? response
+          : jsonDecode(response.toString());
+
+      final responseModel = RegisterModel.fromJson(json);
+
+      if (responseModel.success == true) {
+        print('✅ Login success, saving accessToken...');
+        final accessToken = responseModel.data;
+        await savedAccessTokenValue(accessToken!);
+        return 'success';
+      } else {
+        print('❌ Login failed - Message: ${responseModel.message}');
+        return responseModel.message ?? 'ورود ناموفق بود';
+      }
+    } catch (e, stackTrace) {
+      print('❗ Exception during secondLogin: $e');
+      print('StackTrace: $stackTrace');
+
+      if (e is DioException) {
+        print('❗ DioException details:');
+        print('Type: ${e.type}');
+        print('Message: ${e.message}');
+        print('Response: ${e.response?.data}');
+        return e.response?.data?.toString() ?? 'خطای شبکه یا سرور';
+      }
+
+      return 'خطای غیرمنتظره: ${e.toString()}';
     }
   }
 
@@ -106,6 +155,7 @@ class UserRepository {
 
   savedAccessTokenValue(String accessToken) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
+    print(accessToken);
     prefs.setString('accessToken', accessToken);
   }
 

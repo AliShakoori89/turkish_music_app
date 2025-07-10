@@ -79,6 +79,7 @@ class CategoryMusicsModel {
   int? albumId;
   CategoryAlbumModel? album;
   String? creationDate;
+  String? translation;
 
   CategoryMusicsModel(
       {this.id,
@@ -93,7 +94,8 @@ class CategoryMusicsModel {
         this.categories,
         this.albumId,
         this.album,
-        this.creationDate});
+        this.creationDate,
+      this.translation});
 
   CategoryMusicsModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -114,6 +116,7 @@ class CategoryMusicsModel {
     albumId = json['albumId'];
     album = json['album'] != null ? new CategoryAlbumModel.fromJson(json['album']) : null;
     creationDate = json['creationDate'];
+    translation = json['translation'];
   }
 
   Map<String, dynamic> toJson() {
@@ -135,6 +138,7 @@ class CategoryMusicsModel {
       data['album'] = this.album!.toJson();
     }
     data['creationDate'] = this.creationDate;
+    data['translation'] = this.translation;
     return data;
   }
 }

@@ -120,6 +120,10 @@ class _SingerPageState extends State<SingerPage> {
 
                             var newPath = path.replaceAll(" ", "%20");
 
+                            print(state.singerAllAlbum[index].musics![0].translation);
+                            print('**************************************************************************************');
+                            print(state.singerAllAlbum[index].translation);
+
                             SongDataModel songDataModel = SongDataModel(
                               id : state.singerAllAlbum[index].musics![0].id,
                               name: state.singerAllAlbum[index].musics![0].name,
@@ -131,6 +135,7 @@ class _SingerPageState extends State<SingerPage> {
                               album: null,
                               albumId: state.singerAllAlbum[index].id,
                               categories: null,
+                              translation: state.singerAllAlbum[index].musics![0].translation
                             );
 
                             context.push(
@@ -145,7 +150,8 @@ class _SingerPageState extends State<SingerPage> {
                                 'pageName': "SingerPage",
                                 'albumSongList': state.singerAllAlbum[index].musics!,
                                 'songDataModel': songDataModel,
-                                'categoryID': 0
+                                'categoryID': 0,
+                                'translation': songDataModel.translation
                               },
                             );
                           },
@@ -236,6 +242,7 @@ class _SingerPageState extends State<SingerPage> {
                             album: null,
                             albumId: state.singerAllAlbum[index].id,
                             categories: null,
+                            translation: state.singerAllAlbum[index].musics![0].translation
                           );
 
                           context.push(
@@ -250,7 +257,8 @@ class _SingerPageState extends State<SingerPage> {
                               'pageName': "SingerPage",
                               'albumSongList': state.singerAllAlbum[index].musics!,
                               'songDataModel': songDataModel,
-                              'categoryID': 0
+                              'categoryID': 0,
+                              'translation': songDataModel.translation
                             },
                           );
                         },

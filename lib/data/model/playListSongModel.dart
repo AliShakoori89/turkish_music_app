@@ -75,6 +75,7 @@ class PlaylistMusicModel {
   String? singerName;
   int? albumId;
   PlaylistAlbumModel? album;
+  String? translation;
 
   PlaylistMusicModel(
       {this.id,
@@ -86,7 +87,9 @@ class PlaylistMusicModel {
         this.categories,
         this.singerName,
         this.albumId,
-        this.album});
+        this.album,
+        this.translation
+      });
 
   PlaylistMusicModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -104,6 +107,7 @@ class PlaylistMusicModel {
     singerName = json['singerName'];
     albumId = json['albumId'];
     album = json['album'] != null ? new PlaylistAlbumModel.fromJson(json['album']) : null;
+    translation = json['translation'];
   }
 
   Map<String, dynamic> toJson() {
@@ -125,6 +129,7 @@ class PlaylistMusicModel {
     if (this.album != null) {
       data['album'] = this.album!.toJson();
     }
+    data['translation'] = this.translation;
     return data;
   }
 }

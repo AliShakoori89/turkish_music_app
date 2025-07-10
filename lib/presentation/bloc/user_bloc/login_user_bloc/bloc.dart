@@ -11,7 +11,6 @@ class LoginUserBloc extends Bloc<LoginUserEvent, LoginUserState> {
 
       LoginUserState.initial()){
     on<FirstLoginEvent>(_mapFirstLoginEventToState);
-    on<UserExistEvent>(_mapUserExistEventToState);
     on<SecondLoginEvent>(_mapSecondLoginEventToState);
   }
 
@@ -20,32 +19,12 @@ class LoginUserBloc extends Bloc<LoginUserEvent, LoginUserState> {
     try {
       emit(state.copyWith(status: UserStatus.loading));
 
-      print("1111111111111111111111               "+event.email);
-
-      final bool? firstLoginStatus = await userRepository.firstLogin(event.email);
+      final String? firstLoginStatus = await userRepository.firstStepLogin(event.email);
 
       emit(
         state.copyWith(
           status: UserStatus.success,
-          firstRegisterStatus: firstLoginStatus
-        ),
-      );
-    } catch (error) {
-      emit(state.copyWith(status: UserStatus.error));
-    }
-  }
-
-  void _mapUserExistEventToState(
-      UserExistEvent event, Emitter<LoginUserState> emit) async {
-    try {
-      emit(state.copyWith(status: UserStatus.loading));
-
-      final String? userExist = await userRepository.userExist(event.email);
-
-      emit(
-        state.copyWith(
-            status: UserStatus.success,
-            userExist: userExist
+          firstRegisterStatus: firstLoginStatus == 'success' ? true : false
         ),
       );
     } catch (error) {
@@ -58,12 +37,12 @@ class LoginUserBloc extends Bloc<LoginUserEvent, LoginUserState> {
     try {
       emit(state.copyWith(status: UserStatus.loading));
 
-      final bool? secondLoginStatus = await userRepository.secondLogin(event.email, event.verificationToken);
+      final String? secondLoginStatus = await userRepository.secondLogin(event.email, event.verificationToken);
 
       emit(
         state.copyWith(
             status: UserStatus.success,
-            secondRegisterStatus: secondLoginStatus
+            secondRegisterStatus: secondLoginStatus == 'success' ? true : false
         ),
       );
     } catch (error) {

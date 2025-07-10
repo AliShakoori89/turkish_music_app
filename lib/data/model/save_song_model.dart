@@ -8,10 +8,12 @@ class SaveSongModel {
   String? audioFileSec;
   String? albumName;
   int? audioFileAlbumId;
+  String? translation;
 
   SaveSongModel({this.id, this.songName, this.singerName,
   this.audioFilePath, this.imageFilePath, this.audioFileMin,
-  this.audioFileSec, this.audioFileAlbumId, this.albumName});
+  this.audioFileSec, this.audioFileAlbumId, this.albumName,
+  this.translation});
 
   Map<String, dynamic> toJson() {
     return {
@@ -23,7 +25,8 @@ class SaveSongModel {
       "audioFileMin": audioFileMin,
       "audioFileSec": audioFileSec,
       "albumName": albumName,
-      "audioFileAlbumId": audioFileAlbumId
+      "audioFileAlbumId": audioFileAlbumId,
+      "translation": translation
     };
   }
 
@@ -37,7 +40,8 @@ class SaveSongModel {
       audioFileMin: parsedJson["audioFileMin"],
       audioFileSec: parsedJson['audioFileSec'],
       albumName: parsedJson['albumName'],
-      audioFileAlbumId: parsedJson['audioFileAlbumId']
+      audioFileAlbumId: parsedJson['audioFileAlbumId'],
+      translation: parsedJson['translation']
     );
   }
 }

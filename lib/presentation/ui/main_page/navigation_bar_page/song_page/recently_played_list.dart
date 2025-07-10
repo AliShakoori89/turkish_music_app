@@ -111,6 +111,7 @@ class _RecentlyPlaylistState extends State<RecentlyPlaylist> {
                               album: null,
                               albumId: state.allRecentlySongs[index].albumId,
                               categories: null,
+                              translation: state.allRecentlySongs[index].translation
                             );
 
                             context.push(
@@ -125,7 +126,8 @@ class _RecentlyPlaylistState extends State<RecentlyPlaylist> {
                                 'pageName': "RecentlyPlaylist",
                                 'albumSongList': state.allRecentlySongs,
                                 'songDataModel': songDataModel,
-                                'categoryID': 0
+                                'categoryID': 0,
+                                'translation': songDataModel.translation
                               },
                             );
                           })),

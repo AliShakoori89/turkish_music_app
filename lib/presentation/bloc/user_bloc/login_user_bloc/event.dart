@@ -14,17 +14,6 @@ class FirstLoginEvent extends LoginUserEvent{
   List<Object> get props => [email];
 }
 
-class UserExistEvent extends LoginUserEvent{
-  final String email;
-
-  UserExistEvent({
-    required this.email,
-  });
-
-  @override
-  List<Object> get props => [email];
-}
-
 class SecondLoginEvent extends LoginUserEvent{
   final String email;
   final String verificationToken;
