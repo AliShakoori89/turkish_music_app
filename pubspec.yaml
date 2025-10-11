@@ -66,7 +66,6 @@ dependencies:
   delayed_widget: ^1.1.2
   dio: ^5.7.0
   fluttertoast: ^8.2.10
-  overflow_text_animated: ^0.0.6
   otp_timer_button: ^1.1.1
   permission_handler: ^11.3.1
   baseflow_plugin_template: ^2.2.0
@@ -84,7 +83,7 @@ dependencies:
   just_audio: ^0.9.46
   just_audio_background: ^0.0.1-beta.17
   audio_service: ^0.18.17
-  flutter_foreground_task: ^9.1.0
+#  flutter_foreground_task: ^9.1.0
   pin_code_fields: ^8.0.0
 
 
