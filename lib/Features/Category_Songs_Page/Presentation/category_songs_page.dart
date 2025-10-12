@@ -134,7 +134,8 @@ class _CategorySongPageState extends State<CategorySongPage> {
                                         .toList(),
                                     'songDataModel': songDataModel,
                                     'categoryID': widget.categoryID,
-                                    'translation': songDataModel.translation
+                                    'translation': songDataModel.translation  ?? '',
+                                    'isMiniPlaying': false
                                   },
                                 );
                               },

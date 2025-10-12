@@ -23,6 +23,10 @@ class PlaySongPage extends StatefulWidget {
 
   static String routeName = "PlaySongPage";
 
+  final bool isMiniPlaying;
+
+  const PlaySongPage({super.key, required this.isMiniPlaying});
+
   @override
   State<PlaySongPage> createState() => PlaySongPageState();
 }
@@ -44,13 +48,19 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
       SongDataModel songDataModel = data['songDataModel'] as SongDataModel;
       List<AlbumDataMusicModel> albumSongList = data['albumSongList'] as List<AlbumDataMusicModel>;
 
-      // Adding the event after the first frame is rendered
-      BlocProvider.of<AudioControlBloc>(context).add(
-          PlaySongEvent(
-            currentSong: songDataModel,
-            currentAlbum: albumSongList,
-          )
-      );
+      final audioBloc = BlocProvider.of<AudioControlBloc>(context);
+
+      if(widget.isMiniPlaying == false){
+      // بررسی: اگر آهنگ فعلی همین آهنگه، پخش رو دوباره شروع نکن
+      if (audioBloc.state is! AudioPlayedState ||
+          (audioBloc.state as AudioPlayedState).songModel.id != songDataModel.id) {
+        // فقط وقتی آهنگ متفاوتی انتخاب شده باشه:
+        audioBloc.add(PlaySongEvent(
+          currentSong: songDataModel,
+          currentAlbum: albumSongList,
+        ));
+      }
+    }
 
       String songName = data['songName'] as String;
       int songID = data['songID'] as int;
@@ -64,23 +74,30 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
       BlocProvider.of<PlaylistBloc>(context).add(SearchSongIDEvent(songID: songID));
 
       MiniPlayerModel song = MiniPlayerModel(
-          songID: songID,
-          songName: songName,
-          songsSingerName: singerName,
-          songImagePath: songImage,
-          songFilePath: songFile,
-          minute: songDataModel.minute,
-          second: songDataModel.second,
-          categoryID: categoryID,
-          albumID: albumID,
-          songList: SongList,
+        songID: songID,
+        songName: songName,
+        songsSingerName: singerName,
+        songImagePath: songImage,
+        songFilePath: songFile,
+        minute: songDataModel.minute,
+        second: songDataModel.second,
+        categoryID: categoryID,
+        albumID: albumID,
+        songList: SongList,
         translation: translation
       );
 
       MiniPlayerRepo().saveToMiniPlayer(song);
     });
 
-    BlocProvider.of<PlayButtonStateBloc>(context).add(SetPlayButtonStateEvent(playButtonState: true));
+    final playButtonBloc = BlocProvider.of<PlayButtonStateBloc>(context);
+
+// فقط اگر وضعیت فعلی هنوز لود نشده یا مقدارش false هست، true کن
+//     if (playButtonBloc.state.playButtonState == false) {
+//       playButtonBloc.add(SetPlayButtonStateEvent(playButtonState: true));
+//     }
+
+    // BlocProvider.of<PlayButtonStateBloc>(context).add(SetPlayButtonStateEvent(playButtonState: true));
 
   }
 
@@ -107,9 +124,6 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
                 builder: (context, state) {
 
                   if (state is AudioPlayedState) {
-
-                    print('111111111111111111111111111111');
-                    print(state.songModel.translation);
 
                     var songID = state.songModel.id;
 

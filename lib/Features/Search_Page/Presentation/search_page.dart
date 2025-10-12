@@ -192,7 +192,8 @@ class _searchPageState extends State<SearchPage> with SingleTickerProviderStateM
                                                               'albumSongList': <AlbumDataMusicModel>[],
                                                               'songDataModel': songDataModel,
                                                               'categoryID': 0,
-                                                              'translation': songDataModel.translation
+                                                              'translation': songDataModel.translation  ?? '',
+                                                              'isMiniPlaying': false
                                                             },
                                                           );
                                                         },
@@ -333,7 +334,8 @@ class _searchPageState extends State<SearchPage> with SingleTickerProviderStateM
                                                               'albumSongList': allAlbum[index].musics!,
                                                               'songDataModel': songDataModel,
                                                               'categoryID': 0,
-                                                              'translation': songDataModel.translation
+                                                              'translation': songDataModel.translation  ?? '',
+                                                              'isMiniPlaying': false
                                                             },
                                                           );
                                                         },

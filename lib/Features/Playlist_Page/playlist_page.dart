@@ -92,8 +92,6 @@ class _PlaylistPageState extends State<PlaylistPage> {
                           playListSongs.add(albumDataMusicModel);
                         }
 
-
-
                         context.push(
                           '/'+PlaySongPage.routeName,
                           extra: {
@@ -107,7 +105,8 @@ class _PlaylistPageState extends State<PlaylistPage> {
                             'albumSongList': playListSongs,
                             'songDataModel': songDataModel,
                             'categoryID': 0,
-                            'translation': songDataModel.translation
+                            'translation': songDataModel.translation ?? '',
+                            'isMiniPlaying': false
                           },
                         );
                       },

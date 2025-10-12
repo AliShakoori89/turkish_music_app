@@ -65,6 +65,7 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList> with Sing
               children: [
                 ListView.builder(
                   itemCount: widget.categoryAllSongs.length,
+                  physics: const NeverScrollableScrollPhysics(),
                   cacheExtent: 1000,
                   shrinkWrap: true,
                   itemBuilder: (BuildContext context, int index) {

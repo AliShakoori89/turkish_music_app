@@ -101,7 +101,8 @@ class _NewSongState extends State<NewSong>{
                               .toList(),
                           'songDataModel': songDataModel,
                           'categoryID': 0,
-                          'translation': songDataModel.translation
+                          'translation': songDataModel.translation  ?? '',
+                          'isMiniPlaying': false
                         },
                       );
                     },

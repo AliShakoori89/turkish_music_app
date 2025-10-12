@@ -147,7 +147,8 @@ class _SingerPageState extends State<SingerPage> {
                                 'albumSongList': state.singerAllAlbum[index].musics!,
                                 'songDataModel': songDataModel,
                                 'categoryID': 0,
-                                'translation': songDataModel.translation
+                                'translation': songDataModel.translation ?? '',
+                                'isMiniPlaying': false
                               },
                             );
                           },
@@ -254,7 +255,8 @@ class _SingerPageState extends State<SingerPage> {
                               'albumSongList': state.singerAllAlbum[index].musics!,
                               'songDataModel': songDataModel,
                               'categoryID': 0,
-                              'translation': songDataModel.translation
+                              'translation': songDataModel.translation ?? '',
+                              'isMiniPlaying': false
                             },
                           );
                         },

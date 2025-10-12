@@ -80,8 +80,9 @@ class _AllNewSongsPageState extends State<AllNewSongsPage> {
                           'albumSongList': state.allNewSong.map((categoryMusic) => AlbumDataMusicModel.fromNewSongDataModel(categoryMusic))
                               .toList(),
                           'songDataModel': songDataModel,
-                          'translation': songDataModel.translation,
-                          'categoryID': 0
+                          'translation': songDataModel.translation ?? '',
+                          'categoryID': 0,
+                          'isMiniPlaying': false
                         },
                       );
                     },

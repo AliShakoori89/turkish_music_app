@@ -100,7 +100,8 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
                             //     .toList(),
                             'songDataModel': songDataModel,
                             'categoryID': 0,
-                            'translation': songDataModel.translation
+                            'translation': songDataModel.translation  ?? '',
+                            'isMiniPlaying': false
                           },
                         );
                       },
@@ -182,7 +183,8 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
                                       .toList(),
                                   'songDataModel': songDataModel,
                                   'categoryID': 0,
-                                  'translation': songDataModel.translation
+                                  'translation': songDataModel.translation  ?? '',
+                                  'isMiniPlaying': false
                                 },
                               );
 

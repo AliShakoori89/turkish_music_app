@@ -42,7 +42,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
   AudioControlBloc({required this.audioHandler}) : super(AudioControlInitial()) {
 
     _audioStream = audioHandler.playbackState.listen((playbackState) {
-      print("🎵 Playback State: ${playbackState.processingState}");
+      // print("🎵 Playback State: ${playbackState.processingState}");
       if (playbackState.processingState == AudioProcessingState.completed) {
         print("✅ Song completed.");
         add(SongCompletedEvent());

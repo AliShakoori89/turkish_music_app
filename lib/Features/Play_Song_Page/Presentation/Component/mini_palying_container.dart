@@ -17,6 +17,7 @@ class MiniPlayingContainer extends StatefulWidget {
 class _MiniPlayingContainerState extends State<MiniPlayingContainer> {
 
   final MiniPlayerRepo currentSong = MiniPlayerRepo();
+  final bool isMiniPlaying = true;
 
   @override
   Widget build(BuildContext context) {
@@ -68,6 +69,7 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer> {
                                     album: null,
                                     albumId: currentSong.song!.albumID,
                                     categories: null,
+                                    translation: currentSong.song!.translation
                                   );
 
                                   context.push(
@@ -79,10 +81,12 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer> {
                                       'singerName': songDataModel.singerName,
                                       'songImage': songDataModel.imageSource!,
                                       'albumID': songDataModel.albumId!,
-                                      'pageName': '',
+                                      'pageName': 'miniPlayingContainer',
                                       'albumSongList': currentSong.song!.songList,
                                       'songDataModel': songDataModel,
-                                      'categoryID': currentSong.song!.categoryID
+                                      'categoryID': currentSong.song!.categoryID,
+                                      'translation' : songDataModel.translation ?? '',
+                                      'isMiniPlaying': true
                                     },
                                   );
 

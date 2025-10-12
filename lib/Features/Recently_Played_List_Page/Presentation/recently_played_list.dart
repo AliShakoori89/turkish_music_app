@@ -127,7 +127,8 @@ class _RecentlyPlaylistState extends State<RecentlyPlaylist> {
                                 'albumSongList': state.allRecentlySongs,
                                 'songDataModel': songDataModel,
                                 'categoryID': 0,
-                                'translation': songDataModel.translation
+                                'translation': songDataModel.translation  ?? '',
+                                'isMiniPlaying': false
                               },
                             );
                           })),

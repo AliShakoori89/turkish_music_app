@@ -412,7 +412,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                         pageBuilder: (context, state) {
                           return CustomTransitionPage(
                             transitionDuration: Duration(seconds: 1),
-                            child: PlaySongPage(),
+                            child: PlaySongPage(isMiniPlaying: false,),
                             transitionsBuilder: (context, animation, secondaryAnimation, child) {
                               const begin = Offset(0.0, 1.0);  // Bottom to top transition
                               const end = Offset.zero;
