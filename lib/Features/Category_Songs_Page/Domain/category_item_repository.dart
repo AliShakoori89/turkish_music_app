@@ -26,7 +26,14 @@ class CategoryItemRepository {
         throw Exception("Access token not found");
       }
 
-      final response = await _dio.get("/api/Category/GetOneCategory/$categoryID");
+      final response = await _dio.get("/api/Category/GetOneCategory/$categoryID",
+        options: Options(
+          headers: {
+            'apikey': apiKey,
+            'Authorization': 'Bearer $accessToken',
+            'Content-Type': 'application/json',
+          },
+        ),);
 
       if (response.statusCode == 200) {
         final data = response.data is String ? jsonDecode(response.data) : response.data;

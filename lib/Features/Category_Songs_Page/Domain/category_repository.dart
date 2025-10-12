@@ -13,6 +13,11 @@ class CategoryRepository {
 
   Future<List<CategoryDataModel>> getAllCategory() async {
     try {
+
+      // 🔹 گرفتن توکن از SharedPreferences
+      final prefs = await SharedPreferences.getInstance();
+      final accessToken = prefs.getString('accessToken');
+
       final dio = Dio(
         BaseOptions(
           baseUrl: BaseUrl.baseURL,
@@ -28,6 +33,7 @@ class CategoryRepository {
         options: Options(
           headers: {
             'apikey': apiKey,
+            'Authorization': 'Bearer $accessToken',
             'Content-Type': 'application/json',
           },
         ),

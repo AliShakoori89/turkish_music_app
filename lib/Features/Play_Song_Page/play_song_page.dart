@@ -90,15 +90,6 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
       MiniPlayerRepo().saveToMiniPlayer(song);
     });
 
-    final playButtonBloc = BlocProvider.of<PlayButtonStateBloc>(context);
-
-// فقط اگر وضعیت فعلی هنوز لود نشده یا مقدارش false هست، true کن
-//     if (playButtonBloc.state.playButtonState == false) {
-//       playButtonBloc.add(SetPlayButtonStateEvent(playButtonState: true));
-//     }
-
-    // BlocProvider.of<PlayButtonStateBloc>(context).add(SetPlayButtonStateEvent(playButtonState: true));
-
   }
 
   @override

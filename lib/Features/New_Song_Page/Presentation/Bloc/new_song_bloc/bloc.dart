@@ -19,7 +19,7 @@ class NewSongBloc extends Bloc<NewSongEvent, NewSongState> {
     try {
       emit(state.copyWith(status: NewSongStatus.loading));
 
-      List<NewSongDataModel> newMusic = await newSongRepository.getNewMusic();
+      List<NewSongDataModel> newMusic = await newSongRepository.getAllNewMusic();
 
       emit(
         state.copyWith(
