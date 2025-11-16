@@ -21,17 +21,17 @@ class PlaylistBloc extends Bloc<PlayListEvent, PlaylistState> {
   void _mapAddMusicToPlaylistEventToState(
       AddMusicToPlaylistEvent event, Emitter<PlaylistState> emit) async {
     try {
-      emit(state.copyWith(status: PlayListStatus.loading));
 
       await playListRepository.addToPlayList(event.songID);
       playListRepository.addMusicIDToList(event.songID);
       List<PlaylistMusicModel> playlistSongs = await playListRepository.getMusicFromPlayList();
-
+      bool isFavorite =  playListRepository.isMusicInPlaylist(event.songID);
 
       emit(
         state.copyWith(
-            status: PlayListStatus.success,
-          playlistSongs: playlistSongs
+          status: PlayListStatus.success,
+          playlistSongs: playlistSongs,
+          isFavorite: isFavorite
         ),
       );
     } catch (error) {
@@ -42,21 +42,20 @@ class PlaylistBloc extends Bloc<PlayListEvent, PlaylistState> {
   void _mapRemoveMusicFromPlaylistEventToState(
       RemoveMusicFromPlaylistEvent event, Emitter<PlaylistState> emit) async {
     try {
-      emit(state.copyWith(status: PlayListStatus.loading));
 
       await playListRepository.removeFromPlayList(event.songID);
       playListRepository.removeMusicIDFromList(event.songID);
       List<PlaylistMusicModel> playlistSongs = await playListRepository.getMusicFromPlayList();
+      bool isFavorite =  playListRepository.isMusicInPlaylist(event.songID);
 
       emit(
         state.copyWith(
           status: PlayListStatus.success,
-          playlistSongs: playlistSongs
+          playlistSongs: playlistSongs,
+          isFavorite: isFavorite
         ),
       );
     } catch (error, stackTrace) {
-      print("Remove music error: $error");
-      print(stackTrace);
       emit(state.copyWith(status: PlayListStatus.error));
     }
   }
@@ -64,7 +63,6 @@ class PlaylistBloc extends Bloc<PlayListEvent, PlaylistState> {
   void _mapGetAllMusicInPlaylistEventToState(
       GetAllMusicInPlaylistEvent event, Emitter<PlaylistState> emit) async {
     try {
-      emit(state.copyWith(status: PlayListStatus.loading));
 
       List<PlaylistMusicModel> playlistSongs = await playListRepository.getMusicFromPlayList();
 
@@ -82,14 +80,14 @@ class PlaylistBloc extends Bloc<PlayListEvent, PlaylistState> {
   void _mapSaveSongIDEventToState(
       SaveSongIDEvent event, Emitter<PlaylistState> emit) async {
     try {
-      emit(state.copyWith(status: PlayListStatus.loading));
       playListRepository.addMusicIDToList(event.songID);
       bool isFavorite = playListRepository.isMusicInPlaylist(event.songID);
 
       emit(
         state.copyWith(
-            status: PlayListStatus.success,
-          isFavorite: isFavorite
+          isFavorite: isFavorite,
+          status: PlayListStatus.success,
+
         ),
       );
     } catch (error) {
@@ -100,7 +98,6 @@ class PlaylistBloc extends Bloc<PlayListEvent, PlaylistState> {
   void _mapRemoveSongIDEventToState(
       RemoveSongIDEvent event, Emitter<PlaylistState> emit) async {
     try {
-      emit(state.copyWith(status: PlayListStatus.loading));
       playListRepository.removeMusicIDFromList(event.songID);
       bool isFavorite =  playListRepository.isMusicInPlaylist(event.songID);
 
@@ -118,8 +115,10 @@ class PlaylistBloc extends Bloc<PlayListEvent, PlaylistState> {
   void _mapSearchSongIDEventToState(
       SearchSongIDEvent event, Emitter<PlaylistState> emit) async {
     try {
-      emit(state.copyWith(status: PlayListStatus.loading));
       bool isFavorite = playListRepository.isMusicInPlaylist(event.songID);
+
+      print("111111111111111111111111111111111111");
+      print(isFavorite);
       emit(
         state.copyWith(
           status: PlayListStatus.success,

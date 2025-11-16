@@ -49,17 +49,13 @@ class NewSongRepository {
           }
         }
 
-        debugPrint("✅ getNewMusic: ${list.length} new songs found");
         return list;
       } else {
-        debugPrint("❌ getNewMusic failed with status: ${response.statusCode}");
         return [];
       }
     } on DioException catch (e) {
-      debugPrint("⚠️ DioException in getNewMusic: ${e.response?.data ?? e.message}");
       return [];
     } catch (e) {
-      debugPrint("⚠️ General error in getNewMusic: $e");
       return [];
     }
   }
@@ -83,17 +79,13 @@ class NewSongRepository {
         // تمام آهنگ‌ها به ترتیب معکوس
         final allSongs = newSongModel.data?.reversed.toList() ?? [];
 
-        debugPrint("✅ getAllNewMusic: ${allSongs.length} songs found");
         return allSongs;
       } else {
-        debugPrint("❌ getAllNewMusic failed with status: ${response.statusCode}");
         return [];
       }
     } on DioException catch (e) {
-      debugPrint("⚠️ DioException in getAllNewMusic: ${e.response?.data ?? e.message}");
       return [];
     } catch (e) {
-      debugPrint("⚠️ General error in getAllNewMusic: $e");
       return [];
     }
   }

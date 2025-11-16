@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_pixels/image_pixels.dart';
 import 'package:turkish_music_app/Features/Play_Song_Page/Domain/mini_playing_container_repository.dart';
-
 import '../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import '../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
 import '../Recently_Played_List_Page/Presentation/Bloc/recently_play_song_bloc/bloc.dart';
@@ -41,8 +40,7 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
   @override
   void initState() {
     super.initState();
-
-    // Deferring the Bloc event call until after the widget is fully built
+        // Deferring the Bloc event call until after the widget is fully built
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final Map<String, dynamic> data = GoRouterState.of(context).extra as Map<String, dynamic>;
       SongDataModel songDataModel = data['songDataModel'] as SongDataModel;
@@ -51,16 +49,16 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
       final audioBloc = BlocProvider.of<AudioControlBloc>(context);
 
       if(widget.isMiniPlaying == false){
-      // بررسی: اگر آهنگ فعلی همین آهنگه، پخش رو دوباره شروع نکن
-      if (audioBloc.state is! AudioPlayedState ||
-          (audioBloc.state as AudioPlayedState).songModel.id != songDataModel.id) {
-        // فقط وقتی آهنگ متفاوتی انتخاب شده باشه:
-        audioBloc.add(PlaySongEvent(
-          currentSong: songDataModel,
-          currentAlbum: albumSongList,
-        ));
+        // بررسی: اگر آهنگ فعلی همین آهنگه، پخش رو دوباره شروع نکن
+        if (audioBloc.state is! AudioPlayedState ||
+            (audioBloc.state as AudioPlayedState).songModel.id != songDataModel.id) {
+          // فقط وقتی آهنگ متفاوتی انتخاب شده باشه:
+          audioBloc.add(PlaySongEvent(
+            currentSong: songDataModel,
+            currentAlbum: albumSongList,
+          ));
+        }
       }
-    }
 
       String songName = data['songName'] as String;
       int songID = data['songID'] as int;
@@ -74,20 +72,22 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
       BlocProvider.of<PlaylistBloc>(context).add(SearchSongIDEvent(songID: songID));
 
       MiniPlayerModel song = MiniPlayerModel(
-        songID: songID,
-        songName: songName,
-        songsSingerName: singerName,
-        songImagePath: songImage,
-        songFilePath: songFile,
-        minute: songDataModel.minute,
-        second: songDataModel.second,
-        categoryID: categoryID,
-        albumID: albumID,
-        songList: SongList,
-        translation: translation
+          songID: songID,
+          songName: songName,
+          songsSingerName: singerName,
+          songImagePath: songImage,
+          songFilePath: songFile,
+          minute: songDataModel.minute,
+          second: songDataModel.second,
+          categoryID: categoryID,
+          albumID: albumID,
+          songList: SongList,
+          translation: translation
       );
 
       MiniPlayerRepo().saveToMiniPlayer(song);
+      BlocProvider.of<PlaylistBloc>(context).add(SearchSongIDEvent(songID: songID));
+
     });
 
   }
@@ -121,15 +121,15 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
                     var path = state.songModel.fileSource!.replaceRange(4, 5, "");
 
                     SaveSongModel recentlyPlayedSongIdModel = SaveSongModel(
-                      id: songID,
-                      singerName: state.songModel.singerName,
-                      audioFileAlbumId: albumID,
-                      audioFileSec: state.songModel.second,
-                      audioFileMin: state.songModel.minute,
-                      audioFilePath: path,
-                      imageFilePath: songImage,
-                      songName: songName,
-                      translation: state.songModel.translation
+                        id: songID,
+                        singerName: state.songModel.singerName,
+                        audioFileAlbumId: albumID,
+                        audioFileSec: state.songModel.second,
+                        audioFileMin: state.songModel.minute,
+                        audioFilePath: path,
+                        imageFilePath: songImage,
+                        songName: songName,
+                        translation: state.songModel.translation
                     );
 
                     BlocProvider.of<RecentlyPlaySongBloc>(context).add(
@@ -178,21 +178,21 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
                               translation: state.songModel.translation ?? "This song no translation",
                             )
                                 : LandscapePlaySongPage(
-                              controller: _controller,
-                              songID: state.songModel.id!,
-                              songName: state.songModel.name!,
-                              singerName: state.songModel.singerName ?? "",
-                              songFilePath: state.songModel.fileSource!,
-                              saveSongModel: recentlyPlayedSongIdModel,
-                              minute: state.songModel.minute!,
-                              second: state.songModel.second!,
-                              songImagePath: state.songModel.imageSource!,
-                              albumAllSongsList: albumSongList,
-                              albumID: albumID,
-                              categoryID: categoryID,
-                              orientation: orientation,
-                              pageName: pageName,
-                              translation: state.songModel.translation! ?? ""),
+                                controller: _controller,
+                                songID: state.songModel.id!,
+                                songName: state.songModel.name!,
+                                singerName: state.songModel.singerName ?? "",
+                                songFilePath: state.songModel.fileSource!,
+                                saveSongModel: recentlyPlayedSongIdModel,
+                                minute: state.songModel.minute!,
+                                second: state.songModel.second!,
+                                songImagePath: state.songModel.imageSource!,
+                                albumAllSongsList: albumSongList,
+                                albumID: albumID,
+                                categoryID: categoryID,
+                                orientation: orientation,
+                                pageName: pageName,
+                                translation: state.songModel.translation! ?? ""),
                           );
                         }
                     );

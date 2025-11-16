@@ -46,17 +46,13 @@ class SingerRepository {
             .reversed
             .toList();
 
-        debugPrint("✅ getFamousSinger: ${bestSingers.length} best singers found");
         return bestSingers;
       } else {
-        debugPrint("❌ getFamousSinger failed with status: ${response.statusCode}");
         return [];
       }
     } on DioException catch (e) {
-      debugPrint("⚠️ DioException in getFamousSinger: ${e.response?.data ?? e.message}");
       return [];
     } catch (e) {
-      debugPrint("⚠️ General error in getFamousSinger: $e");
       return [];
     }
   }
@@ -82,17 +78,13 @@ class SingerRepository {
 
         final allSingers = singerModel.data ?? [];
 
-        debugPrint("✅ getAllSinger: ${allSingers.length} singers found");
         return allSingers;
       } else {
-        debugPrint("❌ getAllSinger failed with status: ${response.statusCode}");
         return [];
       }
     } on DioException catch (e) {
-      debugPrint("⚠️ DioException in getAllSinger: ${e.response?.data ?? e.message}");
       return [];
     } catch (e) {
-      debugPrint("⚠️ General error in getAllSinger: $e");
       return [];
     }
   }
@@ -121,19 +113,13 @@ class SingerRepository {
             .toList() ??
             [];
 
-        debugPrint("✅ getAllSingerName: ${allSingerName.length} singers found");
         return allSingerName;
       } else {
-        debugPrint(
-            "❌ getAllSingerName failed with status: ${response.statusCode}");
         return [];
       }
     } on DioException catch (e) {
-      debugPrint(
-          "⚠️ DioException in getAllSingerName: ${e.response?.data ?? e.message}");
       return [];
     } catch (e) {
-      debugPrint("⚠️ General error in getAllSingerName: $e");
       return [];
     }
   }

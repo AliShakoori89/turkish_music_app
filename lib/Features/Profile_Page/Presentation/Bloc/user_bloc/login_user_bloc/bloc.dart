@@ -20,8 +20,6 @@ class LoginUserBloc extends Bloc<LoginUserEvent, LoginUserState> {
       emit(state.copyWith(status: UserStatus.loading));
 
       final String? firstLoginStatus = await userRepository.firstStepLogin(event.email);
-      print('111111111111111111111111111111111111111');
-      print(firstLoginStatus);
 
       emit(
         state.copyWith(

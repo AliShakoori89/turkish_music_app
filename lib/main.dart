@@ -89,10 +89,8 @@ FutureOr<void> main() async{
   // Define the callback for notification responses
   void onNotificationResponse(NotificationResponse response) {
     if (response.actionId == 'id_open') {
-      print('Open button tapped! Payload: ${response.payload}');
       // Add logic to open or play the file
     } else if (response.actionId == 'id_dismiss') {
-      print('Dismiss button tapped!');
       // Handle dismiss action if needed
     }
   }
@@ -128,11 +126,7 @@ Future<void> requestStoragePermission() async {
     if (status.isDenied) {
       // Request the permission
       if (await Permission.storage.request().isGranted) {
-        // The permission is granted
-        print("Permission Granted");
       } else {
-        // The permission is denied
-        print("Permission Denied");
       }
     } else if (status.isGranted) {
       // The permission is already granted
@@ -143,7 +137,6 @@ Future<void> requestStoragePermission() async {
       await Permission.storage.request();
     }
   } else if (kIsWeb) {
-    print("Running on web - skipping permission check.");
   }
 
 }
@@ -214,9 +207,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     if (plugin != null) {
       final bool granted = await plugin.requestNotificationsPermission() ?? false;
       if (granted) {
-        print("Notification permission granted............................................");
       } else {
-        print("Notification permission denied............................................");
       }
     }
   }
@@ -412,7 +403,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                         pageBuilder: (context, state) {
                           return CustomTransitionPage(
                             transitionDuration: Duration(seconds: 1),
-                            child: PlaySongPage(isMiniPlaying: false,),
+                            child: PlaySongPage(isMiniPlaying: false),
                             transitionsBuilder: (context, animation, secondaryAnimation, child) {
                               const begin = Offset(0.0, 1.0);  // Bottom to top transition
                               const end = Offset.zero;

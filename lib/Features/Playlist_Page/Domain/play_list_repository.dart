@@ -57,10 +57,8 @@ class PlayListRepository {
         return false;
       }
     } on DioException catch (e) {
-      print('Dio error: ${e.response?.data ?? e.message}');
       return false;
     } catch (e) {
-      print('Unexpected error: $e');
       return false;
     }
   }
@@ -101,16 +99,11 @@ class PlayListRepository {
         debugPrint("✅ removeFromPlayList success");
         return true;
       } else {
-        debugPrint(
-            "❌ removeFromPlayList failed — Status: ${response.statusCode}, Data: ${response.data}");
         return false;
       }
     } on DioException catch (e) {
-      debugPrint(
-          "⚠️ DioException in removeFromPlayList: ${e.response?.data ?? e.message}");
       return false;
     } catch (e) {
-      debugPrint("⚠️ General error in removeFromPlayList: $e");
       return false;
     }
   }
@@ -146,14 +139,11 @@ class PlayListRepository {
           return [];
         }
       } else {
-        debugPrint("❌ getMusicFromPlayList failed with status: ${response.statusCode}");
         return [];
       }
     } on DioException catch (e) {
-      debugPrint("⚠️ DioException in getMusicFromPlayList: ${e.response?.data ?? e.message}");
       return [];
     } catch (e) {
-      debugPrint("⚠️ General error in getMusicFromPlayList: $e");
       return [];
     }
   }
@@ -173,8 +163,6 @@ class PlayListRepository {
   }
 
   bool isMusicInPlaylist(int id){
-    print(id);
-    print(playlistIDs);
     bool exist = playlistIDs.contains(id);
     print('exist                  '+exist.toString());
     if(exist){

@@ -12,18 +12,24 @@ import '../../../../Singer_Page/Presentation/Bloc/singer_bloc/event.dart';
 import '../../../../Singer_Page/Presentation/Bloc/singer_bloc/state.dart';
 import '../../../../Singer_Page/Presentation/singer_page.dart';
 
-class SingerContainer extends StatelessWidget {
+class SingerContainer extends StatefulWidget {
 
   @override
+  State<SingerContainer> createState() => _SingerContainerState();
+}
+
+class _SingerContainerState extends State<SingerContainer> {
+
+  @override
+  void initState() {
+    final singerBloc = BlocProvider.of<SingerBloc>(context);
+    singerBloc.add(GetFamousSingerEvent());
+    singerBloc.add(GetAllSingerNameEvent());
+    singerBloc.add(GetAllSingerEvent());
+    super.initState();
+  }
+  @override
   Widget build(BuildContext context) {
-
-    Orientation orientation = MediaQuery.of(context).orientation;
-
-    var width = double.infinity;
-
-    BlocProvider.of<SingerBloc>(context).add(GetFamousSingerEvent());
-    BlocProvider.of<SingerBloc>(context).add(GetAllSingerNameEvent());
-    BlocProvider.of<SingerBloc>(context).add(GetAllSingerEvent());
 
     return BlocBuilder<SingerBloc, SingerState>(builder: (context, state) {
 

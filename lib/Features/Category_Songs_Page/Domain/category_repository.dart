@@ -43,17 +43,14 @@ class CategoryRepository {
         final data = response.data is String ? jsonDecode(response.data) : response.data;
         final categoryModel = CategoryModel.fromJson(data);
 
-        debugPrint("✅ getAllCategory success: ${categoryModel.data?.length ?? 0} categories found");
 
         return categoryModel.data ?? [];
       } else {
         throw Exception("Failed to load categories. Status code: ${response.statusCode}");
       }
     } on DioException catch (e) {
-      debugPrint("⚠️ DioException in getAllCategory: ${e.response?.data ?? e.message}");
       rethrow;
     } catch (e) {
-      debugPrint("⚠️ General error in getAllCategory: $e");
       rethrow;
     }
   }

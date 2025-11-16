@@ -38,18 +38,14 @@ class CategoryItemRepository {
       if (response.statusCode == 200) {
         final data = response.data is String ? jsonDecode(response.data) : response.data;
         final categoryModel = CategoryDataModel.fromJson(data["data"]);
-        debugPrint("✅ getCategorySongs success for categoryID: $categoryID");
         return categoryModel;
       } else {
         throw Exception(
             "Failed to load category. Status code: ${response.statusCode}");
       }
     } on DioException catch (e) {
-      debugPrint(
-          "⚠️ DioException in getCategorySongs: ${e.response?.data ?? e.message}");
       rethrow;
     } catch (e) {
-      debugPrint("⚠️ General error in getCategorySongs: $e");
       rethrow;
     }
   }

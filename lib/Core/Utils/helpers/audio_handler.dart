@@ -18,7 +18,6 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
 
   MyAudioHandler() {
     _player.playerStateStream.listen((state) {
-      print("Player state changed: $state");
       playbackState.add(
         PlaybackState(
           controls: [
@@ -56,7 +55,6 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   Future<dynamic> customAction(String name, [Map<String, dynamic>? extras]) async {
     if (name == 'setUrl' && extras?['url'] != null) {
       final String url = extras!['url'];
-      print("🎵 Setting new URL: $url");
 
       try {
         await _player.setUrl(url);
@@ -164,25 +162,23 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
 
   @override
   Future<void> play() async {
-    print("Play method called");
-    await _player.play();
+    if (!_player.playing) {
+      await _player.play(); // فقط Play
+    }
   }
 
   @override
   Future<void> pause() async {
-    print("Pause method called");
     await _player.pause();
   }
 
   @override
   Future<void> stop() async {
-    print("Stop method called");
     await _player.stop();
   }
 
   @override
   Future<void> seek(Duration position) async {
-    print("Seek method called with position: $position");
     await _player.seek(position);
   }
 
@@ -210,5 +206,16 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
         return AudioProcessingState.completed;
       }
   }
+
+  Future<void> loadSong(MediaItem item) async {
+    mediaItem.add(item);
+
+    final url = Uri.encodeFull(item.extras?['url']);
+
+    await _player.setUrl(url);  // فقط اینجا صدا بزن
+
+    // پوزیشن صفر بشه → کاملاً طبیعی چون آهنگ تازه عوض شده
+  }
+
 
 }

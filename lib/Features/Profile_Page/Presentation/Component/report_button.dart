@@ -39,7 +39,6 @@ class ReportButton extends StatelessWidget {
 
     try {
       final sendReport = await send(message, smtpServer);
-      print('Message sent: ' + sendReport.toString());
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: const Text("Report Send Successfully",
       style: TextStyle(
@@ -47,10 +46,7 @@ class ReportButton extends StatelessWidget {
       )),
         backgroundColor: Colors.white.withValues(alpha: 0.3),));
     } on MailerException catch (e) {
-      print('Message not sent.');
-      print(e.message);
       for (var p in e.problems) {
-        print('Problem: ${p.code}: ${p.msg}');
       }
     }
   }

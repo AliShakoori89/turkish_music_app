@@ -22,9 +22,6 @@ class _PlayButtonState extends State<PlayButton> {
 
         var playStatus = state.playButtonState;
 
-        print('playStatus');
-        print(playStatus);
-
         return IconButton(
             padding: const EdgeInsets.all(1),
             onPressed: () async {

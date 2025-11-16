@@ -13,8 +13,10 @@ class PlaySongEvent extends AudioControlEvent {
 class PlayNextSongEvent extends AudioControlEvent {
   final List<AlbumDataMusicModel> currentAlbum;
   final String singerName;
+  final PlaylistBloc playlistBloc;
+  final PlayButtonStateBloc playButtonStateBloc;
 
-  PlayNextSongEvent({required this.currentAlbum, required this.singerName});
+  PlayNextSongEvent({required this.currentAlbum, required this.singerName, required this.playlistBloc, required this.playButtonStateBloc});
 }
 
 class PlayNextLocalSongEvent extends AudioControlEvent {
@@ -26,8 +28,10 @@ class PlayNextLocalSongEvent extends AudioControlEvent {
 class PlayPreviousSongEvent extends AudioControlEvent {
   final List<AlbumDataMusicModel> currentAlbum;
   final String singerName;
+  final PlaylistBloc playlistBloc;
+  final PlayButtonStateBloc playButtonStateBloc;
 
-  PlayPreviousSongEvent({required this.currentAlbum, required this.singerName});
+  PlayPreviousSongEvent({required this.currentAlbum, required this.singerName, required this.playlistBloc, required this.playButtonStateBloc});
 }
 
 class PlayPreviousLocalSongEvent extends AudioControlEvent {
@@ -41,9 +45,11 @@ class PauseSongEvent extends AudioControlEvent {}
 class PlaySelectedSongEvent extends AudioControlEvent {
   final SongDataModel currentSong;
   final List<AlbumDataMusicModel> currentAlbum;
+  final PlaylistBloc playlistBloc;
+  final PlayButtonStateBloc playButtonStateBloc;
 
-  PlaySelectedSongEvent({required this.currentSong
-    , required this.currentAlbum});
+  PlaySelectedSongEvent({
+    required this.currentSong, required this.currentAlbum, required this.playlistBloc, required this.playButtonStateBloc});
 }
 
 class initialSongEvent extends AudioControlEvent {}

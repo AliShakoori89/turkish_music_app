@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
+import '../../../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
 import 'playing_page_album_song_list_shimmer.dart';
 import '../../../../Core/Utils/widgets/no_image.dart';
 import '../../../Singer_Page/Data/album_model.dart';
@@ -96,11 +98,15 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList> with Sing
                           .add(PlaySelectedSongEvent(
                         currentSong: songDataModel,
                         currentAlbum: widget.categoryAllSongs,
+                        playlistBloc: context.read<PlaylistBloc>(),
+                          playButtonStateBloc: context.read<PlayButtonStateBloc>()
                       ));
 
                       context
                           .read<PlayButtonStateBloc>()
                           .add(SetPlayButtonStateEvent(playButtonState: true));
+
+                      BlocProvider.of<PlaylistBloc>(context).add(SearchSongIDEvent(songID: widget.songID));
 
                     },
                     child: Container(

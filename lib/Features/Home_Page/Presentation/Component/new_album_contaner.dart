@@ -48,8 +48,6 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
             var newAlbum = state.newAlbum;
             var width = MediaQuery.of(context).size.width;
 
-            print(MediaQuery.of(context).size.width);
-
             return SizedBox(
               height: orientation == Orientation.portrait
                   ? 300

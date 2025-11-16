@@ -136,7 +136,6 @@ class _PlaylistPageState extends State<PlaylistPage> {
                             Flexible(
                               child: IconButton(
                                   onPressed: (){
-                                    print(state.playlistSongs[index].id);
                                     BlocProvider.of<PlaylistBloc>(context).add(
                                         RemoveMusicFromPlaylistEvent(songID: state.playlistSongs[index].id!));
                                   },

@@ -54,7 +54,6 @@ class _DownloadPageState extends State<DownloadPage> {
       await player.setFilePath(filePath);
       await player.play();
     } catch (e) {
-      print("Error playing file: $e");
     }
   }
 

@@ -45,14 +45,11 @@ class UserRepository {
           return responseModel.message;
         }
       } else {
-        debugPrint("❌ requestPublic failed with status: ${response.statusCode}");
         return "Server error: ${response.statusCode}";
       }
     } on DioException catch (e) {
-      debugPrint("⚠️ DioException in requestPublic: ${e.response?.data ?? e.message}");
       return "Network error";
     } catch (e) {
-      debugPrint("⚠️ General error in requestPublic: $e");
       return "Unexpected error";
     }
   }
@@ -86,18 +83,14 @@ class UserRepository {
       response.data is String ? jsonDecode(response.data) : response.data;
 
       if (data['success'] == true) {
-        debugPrint('✅ firstStepLogin success');
         return 'success';
       } else {
         // 🔹 مستقیماً پیام سرور رو برگردون
         return data['message'] ?? 'خطا از سمت سرور بدون پیام مشخص';
       }
     } on DioException catch (e) {
-      debugPrint("⚠️ DioException in firstStepLogin: ${e.response?.data ?? e.message}");
       return e.response?.data?['message'] ?? 'خطای شبکه';
     } catch (e, stackTrace) {
-      debugPrint('⚠️ General error in firstStepLogin: $e');
-      debugPrint('StackTrace: $stackTrace');
       return 'خطای غیرمنتظره: ${e.toString()}';
     }
   }

@@ -62,7 +62,6 @@ class RecentlyPlaySongRepository {
     if (recentlyPlayedSongIdModel.singerName != null) {
       return await helper.saveRecentlyPlayedSong(recentlyPlayedSongIdModel);
     } else {
-      print("Singer name is null, skipping save.");
     }
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import '../../../Singer_Page/Data/album_model.dart';
 import '../Bloc/play_button_state_bloc/bloc.dart';
 import '../Bloc/play_button_state_bloc/event.dart';
@@ -22,14 +23,17 @@ class PreviousButton extends StatelessWidget {
         onPressed: () {
 
           context
-              .read<AudioControlBloc>()
-              .add(PlayPreviousSongEvent(
+            .read<AudioControlBloc>()
+            .add(PlayPreviousSongEvent(
               currentAlbum: albumSongs,
-              singerName: singerName));
+              singerName: singerName,
+              playlistBloc: context.read<PlaylistBloc>(),
+              playButtonStateBloc: context.read<PlayButtonStateBloc>()
+          ));
 
           context
-              .read<PlayButtonStateBloc>()
-              .add(SetPlayButtonStateEvent(playButtonState: true));
+            .read<PlayButtonStateBloc>()
+            .add(SetPlayButtonStateEvent(playButtonState: true));
 
         },
         icon: Container(

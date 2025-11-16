@@ -6,11 +6,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:turkish_music_app/Features/Recently_Played_List_Page/Domain/recently_play_song_repository.dart';
 import '../../../../../Core/Utils/helpers/audio_handler.dart';
+import '../../../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
+import '../../../../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
 import '../../../Domain/mini_playing_container_repository.dart';
 import '../../../../Singer_Page/Data/album_model.dart';
 import '../../../Data/miniplayer_model.dart';
 import '../../../Data/save_song_model.dart';
 import '../../../Data/song_model.dart';
+import '../play_button_state_bloc/bloc.dart';
+import '../play_button_state_bloc/event.dart';
 
 part 'audio_control_event.dart';
 part 'audio_control_state.dart';
@@ -39,12 +43,13 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
 
   final MyAudioHandler audioHandler;
 
+  MediaItem? _currentMediaItem;
+
+
   AudioControlBloc({required this.audioHandler}) : super(AudioControlInitial()) {
 
     _audioStream = audioHandler.playbackState.listen((playbackState) {
-      // print("🎵 Playback State: ${playbackState.processingState}");
       if (playbackState.processingState == AudioProcessingState.completed) {
-        print("✅ Song completed.");
         add(SongCompletedEvent());
       }
     });
@@ -63,6 +68,8 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
       _currentAlbum = event.currentAlbum;
       _playCurrentSong(emit);
       emit(AudioPlayedState(songModel: _currentSelectedSong!));
+      event.playlistBloc.add(SearchSongIDEvent(songID: _currentSelectedSong!.id!));
+      event.playButtonStateBloc.add(SetPlayButtonStateEvent(playButtonState: true));
     });
 
     on<PauseSongEvent>((event, emit) async {
@@ -98,6 +105,9 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
       _currentAlbum = event.currentAlbum;
       await _playNextSong(emit);
       emit(AudioPlayedState(songModel: _currentSelectedSong!));
+      event.playlistBloc.add(SearchSongIDEvent(songID: _currentSelectedSong!.id!));
+      event.playButtonStateBloc.add(SetPlayButtonStateEvent(playButtonState: true));
+
     });
 
     on<PlayNextLocalSongEvent>((event, emit) async {
@@ -109,6 +119,9 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
       _currentAlbum = event.currentAlbum;
       await _playPreviousSong(emit);
       emit(AudioPlayedState(songModel: _currentSelectedSong!));
+      event.playlistBloc.add(SearchSongIDEvent(songID: _currentSelectedSong!.id!));
+      event.playButtonStateBloc.add(SetPlayButtonStateEvent(playButtonState: true));
+
     });
 
     on<PlayPreviousLocalSongEvent>((event, emit) async {
@@ -154,7 +167,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
             audioFileSec: _currentSelectedSong!.second,
             imageFilePath: _currentSelectedSong!.imageSource,
             songName: _currentSelectedSong!.name,
-          translation: _currentSelectedSong!.translation
+            translation: _currentSelectedSong!.translation
         );
 
         MiniPlayerModel song = MiniPlayerModel(
@@ -190,7 +203,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
             audioFileSec: _currentSelectedSong!.second,
             imageFilePath: _currentSelectedSong!.imageSource,
             songName: _currentSelectedSong!.name,
-          translation: _currentSelectedSong!.translation
+            translation: _currentSelectedSong!.translation
         );
 
         MiniPlayerModel song = MiniPlayerModel(
@@ -233,7 +246,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
             audioFileSec: _currentSelectedSong!.second,
             imageFilePath: _currentSelectedSong!.imageSource,
             songName: _currentSelectedSong!.name,
-          translation: _currentSelectedSong!.translation
+            translation: _currentSelectedSong!.translation
         );
 
         MiniPlayerModel song = MiniPlayerModel(
@@ -271,7 +284,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
             audioFileSec: _currentSelectedSong!.second,
             imageFilePath: _currentSelectedSong!.imageSource,
             songName: _currentSelectedSong!.name,
-          translation: _currentSelectedSong!.translation
+            translation: _currentSelectedSong!.translation
         );
 
         MiniPlayerModel song = MiniPlayerModel(
@@ -302,55 +315,63 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
   Future<void> _playCurrentSong(Emitter<AudioControlState> emit) async {
     if (_currentSelectedSong == null) return;
 
-    // final String cleanedUrl = _currentSelectedSong!.fileSource!.replaceAll("]", "").trim();
+    print("🎵 URL to play => ${_currentSelectedSong!.fileSource}");
 
-    SaveSongModel saveSongModel = SaveSongModel(
-      id: _currentSelectedSong!.id,
-      singerName: _currentSelectedSong!.singerName,
-      audioFileAlbumId: _currentSelectedSong!.albumId,
-      audioFileMin: _currentSelectedSong!.minute,
-      audioFilePath: _currentSelectedSong!.fileSource,
-      audioFileSec: _currentSelectedSong!.second,
-      imageFilePath: _currentSelectedSong!.imageSource,
-      songName: _currentSelectedSong!.name,
-      translation: _currentSelectedSong!.translation,
+    // ذخیره در Recently Played
+    await recentlyPlaySongRepository.saveRecentlyPlayedSong(
+      SaveSongModel(
+        id: _currentSelectedSong!.id,
+        singerName: _currentSelectedSong!.singerName,
+        audioFileAlbumId: _currentSelectedSong!.albumId,
+        audioFileMin: _currentSelectedSong!.minute,
+        audioFilePath: _currentSelectedSong!.fileSource,
+        audioFileSec: _currentSelectedSong!.second,
+        imageFilePath: _currentSelectedSong!.imageSource,
+        songName: _currentSelectedSong!.name,
+        translation: _currentSelectedSong!.translation,
+      ),
     );
 
-    await recentlyPlaySongRepository.saveRecentlyPlayedSong(saveSongModel);
-
-    List<MediaItem> queue = [];
-    int nowCurrentIndex = 0;
-
-    for (int i = 0; i < _currentAlbum!.length; i++) {
-
-      // String songUrl = _currentAlbum![i].fileSource!.replaceAll("]", "").trim();
-
-      final mediaItem = MediaItem(
-        id: _currentAlbum![i].id.toString(),
-        album: saveSongModel.albumName,
-        title: _currentAlbum![i].name!,
-        artist: _currentAlbum![i].singerName,
-        artUri: Uri.parse(_currentAlbum![i].imageSource!),
-        duration: Duration(minutes: int.parse(_currentAlbum![i].minute!), seconds: int.parse(_currentAlbum![i].second!)),
-        extras: {'url': _currentAlbum![i].fileSource!, 'albumID': _currentAlbum![i].albumId},
+    // تبدیل آلبوم به MediaItem queue
+    final List<MediaItem> mediaQueue = _currentAlbum!.map((song) {
+      return MediaItem(
+        id: song.id.toString(),
+        album: song.albumId.toString(),
+        title: song.name!,
+        artist: song.singerName,
+        artUri: Uri.parse(song.imageSource!),
+        duration: Duration(
+          minutes: int.parse(song.minute!),
+          seconds: int.parse(song.second!),
+        ),
+        extras: {"url": song.fileSource},
       );
+    }).toList();
 
-      queue.add(mediaItem);
-    }
+    // بررسی index آهنگ جاری
+    final nowIndex = _currentAlbum!.indexWhere((s) => s.id == _currentSelectedSong!.id);
 
-    for (int i = 0; i < _currentAlbum!.length; i++) {
-      if (_currentAlbum![i].name == _currentSelectedSong!.name) {
-        print("Current Index: $i");
-        nowCurrentIndex = i;
-      }
-    }
+    // اگر queue خالی است یا تغییر کرده
+    bool isNewQueue = queue.isEmpty || queue.first.id != mediaQueue.first.id;
+    queue = mediaQueue;
+
+    final mediaItemToPlay = queue[nowIndex];
 
     try {
-      await audioHandler.setQueue(queue , nowCurrentIndex);
-      await audioHandler.customAction('setUrl', {'url': _currentSelectedSong!.fileSource!});
+
+      // فقط وقتی آهنگ جدید است load کنیم
+      if (_currentMediaItem?.id != mediaItemToPlay.id) {
+        _currentMediaItem = mediaItemToPlay;
+        await audioHandler.loadSong(mediaItemToPlay); // <-- load آهنگ جدید
+      }
+
+      // همیشه play یا resume
       await audioHandler.play();
+
+      // queue و current index را به audioHandler بدهیم
+      await audioHandler.setQueue(queue, nowIndex);
     } catch (e) {
-      print("🚨 Error in _playCurrentSong: $e");
+      print("🚨 Error in play: $e");
     }
   }
 

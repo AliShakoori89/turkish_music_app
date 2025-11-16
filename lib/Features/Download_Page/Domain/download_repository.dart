@@ -19,7 +19,6 @@ class DownloadRepository{
           _localPath + "/" + "${songName}.mp3",
         onReceiveProgress: (received, total) {
           if (total != -1) {
-            print('Downloading: ${(received / total * 100).toStringAsFixed(0)}%');
           }
         },);
       await showNotification('Download Complete', 'Your file has been downloaded.');
