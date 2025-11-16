@@ -26,4 +26,46 @@ class MiniPlayerModel{
     required this.songList,
     required this.translation
   });
+
+  // --------------------------
+  // Convert Model → JSON
+  // --------------------------
+  Map<String, dynamic> toJson() {
+    return {
+      "songID": songID,
+      "songName": songName,
+      "songsSingerName": songsSingerName,
+      "songImagePath": songImagePath,
+      "songFilePath": songFilePath,
+      "minute": minute,
+      "second": second,
+      "categoryID": categoryID,
+      "albumID": albumID,
+      "translation": translation,
+      "songList": songList?.map((e) => e.toJson()).toList(),
+    };
+  }
+
+  // --------------------------
+  // Convert JSON → Model
+  // --------------------------
+  factory MiniPlayerModel.fromJson(Map<String, dynamic> json) {
+    return MiniPlayerModel(
+      songID: json["songID"],
+      songName: json["songName"],
+      songsSingerName: json["songsSingerName"],
+      songImagePath: json["songImagePath"],
+      songFilePath: json["songFilePath"],
+      minute: json["minute"],
+      second: json["second"],
+      categoryID: json["categoryID"],
+      albumID: json["albumID"],
+      translation: json["translation"],
+      songList: json["songList"] != null
+          ? (json["songList"] as List)
+          .map((e) => AlbumDataMusicModel.fromJson(e))
+          .toList()
+          : null,
+    );
+  }
 }

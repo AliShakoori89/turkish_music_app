@@ -1,3 +1,5 @@
+import '../../../../Play_Song_Page/Presentation/Bloc/play_button_state_bloc/bloc.dart';
+
 abstract class AlbumEvent {
   List<Object> get props => [];
 }
@@ -35,8 +37,9 @@ class GetAlbumLengthEvent extends AlbumEvent{
 
 class GetAlbumAllSongsEvent extends AlbumEvent{
   final int albumId;
+  final PlayButtonStateBloc playButtonStateBloc;
 
-  GetAlbumAllSongsEvent({required this.albumId});
+  GetAlbumAllSongsEvent({required this.albumId, required this.playButtonStateBloc});
   @override
   List<Object> get props => [albumId];
 

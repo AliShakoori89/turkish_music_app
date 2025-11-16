@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:turkish_music_app/Features/Singer_Page/Presentation/Bloc/album_bloc/state.dart';
+import '../../../../Play_Song_Page/Presentation/Bloc/play_button_state_bloc/event.dart';
 import '../../../Domain/album_repository.dart';
 import '../../../../Main_Page/Data/new_album_model.dart';
 import '../../../Data/album_model.dart';
@@ -79,6 +80,7 @@ class AlbumBloc extends Bloc<AlbumEvent, AlbumState> {
     try {
       emit(state.copyWith(status: AlbumStatus.loading));
       List<AlbumDataMusicModel> albumAllSongs = await albumRepository.getAlbumAllSongsByID(event.albumId);
+      event.playButtonStateBloc.add(SetPlayButtonStateEvent(playButtonState: true));
       emit(
         state.copyWith(
             status: AlbumStatus.success,

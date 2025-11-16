@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import '../Data/miniplayer_model.dart';
 
 class MiniPlayerRepo{
@@ -6,7 +9,6 @@ class MiniPlayerRepo{
   factory MiniPlayerRepo(){
     return _miniPlayer;
   }
-
   MiniPlayerRepo._internal();
 
   final StreamController<bool> _miniPlayerController = StreamController<bool>.broadcast();
@@ -15,19 +17,31 @@ class MiniPlayerRepo{
 
   MiniPlayerModel? song;
 
-  MiniPlayerModel getMiniPlayerSong() => song!;
+  // -------------------------
+  // SAVE MODEL TO STORAGE
+  // -------------------------
+  Future<void> saveToMiniPlayer(MiniPlayerModel s) async {
+    song = s;
 
-  saveToMiniPlayer(MiniPlayerModel selectSong){
-    song?.songID = selectSong.songID;
-    song?.songName = selectSong.songName;
-    song?.songsSingerName = selectSong.songsSingerName;
-    song?.songImagePath = selectSong.songImagePath;
-    song?.songFilePath = selectSong.songFilePath;
-    song?.songList = selectSong.songList;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString("lastSong", jsonEncode(s.toJson()));
 
-    song = selectSong;
+    _miniPlayerController.add(true);
+  }
 
-    _miniPlayerController.sink.add(true);
+  // -------------------------
+  // LOAD MODEL FROM STORAGE
+  // -------------------------
+  Future<void> loadLastSong() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    if (!prefs.containsKey("lastSong")) return;
+
+    final data = jsonDecode(prefs.getString("lastSong")!);
+
+    song = MiniPlayerModel.fromJson(data);
+
+    _miniPlayerController.add(true);
   }
 
   void dispose() {

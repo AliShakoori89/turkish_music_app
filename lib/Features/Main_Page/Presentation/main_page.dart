@@ -25,6 +25,12 @@ class _MainPageState extends State<MainPage> {
   IconData? icon;
 
   @override
+  void initState() {
+    super.initState();
+    MiniPlayerRepo().loadLastSong();
+  }
+
+  @override
   Widget build(BuildContext context) {
 
     Orientation orientation = MediaQuery.of(context).orientation;
@@ -114,14 +120,10 @@ class _MainPageState extends State<MainPage> {
                     ],
                   ),
                 ),
-                MiniPlayerRepo().song != null
-                    ? currentRoute != 3
-                    ? Align(
+                Align(
                     alignment: Alignment.bottomCenter,
                     child: MiniPlayingContainer()
                 )
-                    : Center()
-                    : Center()
               ],
             ),
           )),

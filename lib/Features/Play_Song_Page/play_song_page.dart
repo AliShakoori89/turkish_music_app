@@ -88,6 +88,25 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
       MiniPlayerRepo().saveToMiniPlayer(song);
       BlocProvider.of<PlaylistBloc>(context).add(SearchSongIDEvent(songID: songID));
 
+      print('singerName');
+      print(singerName);
+      MiniPlayerRepo().saveToMiniPlayer(
+        MiniPlayerModel(
+            songID: songID,
+            songName: songName,
+            songsSingerName: singerName,
+            songImagePath: songImage,
+            songFilePath: songFile,
+            minute: songDataModel.minute,
+            second: songDataModel.second,
+            categoryID: categoryID,
+            albumID: albumID,
+            songList: SongList,
+            translation: translation
+
+        ),
+      );
+
     });
 
   }
