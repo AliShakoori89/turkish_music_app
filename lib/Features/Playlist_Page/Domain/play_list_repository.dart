@@ -9,7 +9,7 @@ import '../Data/playList_Song_Model.dart';
 
 class PlayListRepository {
 
-  List playlistIDs = [];
+  List<String> playlistIDs = [];
 
   final Dio _dio = Dio(
     BaseOptions(
@@ -154,16 +154,27 @@ class PlayListRepository {
     return accessToken;
   }
 
-  addMusicIDToList(int id){
-    playlistIDs.add(id);
+  addMusicIDToList(int id) async{
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    playlistIDs = prefs.getStringList('playlistIDs') ?? [];
+    playlistIDs.add(id.toString());
+    await prefs.setStringList('playlistIDs', playlistIDs);;
   }
 
-  removeMusicIDFromList(int id){
-    playlistIDs.remove(id);
+  removeMusicIDFromList(int id) async{
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    playlistIDs = prefs.getStringList('playlistIDs') ?? [];
+    playlistIDs.remove(id.toString());
+    await prefs.setStringList('playlistIDs', playlistIDs);;
   }
 
-  bool isMusicInPlaylist(int id){
-    bool exist = playlistIDs.contains(id);
+  Future<bool> isMusicInPlaylist(int id) async{
+
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    playlistIDs = prefs.getStringList('playlistIDs') ?? [];
+    print('playlistIDs');
+    print(playlistIDs);
+    bool exist = playlistIDs!.contains(id.toString());
     print('exist                  '+exist.toString());
     if(exist){
       return true;

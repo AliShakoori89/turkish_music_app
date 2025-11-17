@@ -25,7 +25,7 @@ class PlaylistBloc extends Bloc<PlayListEvent, PlaylistState> {
       await playListRepository.addToPlayList(event.songID);
       playListRepository.addMusicIDToList(event.songID);
       List<PlaylistMusicModel> playlistSongs = await playListRepository.getMusicFromPlayList();
-      bool isFavorite =  playListRepository.isMusicInPlaylist(event.songID);
+      bool isFavorite =  await playListRepository.isMusicInPlaylist(event.songID);
 
       emit(
         state.copyWith(
@@ -46,7 +46,7 @@ class PlaylistBloc extends Bloc<PlayListEvent, PlaylistState> {
       await playListRepository.removeFromPlayList(event.songID);
       playListRepository.removeMusicIDFromList(event.songID);
       List<PlaylistMusicModel> playlistSongs = await playListRepository.getMusicFromPlayList();
-      bool isFavorite =  playListRepository.isMusicInPlaylist(event.songID);
+      bool isFavorite =  await playListRepository.isMusicInPlaylist(event.songID);
 
       emit(
         state.copyWith(
@@ -81,7 +81,7 @@ class PlaylistBloc extends Bloc<PlayListEvent, PlaylistState> {
       SaveSongIDEvent event, Emitter<PlaylistState> emit) async {
     try {
       playListRepository.addMusicIDToList(event.songID);
-      bool isFavorite = playListRepository.isMusicInPlaylist(event.songID);
+      bool isFavorite = await playListRepository.isMusicInPlaylist(event.songID);
 
       emit(
         state.copyWith(
@@ -99,7 +99,7 @@ class PlaylistBloc extends Bloc<PlayListEvent, PlaylistState> {
       RemoveSongIDEvent event, Emitter<PlaylistState> emit) async {
     try {
       playListRepository.removeMusicIDFromList(event.songID);
-      bool isFavorite =  playListRepository.isMusicInPlaylist(event.songID);
+      bool isFavorite =  await playListRepository.isMusicInPlaylist(event.songID);
 
       emit(
         state.copyWith(
@@ -115,7 +115,7 @@ class PlaylistBloc extends Bloc<PlayListEvent, PlaylistState> {
   void _mapSearchSongIDEventToState(
       SearchSongIDEvent event, Emitter<PlaylistState> emit) async {
     try {
-      bool isFavorite = playListRepository.isMusicInPlaylist(event.songID);
+      bool isFavorite = await playListRepository.isMusicInPlaylist(event.songID);
 
       print("111111111111111111111111111111111111");
       print(isFavorite);
