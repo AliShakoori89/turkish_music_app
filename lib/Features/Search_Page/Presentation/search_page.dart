@@ -163,15 +163,12 @@ class _searchPageState extends State<SearchPage> with SingleTickerProviderStateM
                                                           : 50,
                                                       child: InkWell(
                                                         onTap: () {
-                                                          var path = allSong[index].fileSource!;
-
-                                                          var newPath = path.replaceAll(" ", "%20");
 
                                                           SongDataModel songDataModel = SongDataModel(
                                                               id: allSong[index].id,
                                                               name: allSong[index].name,
                                                               imageSource: allSong[index].imageSource,
-                                                              fileSource: newPath,
+                                                              fileSource: allSong[index].fileSource,
                                                               minute: allSong[index].minute,
                                                               second: allSong[index].second,
                                                               singerName: allSong[index].singerName,
@@ -183,7 +180,7 @@ class _searchPageState extends State<SearchPage> with SingleTickerProviderStateM
                                                           context.push('/' + PlaySongPage.routeName,
                                                             extra: {
                                                               'songName': songDataModel.name,
-                                                              'songFile': newPath,
+                                                              'songFile': songDataModel.fileSource,
                                                               'songID': songDataModel.id!,
                                                               'singerName': songDataModel.singerName,
                                                               'songImage': songDataModel.imageSource!,
@@ -295,17 +292,13 @@ class _searchPageState extends State<SearchPage> with SingleTickerProviderStateM
                                                       child: InkWell(
                                                         onTap: () {
 
-                                                          var path = allAlbum[index].musics![0].fileSource!;
-
-                                                          var newPath = path.replaceAll(" ", "%20");
-
                                                           SongDataModel
                                                               songDataModel =
                                                               SongDataModel(
                                                             id: allAlbum[index].musics![0].id,
                                                             name: allAlbum[index].musics![0].name,
                                                             imageSource: allAlbum[index].imageSource,
-                                                            fileSource: newPath,
+                                                            fileSource: allAlbum[index].musics![0].fileSource,
                                                             minute: allAlbum[index].musics![0].minute,
                                                             second: allAlbum[index].musics![0].second,
                                                             singerName: allAlbum[index].singer!.name,
@@ -325,7 +318,7 @@ class _searchPageState extends State<SearchPage> with SingleTickerProviderStateM
                                                           context.push('/' + PlaySongPage.routeName,
                                                             extra: {
                                                               'songName': songDataModel.name,
-                                                              'songFile': newPath,
+                                                              'songFile': songDataModel.fileSource,
                                                               'songID': songDataModel.id!,
                                                               'singerName': songDataModel.singerName,
                                                               'songImage': allAlbum[index].imageSource,

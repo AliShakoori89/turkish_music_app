@@ -69,15 +69,11 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
                       return GestureDetector(
                         onTap: (){
 
-                          var path = state.newAlbum[index].musics![0].fileSource!;
-
-                          var newPath = path.replaceAll(" ", "%20");
-
                           SongDataModel songDataModel = SongDataModel(
                               id : state.newAlbum[index].musics![0].id,
                               name: state.newAlbum[index].musics![0].name,
                               imageSource: state.newAlbum[index].musics![0].imageSource,
-                              fileSource: newPath,
+                              fileSource: state.newAlbum[index].musics![0].fileSource,
                               minute: state.newAlbum[index].musics![0].minute,
                               second: state.newAlbum[index].musics![0].second,
                               singerName: state.newAlbum[index].singer!.name,
@@ -91,7 +87,7 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
                             '/'+PlaySongPage.routeName,
                             extra: {
                               'songName': songDataModel.name,
-                              'songFile': newPath,
+                              'songFile': songDataModel.fileSource,
                               'songID': songDataModel.id!,
                               'singerName': songDataModel.singerName,
                               'songImage': songDataModel.imageSource,
@@ -237,7 +233,7 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
             }else if(state.status.isError){
               return CustomErrorText();
             }
-            return CustomErrorText();
+            return NewAlbumShimmerContainer();
           })
         ),
         const SizedBox(

@@ -64,7 +64,7 @@ class _SingerContainerState extends State<SingerContainer> {
                   horizontal: 2,
                   vertical: 10),
               height: orientation == Orientation.portrait
-                  ? 90
+                  ? 120
                   : 150,
               width: double.infinity,
               child: AnimatedListView(
@@ -129,7 +129,7 @@ class _SingerContainerState extends State<SingerContainer> {
       }else if(state.status.isError){
         return CustomErrorText();
       }
-      return CustomErrorText();
+      return SingerShimmerContainer();
     });
   }
 }

@@ -10,6 +10,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:go_router/go_router.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:turkish_music_app/Core/Utils/widgets/custom_indicator.dart';
 import 'package:turkish_music_app/Features/Singer_Page/Domain/album_repository.dart';
 import 'package:turkish_music_app/Features/Category_Songs_Page/Domain/category_item_repository.dart';
 import 'package:turkish_music_app/Features/Category_Songs_Page/Domain/category_repository.dart';
@@ -112,7 +113,7 @@ FutureOr<void> main() async{
     // DevicePreview(
     //   enabled: !kReleaseMode,
     //   builder: (context) =>
-    MyApp(isLoggedIn: isLoggedIn, isAgreed: isAgreed, audioHandler: audioHandler),
+    AppStartDecider(isLoggedIn: isLoggedIn, isAgreed: isAgreed, audioHandler: audioHandler),
     // )
   );
 }
@@ -142,25 +143,27 @@ Future<void> requestStoragePermission() async {
 }
 
 
-class MyApp extends StatefulWidget {
+class AppStartDecider  extends StatefulWidget {
 
   final bool isLoggedIn;
   final bool isAgreed;
   final MyAudioHandler audioHandler;
 
-  MyApp({key, required this.isLoggedIn, required this.isAgreed, required this.audioHandler});
+  AppStartDecider ({key, required this.isLoggedIn, required this.isAgreed, required this.audioHandler});
 
   @override
-  State<MyApp> createState() => _MyAppState();
+  State<AppStartDecider > createState() => _AppStartDeciderState();
 }
 
-class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
+class _AppStartDeciderState extends State<AppStartDecider > with WidgetsBindingObserver {
 
   final Connectivity _connectivity = Connectivity();
 
   late StreamSubscription<ConnectivityResult> _connectivitySubscription;
 
   late bool isOffline = false;
+
+  Widget? firstScreen;
 
   @override
   void initState() {
@@ -169,6 +172,14 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
     requestNotificationPermission();
     WidgetsBinding.instance.addObserver(this);
+
+    // === اینجاست که Delay اضافه می‌کنیم ===
+    Future.delayed(const Duration(seconds: 1), () {
+      setState(() {
+        firstScreen = _decideFirstPage();
+      });
+    });
+
     super.initState();
   }
 
@@ -184,19 +195,28 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     });
   }
 
-  checkInternetConnectionWithErrorHandling() async {
+  /// تعیین صفحه شروع
+  Widget _decideFirstPage() {
+    return widget.isAgreed
+        ? isOffline
+        ? widget.isLoggedIn
+        ? MainPage()
+        : AuthenticatePage()
+        : const ErrorInternetConnectionPage()
+        : TermsAndConditionsPage();
+  }
+
+  Future<void> checkInternetConnectionWithErrorHandling() async {
     ConnectivityResult result;
     try {
       result = await Connectivity().checkConnectivity();
     } on PlatformException {
-      return false;  // Default to false on error
+      return;
     }
 
-    if (result == ConnectivityResult.mobile || result == ConnectivityResult.wifi || result == ConnectivityResult.vpn) {
-      isOffline = true;
-    } else {
-      isOffline = false;
-    }
+    isOffline = (result == ConnectivityResult.mobile ||
+        result == ConnectivityResult.wifi ||
+        result == ConnectivityResult.vpn);
   }
 
   void requestNotificationPermission() async {
@@ -205,35 +225,33 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         AndroidFlutterLocalNotificationsPlugin>();
 
     if (plugin != null) {
-      final bool granted = await plugin.requestNotificationsPermission() ?? false;
-      if (granted) {
-      } else {
-      }
+      await plugin.requestNotificationsPermission();
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
 
     AppInfo appInfo = AppInfo(
-        appName: 'Turkish Music', // Your app name
-        appVersion: '1.0.1', // Your app version
-        platform: kIsWeb
-            ? "web"
-            : defaultTargetPlatform == TargetPlatform.android
-            ? "android"
-            : defaultTargetPlatform == TargetPlatform.iOS
-            ? "ios"
-            : defaultTargetPlatform == TargetPlatform.macOS
-            ? "macos"
-            : defaultTargetPlatform == TargetPlatform.windows
-            ? "windows"
-            : defaultTargetPlatform == TargetPlatform.linux
-            ? "linux"
-            : "unknown",
-        environment: 'development', // Environment in which app is running, production, staging or development etc.
-        appLanguage: 'en',
-        appId: '' // App language ex: en, es etc. Optional.
+      appName: 'Turkish Music',
+      appVersion: '1.0.1',
+      platform: kIsWeb
+          ? "web"
+          : defaultTargetPlatform == TargetPlatform.android
+          ? "android"
+          : defaultTargetPlatform == TargetPlatform.iOS
+          ? "ios"
+          : defaultTargetPlatform == TargetPlatform.macOS
+          ? "macos"
+          : defaultTargetPlatform == TargetPlatform.windows
+          ? "windows"
+          : defaultTargetPlatform == TargetPlatform.linux
+          ? "linux"
+          : "unknown",
+      environment: 'development',
+      appLanguage: 'en',
+      appId: '',
     );
 
     DialogConfig dialogConfig = DialogConfig(
@@ -243,67 +261,25 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
     return MultiBlocProvider(
       providers: [
-
-        BlocProvider(
-            create: (BuildContext context) =>
-                RegisterUserBloc(UserRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                LoginUserBloc(UserRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                RegUserExistBloc(UserRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                LoginUserExistBloc(UserRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                FetchUserBloc(UserRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                FetchUserBloc(UserRepository())),
-        BlocProvider(
-            create: (context) =>
-                SongBloc(SongRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                NewSongBloc(NewSongRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                AlbumBloc(AlbumRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                SingerBloc(SingerRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                InternetConnectionBloc(InternetConnectionRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                PlayingSongBloc(IsPlayingMusicRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                AudioControlBloc(audioHandler: widget.audioHandler)),
-        BlocProvider(
-            create: (BuildContext context) =>
-                CategoryBloc(CategoryRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                PlaylistBloc(PlayListRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                DownloadBloc(DownloadRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                RecentlyPlaySongBloc(RecentlyPlaySongRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                PlayButtonStateBloc(PlayButtonStateRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                CategoryItemBloc(CategoryItemRepository())),
-        BlocProvider(
-            create: (BuildContext context) =>
-                CategorySongForMiniPlayerBloc(CategoryItemRepository())),
+        BlocProvider(create: (_) => RegisterUserBloc(UserRepository())),
+        BlocProvider(create: (_) => LoginUserBloc(UserRepository())),
+        BlocProvider(create: (_) => RegUserExistBloc(UserRepository())),
+        BlocProvider(create: (_) => LoginUserExistBloc(UserRepository())),
+        BlocProvider(create: (_) => FetchUserBloc(UserRepository())),
+        BlocProvider(create: (_) => SongBloc(SongRepository())),
+        BlocProvider(create: (_) => NewSongBloc(NewSongRepository())),
+        BlocProvider(create: (_) => AlbumBloc(AlbumRepository())),
+        BlocProvider(create: (_) => SingerBloc(SingerRepository())),
+        BlocProvider(create: (_) => InternetConnectionBloc(InternetConnectionRepository())),
+        BlocProvider(create: (_) => PlayingSongBloc(IsPlayingMusicRepository())),
+        BlocProvider(create: (_) => AudioControlBloc(audioHandler: widget.audioHandler)),
+        BlocProvider(create: (_) => CategoryBloc(CategoryRepository())),
+        BlocProvider(create: (_) => PlaylistBloc(PlayListRepository())),
+        BlocProvider(create: (_) => DownloadBloc(DownloadRepository())),
+        BlocProvider(create: (_) => RecentlyPlaySongBloc(RecentlyPlaySongRepository())),
+        BlocProvider(create: (_) => PlayButtonStateBloc(PlayButtonStateRepository())),
+        BlocProvider(create: (_) => CategoryItemBloc(CategoryItemRepository())),
+        BlocProvider(create: (_) => CategorySongForMiniPlayerBloc(CategoryItemRepository())),
       ],
       child: AppUpgradeAlert(
         appInfo: appInfo, // Pass app metadata
@@ -318,14 +294,18 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
               routes: [
                 GoRoute(
                     path: "/",
-                    builder: (context, state){
-                      return widget.isAgreed
-                          ? isOffline
-                          ? widget.isLoggedIn
-                          ? MainPage()
-                          : AuthenticatePage()
-                          : const ErrorInternetConnectionPage()
-                          : TermsAndConditionsPage();
+                    builder: (context, state) {
+
+                      // اگر هنوز delay تمام نشده → لودر نشان بده
+                      if (firstScreen == null) {
+                        return const Scaffold(
+                          body: Center(
+                            child: CustomIndicator(),
+                          ),
+                        );
+                      }
+
+                      return firstScreen!;
                     },
                     routes: [
                       GoRoute(

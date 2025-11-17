@@ -49,15 +49,11 @@ class _AllNewSongsPageState extends State<AllNewSongsPage> {
                   return InkWell(
                     onTap: (){
 
-                      var path = state.allNewSong[index].fileSource!;
-
-                      var newPath = path.replaceAll(" ", "%20");
-
                       SongDataModel songDataModel = SongDataModel(
                         id : state.allNewSong[index].id,
                         name: state.allNewSong[index].name,
                         imageSource: state.allNewSong[index].imageSource,
-                        fileSource: newPath,
+                        fileSource: state.allNewSong[index].fileSource,
                         minute: state.allNewSong[index].minute,
                         second: state.allNewSong[index].second,
                         singerName: state.allNewSong[index].singerName,
@@ -71,7 +67,7 @@ class _AllNewSongsPageState extends State<AllNewSongsPage> {
                         '/'+PlaySongPage.routeName,
                         extra: {
                           'songName': songDataModel.name,
-                          'songFile': newPath,
+                          'songFile': songDataModel.fileSource,
                           'songID': songDataModel.id!,
                           'singerName': songDataModel.singerName,
                           'songImage': songDataModel.imageSource,

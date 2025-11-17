@@ -28,52 +28,13 @@ class _MainPageState extends State<MainPage> {
   void initState() {
     super.initState();
     MiniPlayerRepo().loadLastSong();
+    BlocProvider.of<NewSongBloc>(context).add(GetAllNewSongEvent());
   }
 
   @override
   Widget build(BuildContext context) {
 
     Orientation orientation = MediaQuery.of(context).orientation;
-    BlocProvider.of<NewSongBloc>(context).add(GetAllNewSongEvent());
-
-    List myRoutes = [
-      SizedBox(
-          width: MediaQuery.of(context).size.width,
-          child: Padding(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.of(context).size.height * 0.07,
-            ),
-            child: HomePage(),
-          )
-      ),
-      Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).size.height * 0.09 + 50,
-        ),
-        child: SizedBox(
-            width: MediaQuery.of(context).size.width,
-            child: const ProfilePage()
-        ),
-      ),
-      Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).size.height * 0.09 + 50,
-        ),
-        child: SizedBox(
-          width: MediaQuery.of(context).size.width,
-          child: MusicPage(),
-        ),
-      ),
-      Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).size.height * 0.09,
-        ),
-        child: SizedBox(
-          width: MediaQuery.of(context).size.width,
-          child: SearchPage(),
-        ),
-      ),
-    ];
 
     return WillPopScope(
       onWillPop: (){
@@ -85,7 +46,37 @@ class _MainPageState extends State<MainPage> {
             width: MediaQuery.of(context).size.width,
             child: Stack(
               children: [
-                myRoutes[currentRoute],
+                IndexedStack(
+                  index: currentRoute,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(
+                        bottom: MediaQuery.of(context).size.height * 0.07,
+                      ),
+                      child: HomePage(),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        bottom: MediaQuery.of(context).size.height * 0.09 + 50,
+                      ),
+                      child: const ProfilePage(),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        bottom: MediaQuery.of(context).size.height * 0.09 + 50,
+                      ),
+                      child: MusicPage(),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        bottom: MediaQuery.of(context).size.height * 0.09,
+                      ),
+                      child: SearchPage(),
+                    ),
+                  ],
+                ),
+
+                /// nav bar
                 Positioned(
                   bottom: 100,
                   right: 0,
@@ -105,24 +96,17 @@ class _MainPageState extends State<MainPage> {
                       });
                     },
                     items: const [
-                      VerticalNavBarItem(
-                        title: Icons.home,
-                      ),
-                      VerticalNavBarItem(
-                        title: Icons.person,
-                      ),
-                      VerticalNavBarItem(
-                        title: Icons.music_note,
-                      ),
-                      VerticalNavBarItem(
-                        title: Icons.search,
-                      ),
+                      VerticalNavBarItem(title: Icons.home),
+                      VerticalNavBarItem(title: Icons.person),
+                      VerticalNavBarItem(title: Icons.music_note),
+                      VerticalNavBarItem(title: Icons.search),
                     ],
                   ),
                 ),
+
                 Align(
-                    alignment: Alignment.bottomCenter,
-                    child: MiniPlayingContainer()
+                  alignment: Alignment.bottomCenter,
+                  child: MiniPlayingContainer(),
                 )
               ],
             ),

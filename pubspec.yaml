@@ -86,7 +86,6 @@ dependencies:
 #  flutter_foreground_task: ^9.1.0
   pin_code_fields: ^8.0.0
 
-
 dev_dependencies:
   flutter_test:
     sdk: flutter

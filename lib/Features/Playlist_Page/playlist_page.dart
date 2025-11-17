@@ -54,15 +54,11 @@ class _PlaylistPageState extends State<PlaylistPage> {
                     return GestureDetector(
                       onTap: (){
 
-                        var path = state.playlistSongs[index].fileSource!;
-
-                        var newPath = path.replaceAll(" ", "%20");
-
                         SongDataModel songDataModel = SongDataModel(
                           id : state.playlistSongs[index].id,
                           name: state.playlistSongs[index].name,
                           imageSource: state.playlistSongs[index].imageSource,
-                          fileSource: newPath,
+                          fileSource: state.playlistSongs[index].fileSource,
                           minute: state.playlistSongs[index].minute,
                           second: state.playlistSongs[index].second,
                           singerName: state.playlistSongs[index].singerName,
@@ -79,7 +75,7 @@ class _PlaylistPageState extends State<PlaylistPage> {
                               id: state.playlistSongs[i].id,
                               name: state.playlistSongs[i].name,
                               imageSource: state.playlistSongs[i].imageSource,
-                              fileSource: path,
+                              fileSource: state.playlistSongs[i].fileSource,
                               singerName: state.playlistSongs[i].singerName,
                               categories: null,
                               album: null,
@@ -89,8 +85,14 @@ class _PlaylistPageState extends State<PlaylistPage> {
                             translation: state.playlistSongs[i].translation
                           );
 
+
+
                           playListSongs.add(albumDataMusicModel);
+                          print(playListSongs[i].name);
+                          print(playListSongs[i].name);
                         }
+
+
 
                         context.push(
                           '/'+PlaySongPage.routeName,

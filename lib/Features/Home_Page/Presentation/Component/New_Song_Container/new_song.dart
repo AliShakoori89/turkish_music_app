@@ -70,15 +70,11 @@ class _NewSongState extends State<NewSong>{
                     child: InkWell(
                       onTap: () {
 
-                        var path = state.newSong[index].fileSource!;
-
-                        var newPath = path.replaceAll(" ", "%20");
-
                         SongDataModel songDataModel = SongDataModel(
                             id: state.newSong[index].id,
                             name: state.newSong[index].name,
                             imageSource: state.newSong[index].imageSource,
-                            fileSource: newPath,
+                            fileSource: state.newSong[index].fileSource,
                             minute: state.newSong[index].minute,
                             second: state.newSong[index].second,
                             singerName: state.newSong[index].singerName,
@@ -92,7 +88,7 @@ class _NewSongState extends State<NewSong>{
                           '/' + PlaySongPage.routeName,
                           extra: {
                             'songName': songDataModel.name,
-                            'songFile': newPath,
+                            'songFile': songDataModel.fileSource,
                             'songID': songDataModel.id!,
                             'singerName': songDataModel.singerName,
                             'songImage': songDataModel.imageSource,
@@ -148,7 +144,7 @@ class _NewSongState extends State<NewSong>{
       }else if(state.status.isError) {
         return CustomErrorText();
       }else{
-        return CustomErrorText();
+        return NewSongShimmerContainer();
       }
     });
   }

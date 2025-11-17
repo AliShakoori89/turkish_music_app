@@ -76,15 +76,11 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList> with Sing
                   return InkWell(
                     onTap: (){
 
-                      var path = widget.categoryAllSongs[index].fileSource!;
-
-                      var newPath = path.replaceAll(" ", "%20");
-
                       SongDataModel songDataModel = SongDataModel(
                         id : widget.categoryAllSongs[index].id,
                         name: widget.categoryAllSongs[index].name,
                         imageSource: widget.categoryAllSongs[index].imageSource,
-                        fileSource: newPath,
+                        fileSource: widget.categoryAllSongs[index].fileSource,
                         minute: widget.categoryAllSongs[index].minute,
                         second: widget.categoryAllSongs[index].second,
                         singerName: widget.singerName,

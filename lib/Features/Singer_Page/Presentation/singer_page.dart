@@ -120,15 +120,11 @@ class _SingerPageState extends State<SingerPage> {
                           return GestureDetector(
                             onTap: (){
 
-                              var path = state.singerAllAlbum[index].musics![0].fileSource!;
-
-                              var newPath = path.replaceAll(" ", "%20");
-
                               SongDataModel songDataModel = SongDataModel(
                                   id : state.singerAllAlbum[index].musics![0].id,
                                   name: state.singerAllAlbum[index].musics![0].name,
                                   imageSource: state.singerAllAlbum[index].musics![0].imageSource,
-                                  fileSource: newPath,
+                                  fileSource: state.singerAllAlbum[index].musics![0].fileSource,
                                   minute: state.singerAllAlbum[index].musics![0].minute,
                                   second: state.singerAllAlbum[index].musics![0].second,
                                   singerName: artistDetail.name,
@@ -142,7 +138,7 @@ class _SingerPageState extends State<SingerPage> {
                                 '/'+PlaySongPage.routeName,
                                 extra: {
                                   'songName': songDataModel.name,
-                                  'songFile': newPath,
+                                  'songFile': songDataModel.fileSource,
                                   'songID': songDataModel.id!,
                                   'singerName': artistDetail.name,
                                   'songImage': state.singerAllAlbum[index].imageSource,

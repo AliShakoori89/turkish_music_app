@@ -101,15 +101,11 @@ class _CategorySongPageState extends State<CategorySongPage> {
                             return InkWell(
                               onTap: (){
 
-                                var path = categoryAllSongs[index].fileSource!;
-
-                                var newPath = path.replaceAll(" ", "%20");
-
                                 SongDataModel songDataModel = SongDataModel(
                                   id : categoryAllSongs[index].id,
                                   name: categoryAllSongs[index].name,
                                   imageSource: categoryAllSongs[index].imageSource,
-                                  fileSource: newPath,
+                                  fileSource: categoryAllSongs[index].fileSource,
                                   minute: categoryAllSongs[index].minute,
                                   second: categoryAllSongs[index].second,
                                   singerName: categoryAllSongs[index].singerName,
