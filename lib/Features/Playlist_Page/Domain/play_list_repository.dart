@@ -172,10 +172,7 @@ class PlayListRepository {
 
     SharedPreferences prefs = await SharedPreferences.getInstance();
     playlistIDs = prefs.getStringList('playlistIDs') ?? [];
-    print('playlistIDs');
-    print(playlistIDs);
-    bool exist = playlistIDs!.contains(id.toString());
-    print('exist                  '+exist.toString());
+    bool exist = playlistIDs.contains(id.toString());
     if(exist){
       return true;
     }else{

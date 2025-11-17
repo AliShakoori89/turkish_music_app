@@ -116,9 +116,6 @@ class PlaylistBloc extends Bloc<PlayListEvent, PlaylistState> {
       SearchSongIDEvent event, Emitter<PlaylistState> emit) async {
     try {
       bool isFavorite = await playListRepository.isMusicInPlaylist(event.songID);
-
-      print("111111111111111111111111111111111111");
-      print(isFavorite);
       emit(
         state.copyWith(
           status: PlayListStatus.success,
