@@ -3,7 +3,7 @@ import '../../../Core/Utils/widgets/header.dart';
 import 'Component/New_Song_Container/new_song_container.dart';
 import 'Component/Singer_Container/singer_container.dart';
 import 'Component/categories/category_item.dart';
-import 'Component/new_album_contaner.dart';
+import 'Component/New_Album_Container/new_album_contaner.dart';
 
 
 class HomePage extends StatelessWidget {
