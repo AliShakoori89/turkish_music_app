@@ -37,6 +37,8 @@ class _NewSongState extends State<NewSong>{
 
       List<NewSongDataModel> newSong = state.newSong;
 
+      print(width);
+
       if(state.status.isLoading){
         return NewSongShimmerContainer();
       }else if(state.status.isSuccess){
@@ -44,13 +46,16 @@ class _NewSongState extends State<NewSong>{
             padding: const EdgeInsets.only(top: 10),
             child: CarouselSlider(
                 options: CarouselOptions(
-                  height: orientation == Orientation.portrait
-                      ? MediaQuery.of(context).size.height / 3
-                      : width < 700
-                      ? MediaQuery.of(context).size.height / 2
-                      : MediaQuery.of(context).size.height / 2.5,
+                  height: 200,
+                  // height: orientation == Orientation.portrait
+                  //     ? 200
+                  //     : width < 700
+                  //     ? 400
+                  //     : width < 900
+                  //     ? 500
+                  //     : 200,
                   viewportFraction:
-                  orientation == Orientation.portrait ? 0.7 : 0.5,
+                  orientation == Orientation.portrait ? width < 700 ? 0.7 : 0.3 : 0.3,
                   enlargeStrategy: CenterPageEnlargeStrategy.zoom,
                   clipBehavior: Clip. hardEdge,
                   autoPlay: false,

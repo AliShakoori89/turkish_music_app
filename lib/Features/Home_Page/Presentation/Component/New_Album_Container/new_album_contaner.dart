@@ -55,14 +55,14 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
             }else if(state.status.isSuccess){
               return SizedBox(
                 height: orientation == Orientation.portrait
-                    ? 300
-                    : 220,
+                    ? width < 500 ? 300 : 500
+                    : 300,
                 child: orientation == Orientation.portrait
                     ? AnimatedGridView(
                     physics: const NeverScrollableScrollPhysics(),
-                    crossAxisCount: width > 600 ? 4 : 2,
-                    mainAxisExtent: width > 600 ? 250 : 150,
-                    crossAxisSpacing: width > 600 ? 50 : 50,
+                    crossAxisCount: 2,
+                    mainAxisExtent: width < 500 ? 150 : 250,
+                    crossAxisSpacing: 50,
                     cacheExtent: 1000,
                     children: List.generate(
                         newAlbum.length, (index) {

@@ -10,9 +10,7 @@ class NewSongShimmerContainer extends StatelessWidget {
     Orientation orientation = MediaQuery.of(context).orientation;
 
     return SizedBox(
-      height: orientation == Orientation.portrait
-          ? 300
-          : 220,
+      height: 200,
       child: Shimmer.fromColors(
           baseColor: Colors.black12,
           highlightColor: Colors.grey[400]!,

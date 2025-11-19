@@ -59,6 +59,7 @@ import 'Features/Singer_Page/Presentation/Bloc/album_bloc/bloc.dart';
 import 'Features/Singer_Page/Presentation/Bloc/singer_bloc/bloc.dart';
 import 'Features/Singer_Page/Presentation/singer_page.dart';
 import 'Features/Song_Page/Presentation/Bloc/song_bloc/bloc.dart';
+import 'package:device_preview/device_preview.dart';
 
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
@@ -110,11 +111,11 @@ FutureOr<void> main() async{
     onDidReceiveNotificationResponse: onNotificationResponse,);
 
   runApp(
-    // DevicePreview(
-    //   enabled: !kReleaseMode,
-    //   builder: (context) =>
+    DevicePreview(
+      enabled: !kReleaseMode,
+      builder: (context) =>
     AppStartDecider(isLoggedIn: isLoggedIn, isAgreed: isAgreed, audioHandler: audioHandler),
-    // )
+    )
   );
 }
 
