@@ -3,9 +3,10 @@ import 'package:vertical_nav_bar/vertical_nav_bar.dart';
 
 class CustomVerticalNavBar extends StatefulWidget {
 
-  late int currentRoute;
+  final int currentRoute;
+  final Function(int) onItemSelected;
 
-  CustomVerticalNavBar({super.key,required this.currentRoute});
+  CustomVerticalNavBar({super.key,required this.currentRoute, required this.onItemSelected});
 
   @override
   State<CustomVerticalNavBar> createState() => _CustomVerticalNavBarState();
@@ -32,7 +33,7 @@ class _CustomVerticalNavBarState extends State<CustomVerticalNavBar> {
         borderRadius: 15,
         onItemSelected: (value) {
           setState(() {
-            widget.currentRoute = value;
+            widget.onItemSelected(value);
           });
         },
         items: const [

@@ -178,13 +178,22 @@ class UserRepository {
   }
 
   Future<UserModel> getCurrentUser() async {
+    print('1111111111111111111111111111111111111111111111');
     try {
       final accessToken = await getAccessTokenValue();
       if (accessToken.isEmpty) {
         throw Exception("Access token not found");
       }
+      print('2222222222222222222222222222222222');
+      final response = await _dio.get("/api/User/testAuthorize", options: Options(
+        headers: {
+          'apikey': apiKey,
+          'Authorization': 'Bearer $accessToken',
+          'Content-Type': 'application/json',
+        },
+      ),);
 
-      final response = await _dio.get("/api/User/testAuthorize");
+      print(response.data);
 
       if (response.statusCode == 200) {
         final data = response.data is String ? jsonDecode(response.data) : response.data;

@@ -21,9 +21,14 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage>{
 
   @override
-  Widget build(BuildContext context) {
-
+  void initState() {
+    super.initState();
     BlocProvider.of<FetchUserBloc>(context).add(GetCurrentUserEvent());
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
 
     return Scaffold(
       body: SafeArea(
@@ -55,14 +60,25 @@ class _ProfilePageState extends State<ProfilePage>{
                             ),
                           ),
                           BlocBuilder<FetchUserBloc, FetchUserState>(
-                              builder: (context, state) {
-                                var user = state.user;
+                            builder: (context, state) {
+
+                              print(state.user.data?.email);
+                              if (state.status.isLoading) {
+                                return CircularProgressIndicator();
+                              } else if (state.status.isSuccess) {
                                 return Padding(
                                   padding: EdgeInsets.only(right: 10),
-                                  child: Text(user.data!.email!,
+                                  child: Text(state.user.data?.email ?? "No Email",
                                       style: TextStyle(color: Colors.grey)),
                                 );
-                              }),
+                              } else if (state.status.isSuccess){
+                                return Text("Error", style: TextStyle(color: Colors.red));
+                              }
+                                return Text("Error", style: TextStyle(color: Colors.red));
+
+                            },
+                          ),
+
                         ],
                       ),
                       CustomDivider(dividerColor: Colors.grey),

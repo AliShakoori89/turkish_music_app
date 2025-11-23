@@ -56,7 +56,13 @@ class _MainPageState extends State<MainPage> {
                 ),
 
                 /// nav bar
-                CustomVerticalNavBar(currentRoute: currentRoute,),
+                CustomVerticalNavBar(currentRoute: currentRoute,
+                  onItemSelected: (index) {
+                    setState(() {
+                      currentRoute = index;
+                    });
+                  },
+                ),
 
                 MiniPlayingContainer()
               ],
