@@ -58,6 +58,9 @@ class MusicPage extends StatelessWidget {
                 Expanded(
                   flex: 8,
                   child: RecentlyPlaylist(),
+                ),
+                SizedBox(
+                  height: MediaQuery.of(context).size.height * 0.09 + 50,
                 )
               ],
             )

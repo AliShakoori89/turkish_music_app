@@ -355,6 +355,9 @@ class _searchPageState extends State<SearchPage> with SingleTickerProviderStateM
 
                       })
               ),
+              SizedBox(
+                height: MediaQuery.of(context).size.height * 0.09,
+              )
             ],
           ),
         ),

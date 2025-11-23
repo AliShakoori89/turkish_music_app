@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:turkish_music_app/Features/Main_Page/Presentation/Component/custom_vertical_nav_bar.dart';
 import 'package:turkish_music_app/Features/Play_Song_Page/Domain/mini_playing_container_repository.dart';
 import 'package:vertical_nav_bar/vertical_nav_bar.dart';
 import '../../Home_Page/Presentation/home_page.dart';
@@ -34,8 +35,6 @@ class _MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
 
-    Orientation orientation = MediaQuery.of(context).orientation;
-
     return WillPopScope(
       onWillPop: (){
         exit(0);
@@ -49,65 +48,17 @@ class _MainPageState extends State<MainPage> {
                 IndexedStack(
                   index: currentRoute,
                   children: [
-                    Padding(
-                      padding: EdgeInsets.only(
-                        bottom: MediaQuery.of(context).size.height * 0.07,
-                      ),
-                      child: HomePage(),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.only(
-                        bottom: MediaQuery.of(context).size.height * 0.09 + 50,
-                      ),
-                      child: const ProfilePage(),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.only(
-                        bottom: MediaQuery.of(context).size.height * 0.09 + 50,
-                      ),
-                      child: MusicPage(),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.only(
-                        bottom: MediaQuery.of(context).size.height * 0.09,
-                      ),
-                      child: SearchPage(),
-                    ),
+                    HomePage(),
+                    ProfilePage(),
+                    MusicPage(),
+                    SearchPage(),
                   ],
                 ),
 
                 /// nav bar
-                Positioned(
-                  bottom: 100,
-                  right: 0,
-                  child: VerticalNavBar(
-                    selectedIndex: currentRoute,
-                    height: orientation == Orientation.portrait
-                        ? MediaQuery.of(context).size.height * 0.3
-                        : MediaQuery.of(context).size.height * 0.5,
-                    width: orientation == Orientation.portrait
-                        ? MediaQuery.of(context).size.width * 0.12
-                        : MediaQuery.of(context).size.width * 0.04,
-                    backgroundColor: Colors.purple.withValues(alpha: 0.3),
-                    borderRadius: 15,
-                    onItemSelected: (value) {
-                      setState(() {
-                        currentRoute = value;
-                      });
-                    },
-                    items: const [
-                      VerticalNavBarItem(title: Icons.home),
-                      VerticalNavBarItem(title: Icons.person),
-                      VerticalNavBarItem(title: Icons.music_note),
-                      VerticalNavBarItem(title: Icons.search),
-                    ],
-                  ),
-                ),
+                CustomVerticalNavBar(currentRoute: currentRoute,),
 
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: MiniPlayingContainer(),
-                )
+                MiniPlayingContainer()
               ],
             ),
           )),
