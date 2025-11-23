@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:app_upgrade_flutter_sdk/app_upgrade_flutter_sdk.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
@@ -7,58 +6,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:go_router/go_router.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:turkish_music_app/Core/Utils/widgets/custom_indicator.dart';
-import 'package:turkish_music_app/Features/Singer_Page/Domain/album_repository.dart';
-import 'package:turkish_music_app/Features/Category_Songs_Page/Domain/category_item_repository.dart';
-import 'package:turkish_music_app/Features/Category_Songs_Page/Domain/category_repository.dart';
-import 'package:turkish_music_app/Features/Download_Page/Domain/download_repository.dart';
-import 'package:turkish_music_app/Features/Main_Page/Domain/internet_repository.dart';
-import 'package:turkish_music_app/Features/Play_Song_Page/Domain/play_button_state_repository.dart';
-import 'package:turkish_music_app/Features/Playlist_Page/Domain/play_list_repository.dart';
-import 'package:turkish_music_app/Features/New_Song_Page/Domain/new_song_repository.dart';
-import 'package:turkish_music_app/Features/Play_Song_Page/Domain/play_song_repository.dart';
-import 'package:turkish_music_app/Features/Recently_Played_List_Page/Domain/recently_play_song_repository.dart';
-import 'package:turkish_music_app/Features/Singer_Page/Domain/singer_repository.dart';
-import 'package:turkish_music_app/Features/Song_Page/Domain/song_repository.dart';
-import 'package:turkish_music_app/Features/Authentication_Page/Domain/user_repository.dart';
 import 'package:turkish_music_app/Core/Utils/widgets/error_internet_connection_page.dart';
 import 'package:flutter/foundation.dart';
+import 'Core/Config/bloc_providers.dart';
+import 'Core/Const/app_router.dart';
+import 'Core/Servises/notification_service.dart';
+import 'Core/Servises/permission_service.dart';
 import 'Core/Utils/helpers/audio_handler.dart';
-import 'Features/All_Singer_Page/Presentation/all_singer_page.dart';
 import 'Features/Authentication_Page/Presentation/authenticate_page.dart';
-import 'Features/Category_Songs_Page/Presentation/Bloc/category_bloc/bloc.dart';
-import 'Features/Category_Songs_Page/Presentation/Bloc/category_item_bloc/bloc.dart';
-import 'Features/Category_Songs_Page/Presentation/Bloc/category_songs_for_mini_player_bloc/bloc.dart';
-import 'Features/Category_Songs_Page/Presentation/category_songs_page.dart';
-import 'Features/Download_Page/Presentation/Bloc/download_bloc/bloc.dart';
-import 'Features/Download_Page/Presentation/download_page.dart';
-import 'Features/Home_Page/Presentation/home_page.dart';
-import 'Features/Main_Page/Presentation/Bloc/internet_conection_bloc/bloc.dart';
 import 'Features/Main_Page/Presentation/main_page.dart';
-import 'Features/New_Song_Page/Presentation/Bloc/new_song_bloc/bloc.dart';
-import 'Features/New_Song_Page/Presentation/all_new_song_page.dart';
-import 'Features/Play_Song_Page/Presentation/Bloc/play_button_state_bloc/bloc.dart';
-import 'Features/Play_Song_Page/Presentation/Bloc/playing_song_bloc/bloc.dart';
-import 'Features/Play_Song_Page/Presentation/Bloc/song_control_bloc/audio_control_bloc.dart';
-import 'Features/Play_Song_Page/play_song_page.dart';
-import 'Features/Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
-import 'Features/Playlist_Page/playlist_page.dart';
 import 'Features/Privacy_Screen_Page/privacy_screen.dart';
-import 'Features/Profile_Page/Presentation/Bloc/user_bloc/fetch_user_bloc/bloc.dart';
-import 'Features/Profile_Page/Presentation/Bloc/user_bloc/login_user_bloc/bloc.dart';
-import 'Features/Profile_Page/Presentation/Bloc/user_bloc/login_user_exist_bloc/login_user_bloc.dart';
-import 'Features/Profile_Page/Presentation/Bloc/user_bloc/register_user_bloc/bloc.dart';
-import 'Features/Profile_Page/Presentation/Bloc/user_bloc/register_user_exist_bloc/reg_user_bloc.dart';
-import 'Features/Recently_Played_List_Page/Presentation/Bloc/recently_play_song_bloc/bloc.dart';
-import 'Features/Search_Page/Presentation/search_page.dart';
-import 'Features/Singer_Page/Data/singer_model.dart';
-import 'Features/Singer_Page/Presentation/Bloc/album_bloc/bloc.dart';
-import 'Features/Singer_Page/Presentation/Bloc/singer_bloc/bloc.dart';
-import 'Features/Singer_Page/Presentation/singer_page.dart';
-import 'Features/Song_Page/Presentation/Bloc/song_bloc/bloc.dart';
 import 'package:device_preview/device_preview.dart';
 
 
@@ -70,10 +29,15 @@ FutureOr<void> main() async{
   final MyAudioHandler audioHandler;
 
   WidgetsFlutterBinding.ensureInitialized();
-  await requestStoragePermission();
 
+  // Permissions
+  await PermissionService.requestStorage();
+  await NotificationService.init();
+
+  // Load env
   await dotenv.load(fileName: ".env");
 
+  // Init Audio Handler
   audioHandler = await AudioService.init(
     builder: () => MyAudioHandler(),
     config: AudioServiceConfig(
@@ -82,6 +46,7 @@ FutureOr<void> main() async{
     ),
   );
 
+  // SharedPreferences
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final bool isAgreed = prefs.getBool('isAgreed') ?? false;
   bool isLoggedIn = (prefs.getString('accessToken') == null)
@@ -117,30 +82,6 @@ FutureOr<void> main() async{
     AppStartDecider(isLoggedIn: isLoggedIn, isAgreed: isAgreed, audioHandler: audioHandler),
     )
   );
-}
-
-
-Future<void> requestStoragePermission() async {
-  if (!kIsWeb &&
-      (defaultTargetPlatform == TargetPlatform.android ||
-          defaultTargetPlatform == TargetPlatform.iOS)) {
-    var status = await Permission.storage.status;
-    if (status.isDenied) {
-      // Request the permission
-      if (await Permission.storage.request().isGranted) {
-      } else {
-      }
-    } else if (status.isGranted) {
-      // The permission is already granted
-      print("Permission Already Granted");
-    }
-
-    if (!status.isGranted) {
-      await Permission.storage.request();
-    }
-  } else if (kIsWeb) {
-  }
-
 }
 
 
@@ -234,178 +175,14 @@ class _AppStartDeciderState extends State<AppStartDecider > with WidgetsBindingO
   @override
   Widget build(BuildContext context) {
 
-    AppInfo appInfo = AppInfo(
-      appName: 'Turkish Music',
-      appVersion: '1.0.1',
-      platform: kIsWeb
-          ? "web"
-          : defaultTargetPlatform == TargetPlatform.android
-          ? "android"
-          : defaultTargetPlatform == TargetPlatform.iOS
-          ? "ios"
-          : defaultTargetPlatform == TargetPlatform.macOS
-          ? "macos"
-          : defaultTargetPlatform == TargetPlatform.windows
-          ? "windows"
-          : defaultTargetPlatform == TargetPlatform.linux
-          ? "linux"
-          : "unknown",
-      environment: 'development',
-      appLanguage: 'en',
-      appId: '',
-    );
-
-    DialogConfig dialogConfig = DialogConfig(
-        dialogStyle: DialogStyle.material,
-        title: 'App update required!',
-        updateButtonTitle: 'Update Now');
-
     return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => RegisterUserBloc(UserRepository())),
-        BlocProvider(create: (_) => LoginUserBloc(UserRepository())),
-        BlocProvider(create: (_) => RegUserExistBloc(UserRepository())),
-        BlocProvider(create: (_) => LoginUserExistBloc(UserRepository())),
-        BlocProvider(create: (_) => FetchUserBloc(UserRepository())),
-        BlocProvider(create: (_) => SongBloc(SongRepository())),
-        BlocProvider(create: (_) => NewSongBloc(NewSongRepository())),
-        BlocProvider(create: (_) => AlbumBloc(AlbumRepository())),
-        BlocProvider(create: (_) => SingerBloc(SingerRepository())),
-        BlocProvider(create: (_) => InternetConnectionBloc(InternetConnectionRepository())),
-        BlocProvider(create: (_) => PlayingSongBloc(IsPlayingMusicRepository())),
-        BlocProvider(create: (_) => AudioControlBloc(audioHandler: widget.audioHandler)),
-        BlocProvider(create: (_) => CategoryBloc(CategoryRepository())),
-        BlocProvider(create: (_) => PlaylistBloc(PlayListRepository())),
-        BlocProvider(create: (_) => DownloadBloc(DownloadRepository())),
-        BlocProvider(create: (_) => RecentlyPlaySongBloc(RecentlyPlaySongRepository())),
-        BlocProvider(create: (_) => PlayButtonStateBloc(PlayButtonStateRepository())),
-        BlocProvider(create: (_) => CategoryItemBloc(CategoryItemRepository())),
-        BlocProvider(create: (_) => CategorySongForMiniPlayerBloc(CategoryItemRepository())),
-      ],
-      child: AppUpgradeAlert(
-        appInfo: appInfo, // Pass app metadata
-        dialogConfig: dialogConfig, // Pass dialog customization
-        xApiKey: 'YTgxN2RhYmYtMzllYi00MGUwLTkyZTYtMDhmOGI1NmJiMWFj',
-        child: MaterialApp.router(
-          debugShowCheckedModeBanner: false,
-          title: 'Flutter Demo',
-          theme: ThemeData(brightness: Brightness.dark),
-          themeMode: ThemeMode.dark,
-          routerConfig: GoRouter(
-              routes: [
-                GoRoute(
-                    path: "/",
-                    builder: (context, state) {
-
-                      // اگر هنوز delay تمام نشده → لودر نشان بده
-                      if (firstScreen == null) {
-                        return const Scaffold(
-                          body: Center(
-                            child: CustomIndicator(),
-                          ),
-                        );
-                      }
-
-                      return firstScreen!;
-                    },
-                    routes: [
-                      GoRoute(
-                        path: MainPage.routeName,
-                        builder: (context, state){
-                          return MainPage();
-                        },),
-                      GoRoute(
-                        path: AuthenticatePage.routeName,
-                        builder: (context, state){
-                          return AuthenticatePage();
-                        },),
-                      GoRoute(
-                        path: HomePage.routeName,
-                        builder: (context, state){
-                          return HomePage();
-                        },),
-                      GoRoute(
-                        path: SingerPage.routeName,
-                        builder: (context, state) {
-                          final singer = state.extra as SingerDataModel;
-                          return SingerPage(artistDetail: singer);
-                        },
-                      ),
-
-                      GoRoute(
-                        path: SearchPage.routeName,
-                        builder: (context, state){
-                          return SearchPage();
-                        },
-                      ),
-                      GoRoute(
-                          path: AllSingerPage.routeName,
-                          builder: (context, state){
-                            return AllSingerPage();
-                          }
-                      ),
-                      GoRoute(
-                          path: AllNewSongsPage.routeName,
-                          builder: (context, state){
-                            return AllNewSongsPage();
-                          }
-                      ),
-                      GoRoute(
-                          path: DownloadPage.routeName,
-                          builder: (context, state){
-                            return DownloadPage();
-                          }
-                      ),
-                      GoRoute(
-                          path: PlaylistPage.routeName,
-                          builder: (context, state){
-                            return PlaylistPage();
-                          }
-                      ),
-                      GoRoute(
-                        path: 'CategorySongPage',
-                        name: CategorySongPage.routeName,
-                        builder: (context, state) {
-                          final extra = state.extra;
-                          if (extra is! Map || !extra.containsKey('imageSource') || !extra.containsKey('categoryName') || !extra.containsKey('categoryID')) {
-                            throw Exception("Invalid or missing `extra` data for CategorySongPage.");
-                          }
-
-                          return CategorySongPage(
-                            imageSource: extra['imageSource'] as String,
-                            categoryName: extra['categoryName'] as String,
-                            categoryID: extra['categoryID'] as int,
-                          );
-                        },
-                      ),
-                      GoRoute(
-                        path: 'PlaySongPage',
-                        name: PlaySongPage.routeName,
-                        pageBuilder: (context, state) {
-                          return CustomTransitionPage(
-                            transitionDuration: Duration(seconds: 1),
-                            child: PlaySongPage(isMiniPlaying: false),
-                            transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                              const begin = Offset(0.0, 1.0);  // Bottom to top transition
-                              const end = Offset.zero;
-                              const curve = Curves.easeOut;
-
-                              var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-                              return SlideTransition(
-                                position: animation.drive(tween),
-                                child: child,
-                              );
-                            },
-                          );
-                        },
-                      ),
-
-                    ]
-                ),
-              ]
-          ),
-        ),
-      ),
+      providers: AppBlocProviders.providers(audioHandler: widget.audioHandler),
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(brightness: Brightness.dark),
+        themeMode: ThemeMode.dark,
+        routerConfig: AppRouter(firstScreen).router,
+      )
     );
   }
 }
