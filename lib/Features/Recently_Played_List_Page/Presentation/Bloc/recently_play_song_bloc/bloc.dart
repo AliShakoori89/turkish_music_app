@@ -21,15 +21,6 @@ class RecentlyPlaySongBloc extends Bloc<RecentlyPlaySongEvent, RecentlyPlaySongS
 
       List<AlbumDataMusicModel> allRecentlySongs = await recentlyPlaySongRepository.getAllSongsRepo();
 
-      for(int i=0 ; i < allRecentlySongs.length ; i++){
-        print(allRecentlySongs[i].name);
-        print(allRecentlySongs[i].imageSource);
-        print(allRecentlySongs[i].id);
-        print(allRecentlySongs[i].singerName);
-      }
-
-
-
       emit(
         state.copyWith(
           status: RecentlyPlaySongStatus.success,
