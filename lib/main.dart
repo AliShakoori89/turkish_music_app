@@ -104,11 +104,11 @@ FutureOr<void> main() async{
     onDidReceiveNotificationResponse: onNotificationResponse,);
 
   runApp(
-    DevicePreview(
-      enabled: !kReleaseMode,
-      builder: (context) =>
+    // DevicePreview(
+    //   enabled: !kReleaseMode,
+    //   builder: (context) =>
     AppStartDecider(isLoggedIn: isLoggedIn, isAgreed: isAgreed, audioHandler: audioHandler),
-    )
+    // )
   );
 }
 

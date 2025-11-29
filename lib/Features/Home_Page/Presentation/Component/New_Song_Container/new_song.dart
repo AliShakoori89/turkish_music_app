@@ -3,6 +3,8 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../Play_Song_Page/Presentation/Bloc/play_button_state_bloc/bloc.dart';
+import '../../../../Play_Song_Page/Presentation/Bloc/play_button_state_bloc/event.dart';
 import '../custom_error_text.dart';
 import 'new_music_shimmer_container.dart';
 import '../../../../New_Song_Page/Data/new-song_model.dart';
@@ -74,6 +76,10 @@ class _NewSongState extends State<NewSong>{
                     padding: const EdgeInsets.only(right: 10),
                     child: InkWell(
                       onTap: () {
+
+                        // context
+                        //     .read<PlayButtonStateBloc>()
+                        //     .add(SetPlayButtonStateEvent(playButtonState: true));
 
                         SongDataModel songDataModel = SongDataModel(
                             id: state.newSong[index].id,

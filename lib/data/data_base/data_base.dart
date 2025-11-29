@@ -6,14 +6,16 @@ import 'package:sqflite/sqflite.dart';
 
 import '../../Features/Play_Song_Page/Data/save_song_model.dart';
 
-class DatabaseHelper{
-
-  DatabaseHelper();
+class DatabaseHelper {
+  DatabaseHelper._privateConstructor();
+  static final DatabaseHelper instance = DatabaseHelper._privateConstructor();
 
   static const _databaseName = "MusicDatabase.db";
-  static const _databaseVersion = 1;
+  static const _databaseVersion = 2; // نسخه رو عوض کردم که migration انجام بشه
 
   static const recentlyPlaylistTable = 'RecentlyPlaylistTable';
+
+  // نام ستون‌ها
   static const columnRecentlyPlayedSongId = 'songId';
   static const columnRecentlyPlayedSongName = 'songName';
   static const columnRecentlyPlayedSingerName = 'singerName';
@@ -24,58 +26,80 @@ class DatabaseHelper{
   static const columnRecentlyPlayedAlbumName = 'albumName';
   static const columnRecentlyPlayedAudioFileAlbumId = 'audioFileAlbumId';
   static const columnRecentlyPlayedTranslation = 'translation';
-
-  DatabaseHelper._privateConstructor();
-
-  static final DatabaseHelper instance = DatabaseHelper._privateConstructor();
+  static const columnRecentlyPlayedPlayed_at = 'played_at'; // ستون جدید
 
   static Database? _database;
 
-  FutureOr<Database> get database async =>
-      _database ??= await _initiateDatabase();
+  Future<Database> get database async => _database ??= await _initiateDatabase();
 
-  _initiateDatabase() async {
+  Future<Database> _initiateDatabase() async {
     Directory documentsDirectory = await getApplicationDocumentsDirectory();
     String path = join(documentsDirectory.path, _databaseName);
-    return await openDatabase(path,
-        version: _databaseVersion, onCreate: _onCreate);
-  }
-
-  FutureOr _onCreate(Database db, int version) async {
-    await db.execute('CREATE TABLE $recentlyPlaylistTable ('
-        '$columnRecentlyPlayedSongId INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,'
-        '$columnRecentlyPlayedSongName TEXT,'
-        '$columnRecentlyPlayedSingerName TEXT,'
-        '$columnRecentlyPlayedImagePath TEXT,'
-        '$columnRecentlyPlayedAudioFilePath TEXT,'
-        '$columnRecentlyPlayedAudioFileMin TEXT,'
-        '$columnRecentlyPlayedAudioFileSec TEXT,'
-        '$columnRecentlyPlayedAlbumName TEXT,'
-        '$columnRecentlyPlayedAudioFileAlbumId INTEGER,'
-        '$columnRecentlyPlayedTranslation TEXT'
-        ')'
+    return await openDatabase(
+      path,
+      version: _databaseVersion,
+      onCreate: _onCreate,
+      onUpgrade: _onUpgrade,
     );
   }
 
-  Future<bool> saveRecentlyPlayedSong(SaveSongModel recentlyPlayedSong) async {
+  // ساخت جدول جدید (با played_at)
+  Future<void> _onCreate(Database db, int version) async {
+    await db.execute('''
+      CREATE TABLE $recentlyPlaylistTable (
+        $columnRecentlyPlayedSongId INTEGER PRIMARY KEY AUTOINCREMENT,
+        $columnRecentlyPlayedSongName TEXT,
+        $columnRecentlyPlayedSingerName TEXT,
+        $columnRecentlyPlayedImagePath TEXT,
+        $columnRecentlyPlayedAudioFilePath TEXT,
+        $columnRecentlyPlayedAudioFileMin TEXT,
+        $columnRecentlyPlayedAudioFileSec TEXT,
+        $columnRecentlyPlayedAlbumName TEXT,
+        $columnRecentlyPlayedAudioFileAlbumId INTEGER,
+        $columnRecentlyPlayedTranslation TEXT,
+        $columnRecentlyPlayedPlayed_at INTEGER DEFAULT (cast(strftime('%s', 'now') as int))
+      )
+    ''');
+  }
+
+  // اگر کاربر قبلاً اپ رو نصب کرده بود، جدول قدیمی رو حذف می‌کنیم و دوباره می‌سازیم
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      await db.execute('DROP TABLE IF EXISTS $recentlyPlaylistTable');
+      await _onCreate(db, newVersion);
+    }
+  }
+
+  // ذخیره آهنگ: اول حذف کن، بعد دوباره اضافه کن → همیشه جدیدترین بالا باشه
+  Future<bool> saveRecentlyPlayedSong(SaveSongModel song) async {
     var db = await database;
+
+    // // اول آهنگ تکراری رو حذف کن (بر اساس مسیر فایل)
+    // await db.delete(
+    //   recentlyPlaylistTable,
+    //   where: '$columnRecentlyPlayedAudioFilePath = ?',
+    //   whereArgs: [song.audioFilePath],
+    // );
+
+    // بعد دوباره اضافه کن (جدیدترین میشه)
     await db.insert(
       recentlyPlaylistTable,
-      recentlyPlayedSong.toJson(),
-      conflictAlgorithm: ConflictAlgorithm.ignore, // Avoids inserting duplicates
+      song.toJson()..['played_at'] = DateTime.now().millisecondsSinceEpoch, // زمان فعلی
+      conflictAlgorithm: ConflictAlgorithm.ignore,
     );
 
     return true;
-
   }
 
+  // گرفتن فقط ۳۰ تا آهنگ آخر، از جدید به قدیم
   Future<List<SaveSongModel>> getAllRecentlyPlayedSong() async {
-    var dbExpense = await database;
-    var listMap = await dbExpense.rawQuery('SELECT * FROM $recentlyPlaylistTable');
-    var listRecentlyPlayedSong = <SaveSongModel>[];
-    for (Map<String, dynamic> m in listMap) {
-      listRecentlyPlayedSong.add(SaveSongModel.fromJson(m));
-    }
-    return listRecentlyPlayedSong;
+    var db = await database;
+    var listMap = await db.rawQuery('''
+      SELECT * FROM $recentlyPlaylistTable 
+      ORDER BY $columnRecentlyPlayedPlayed_at DESC 
+      LIMIT 30
+    ''');
+
+    return listMap.map((m) => SaveSongModel.fromJson(m)).toList();
   }
 }

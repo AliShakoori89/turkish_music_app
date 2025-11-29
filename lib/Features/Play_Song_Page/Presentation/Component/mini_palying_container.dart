@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:turkish_music_app/Features/Play_Song_Page/Presentation/Component/play_button.dart';
 import 'package:turkish_music_app/Features/Play_Song_Page/Domain/mini_playing_container_repository.dart';
@@ -6,6 +7,8 @@ import '../../../../Core/Utils/widgets/singer_name_trackName_image.dart';
 import '../../../../Core/Utils/widgets/top_arrow_icon.dart';
 import '../../Data/song_model.dart';
 import '../../play_song_page.dart';
+import '../Bloc/play_button_state_bloc/bloc.dart';
+import '../Bloc/play_button_state_bloc/event.dart';
 
 class MiniPlayingContainer extends StatefulWidget {
   const MiniPlayingContainer({super.key});
@@ -65,6 +68,10 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer> {
                               flex: 3,
                               child: InkWell(
                                 onTap: () {
+
+                                  context
+                                      .read<PlayButtonStateBloc>()
+                                      .add(SetPlayButtonStateEvent(playButtonState: true));
 
                                   SongDataModel songDataModel = SongDataModel(
                                       id : currentSong.song!.songID,

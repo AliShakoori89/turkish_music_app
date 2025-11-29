@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../Core/Utils/widgets/custom_page_with_cards.dart';
 import '../../Recently_Played_List_Page/Presentation/recently_played_list.dart';
 
-class MusicPage extends StatelessWidget {
+class SongPage extends StatelessWidget {
 
   static String routeName = "/musicPage";
 
@@ -14,6 +14,8 @@ class MusicPage extends StatelessWidget {
     "Playlist",
     "Downloads",
   ];
+
+  SongPage({super.key});
 
   @override
   Widget build(BuildContext context) {

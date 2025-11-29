@@ -8,6 +8,8 @@ import 'Component/New_Album_Container/new_album_contaner.dart';
 
 class HomePage extends StatelessWidget {
 
+  const HomePage({super.key});
+
   static String routeName = "HomePage";
 
   @override
@@ -36,7 +38,7 @@ class HomePage extends StatelessWidget {
                   CategoryItemContainer(),
                   SizedBox(
                     height: orientation == Orientation.portrait
-                        ? MediaQuery.of(context).size.height * 0.02
+                        ? MediaQuery.of(context).size.height * 0.08
                         : MediaQuery.of(context).size.height * 0.1,
                   )
                 ],

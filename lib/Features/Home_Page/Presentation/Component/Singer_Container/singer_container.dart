@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:shaky_animated_listview/widgets/animated_listview.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:turkish_music_app/Features/Home_Page/Presentation/Component/Singer_Container/singer_shimmer_container.dart';
+import '../../../../Play_Song_Page/Presentation/Bloc/play_button_state_bloc/bloc.dart';
+import '../../../../Play_Song_Page/Presentation/Bloc/play_button_state_bloc/event.dart';
 import '../../../../Singer_Page/Presentation/Component/artist_shimmer_container.dart';
 import '../../../../../Core/Utils/widgets/title.dart';
 import '../../../../../Core/Utils/widgets/under_image_singar_and_song_name.dart';
@@ -77,6 +79,11 @@ class _SingerContainerState extends State<SingerContainer> {
                       borderRadius: BorderRadius.circular(15),
                     ),
                     onTap: () {
+
+                      // context
+                      //     .read<PlayButtonStateBloc>()
+                      //     .add(SetPlayButtonStateEvent(playButtonState: true));
+
                       context.push(
                         "/"+SingerPage.routeName, // The path defined in GoRouter
                         extra: artistList[index], // Pass the artistDetail via extra

@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shaky_animated_listview/widgets/animated_gridview.dart';
 import 'package:turkish_music_app/Core/Utils/widgets/title.dart';
+import '../../../../Play_Song_Page/Presentation/Bloc/play_button_state_bloc/bloc.dart';
+import '../../../../Play_Song_Page/Presentation/Bloc/play_button_state_bloc/event.dart';
 import '../New_Song_Container/new_music_shimmer_container.dart';
 import '../../../../../Core/Utils/widgets/under_image_singar_and_song_name.dart';
 import '../../../../Play_Song_Page/Data/song_model.dart';
@@ -68,6 +70,10 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
                         newAlbum.length, (index) {
                       return GestureDetector(
                         onTap: (){
+
+                          // context
+                          //     .read<PlayButtonStateBloc>()
+                          //     .add(SetPlayButtonStateEvent(playButtonState: true));
 
                           SongDataModel songDataModel = SongDataModel(
                               id : state.newAlbum[index].musics![0].id,

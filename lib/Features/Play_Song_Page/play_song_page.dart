@@ -88,8 +88,10 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
       MiniPlayerRepo().saveToMiniPlayer(song);
       BlocProvider.of<PlaylistBloc>(context).add(SearchSongIDEvent(songID: songID));
 
-      print('singerName');
-      print(singerName);
+      context
+          .read<PlayButtonStateBloc>()
+          .add(SetPlayButtonStateEvent(playButtonState: true));
+
       MiniPlayerRepo().saveToMiniPlayer(
         MiniPlayerModel(
             songID: songID,
@@ -137,15 +139,13 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
 
                     var songID = state.songModel.id;
 
-                    var path = state.songModel.fileSource!.replaceRange(4, 5, "");
-
                     SaveSongModel recentlyPlayedSongIdModel = SaveSongModel(
                         id: songID,
                         singerName: state.songModel.singerName,
                         audioFileAlbumId: albumID,
                         audioFileSec: state.songModel.second,
                         audioFileMin: state.songModel.minute,
-                        audioFilePath: path,
+                        audioFilePath: state.songModel.fileSource,
                         imageFilePath: songImage,
                         songName: songName,
                         translation: state.songModel.translation

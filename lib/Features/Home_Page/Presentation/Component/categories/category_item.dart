@@ -9,6 +9,8 @@ import '../../../../Category_Songs_Page/Presentation/Bloc/category_bloc/bloc.dar
 import '../../../../Category_Songs_Page/Presentation/Bloc/category_bloc/event.dart';
 import '../../../../Category_Songs_Page/Presentation/Bloc/category_bloc/state.dart';
 import '../../../../Category_Songs_Page/Presentation/category_songs_page.dart';
+import '../../../../Play_Song_Page/Presentation/Bloc/play_button_state_bloc/bloc.dart';
+import '../../../../Play_Song_Page/Presentation/Bloc/play_button_state_bloc/event.dart';
 
 class CategoryItemContainer extends StatefulWidget {
 
@@ -56,6 +58,11 @@ class _CategoryItemContainerState extends State<CategoryItemContainer> {
                           borderRadius: BorderRadius.circular(15),
                         ),
                         onTap: (){
+
+                          // context
+                          //     .read<PlayButtonStateBloc>()
+                          //     .add(SetPlayButtonStateEvent(playButtonState: true));
+
                           context.push(
                             "/"+CategorySongPage.routeName, // The path defined in GoRouter
                             extra: {

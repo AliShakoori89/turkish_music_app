@@ -3,65 +3,31 @@ import '../../Play_Song_Page/Data/save_song_model.dart';
 import '../../Singer_Page/Data/album_model.dart';
 
 class RecentlyPlaySongRepository {
-
-  late final DatabaseHelper helper;
-
-  RecentlyPlaySongRepository() {
-    helper = DatabaseHelper();
-  }
+  final DatabaseHelper helper = DatabaseHelper.instance;
 
   Future<List<AlbumDataMusicModel>> getAllSongsRepo() async {
-
     var recentlyPlayedSong = await helper.getAllRecentlyPlayedSong();
 
-    List<AlbumDataMusicModel> allSong = [];
-
-    if(recentlyPlayedSong.length < 30){
-      for(int i = 0 ; i < recentlyPlayedSong.length ; i++){
-
-        AlbumDataMusicModel albumDataMusicModel = AlbumDataMusicModel(
-            id: recentlyPlayedSong[i].id,
-            name: recentlyPlayedSong[i].songName,
-            singerName: recentlyPlayedSong[i].singerName,
-            minute: recentlyPlayedSong[i].audioFileMin,
-            second: recentlyPlayedSong[i].audioFileSec,
-            albumId: recentlyPlayedSong[i].audioFileAlbumId,
-            album: '',
-            fileSource: recentlyPlayedSong[i].audioFilePath,
-            imageSource: recentlyPlayedSong[i].imageFilePath,
-            categories: [],
-          translation: recentlyPlayedSong[i].translation
-        );
-        allSong.add(albumDataMusicModel);
-      }
-    }else{
-      for(int i = 0 ; i < 30 ; i++){
-
-        AlbumDataMusicModel albumDataMusicModel = AlbumDataMusicModel(
-            id: recentlyPlayedSong[i].id,
-            name: recentlyPlayedSong[i].songName,
-            singerName: recentlyPlayedSong[i].singerName,
-            minute: recentlyPlayedSong[i].audioFileMin,
-            second: recentlyPlayedSong[i].audioFileSec,
-            albumId: recentlyPlayedSong[i].audioFileAlbumId,
-            album: '',
-            fileSource: recentlyPlayedSong[i].audioFilePath,
-            imageSource: recentlyPlayedSong[i].imageFilePath,
-            categories: [],
-            translation: recentlyPlayedSong[i].translation
-        );
-        allSong.add(albumDataMusicModel);
-      }
-    }
-
-
-    return allSong;
+    return recentlyPlayedSong.map((item) {
+      return AlbumDataMusicModel(
+        id: item.id,
+        name: item.songName,
+        singerName: item.singerName,
+        minute: item.audioFileMin,
+        second: item.audioFileSec,
+        albumId: item.audioFileAlbumId,
+        album: '',
+        fileSource: item.audioFilePath,
+        imageSource: item.imageFilePath,
+        categories: [],
+        translation: item.translation,
+      );
+    }).toList();
   }
 
-  saveRecentlyPlayedSong(SaveSongModel recentlyPlayedSongIdModel) async{
-    if (recentlyPlayedSongIdModel.singerName != null) {
-      return await helper.saveRecentlyPlayedSong(recentlyPlayedSongIdModel);
-    } else {
+  Future<void> saveRecentlyPlayedSong(SaveSongModel song) async {
+    if (song.singerName != null && song.audioFilePath != null) {
+      await helper.saveRecentlyPlayedSong(song);
     }
   }
 }

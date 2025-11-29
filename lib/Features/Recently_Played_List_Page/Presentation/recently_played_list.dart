@@ -114,9 +114,6 @@ class _RecentlyPlaylistState extends State<RecentlyPlaylist> {
                               translation: state.allRecentlySongs[index].translation
                             );
 
-                            print('songDataModel.fileSource');
-                            print(songDataModel.fileSource);
-
                             context.push(
                               '/'+PlaySongPage.routeName,
                               extra: {

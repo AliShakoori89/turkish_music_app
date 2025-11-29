@@ -8,6 +8,7 @@ import 'Component/about_button.dart';
 import 'Component/exit_account-button.dart';
 import 'Component/exit_button.dart';
 import 'Component/help_button.dart';
+import 'Component/profile_email.dart';
 import 'Component/report_button.dart';
 import 'Component/share_button.dart';
 
@@ -59,26 +60,7 @@ class _ProfilePageState extends State<ProfilePage>{
                               ],
                             ),
                           ),
-                          BlocBuilder<FetchUserBloc, FetchUserState>(
-                            builder: (context, state) {
-
-                              print(state.user.data?.email);
-                              if (state.status.isLoading) {
-                                return CircularProgressIndicator();
-                              } else if (state.status.isSuccess) {
-                                return Padding(
-                                  padding: EdgeInsets.only(right: 10),
-                                  child: Text(state.user.data?.email ?? "No Email",
-                                      style: TextStyle(color: Colors.grey)),
-                                );
-                              } else if (state.status.isSuccess){
-                                return Text("Error", style: TextStyle(color: Colors.red));
-                              }
-                                return Text("Error", style: TextStyle(color: Colors.red));
-
-                            },
-                          ),
-
+                          ProfileEmail(),
                         ],
                       ),
                       CustomDivider(dividerColor: Colors.grey),
