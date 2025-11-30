@@ -85,14 +85,8 @@ class _PlaylistPageState extends State<PlaylistPage> {
                             translation: state.playlistSongs[i].translation
                           );
 
-
-
                           playListSongs.add(albumDataMusicModel);
-                          print(playListSongs[i].name);
-                          print(playListSongs[i].name);
                         }
-
-
 
                         context.push(
                           '/'+PlaySongPage.routeName,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:turkish_music_app/Features/Category_Songs_Page/Presentation/Component/category_image_widget.dart';
+import 'package:turkish_music_app/Features/Category_Songs_Page/Presentation/Component/category_songs.dart';
 import '../../../Core/Utils/widgets/custom_indicator.dart';
 import '../../../Core/Utils/widgets/song_card.dart';
 import '../../Play_Song_Page/Data/song_model.dart';
@@ -65,15 +67,7 @@ class _CategorySongPageState extends State<CategorySongPage> {
             child: Column(
               children: [
                 orientation == Orientation.portrait
-                    ? Container(
-                  height: height / 3.5,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      image: DecorationImage(image: NetworkImage(widget.imageSource),
-                          fit: BoxFit.fill,
-                          scale: 0.5)
-                  ),
-                )
+                    ? CategoryImageWidget(imageSource: widget.imageSource)
                     : Container(),
                 SizedBox(
                   height: 10,
@@ -93,90 +87,7 @@ class _CategorySongPageState extends State<CategorySongPage> {
                               child: CustomIndicator()));
                     }else if(state.status.isSuccess && categoryAllSongs != null){
 
-                      return ListView.builder(
-                          shrinkWrap: true,
-                          physics: const ClampingScrollPhysics(),
-                          itemCount: categoryAllSongs.length,
-                          itemBuilder: (context, index){
-                            return InkWell(
-                              onTap: (){
-
-                                SongDataModel songDataModel = SongDataModel(
-                                  id : categoryAllSongs[index].id,
-                                  name: categoryAllSongs[index].name,
-                                  imageSource: categoryAllSongs[index].imageSource,
-                                  fileSource: categoryAllSongs[index].fileSource,
-                                  minute: categoryAllSongs[index].minute,
-                                  second: categoryAllSongs[index].second,
-                                  singerName: categoryAllSongs[index].singerName,
-                                  album: null,
-                                  albumId: categoryAllSongs[index].albumId,
-                                  categories: null,
-                                  translation: categoryAllSongs[index].translation
-                                );
-
-                                context.push(
-                                  '/'+PlaySongPage.routeName,
-                                  extra: {
-                                    'songName': songDataModel.name,
-                                    'songFile': songDataModel.fileSource,
-                                    'songID': songDataModel.id!,
-                                    'singerName': songDataModel.singerName,
-                                    'songImage': songDataModel.imageSource,
-                                    'albumID': songDataModel.albumId!,
-                                    'pageName': "CategorySongPage",
-                                    'albumSongList': state.category.musics!.map((categoryMusic) => AlbumDataMusicModel.fromCategoryMusicModel(categoryMusic))
-                                        .toList(),
-                                    'songDataModel': songDataModel,
-                                    'categoryID': widget.categoryID,
-                                    'translation': songDataModel.translation  ?? '',
-                                    'isMiniPlaying': false
-                                  },
-                                );
-                              },
-                              child: Padding(
-                                padding: EdgeInsets.only(
-                                    bottom: 15
-                                ),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Padding(
-                                        padding: EdgeInsets.only(top: 10),
-                                        child: SizedBox(
-                                            width: 15,
-                                            child: Text((index+1).toString()))
-                                    ),
-                                    SizedBox(
-                                      width: 10,
-                                    ),
-                                    SizedBox(
-                                      width: MediaQuery.sizeOf(context).width - 70,
-                                      child: Container(
-                                          width: double.infinity,
-                                          decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(15),
-                                              boxShadow: [
-                                                BoxShadow(
-                                                    spreadRadius: 2,
-                                                    blurRadius: 1,
-                                                    offset: Offset(0, 2),
-                                                    color: Colors.purple.withValues(alpha: 0.5),
-                                                )
-                                              ]
-                                          ),
-                                          child: SongCard(
-                                              songName: categoryAllSongs[index].name!,
-                                              imgPath: categoryAllSongs[index].imageSource!,
-                                              singerName: categoryAllSongs[index].singerName!)
-                                      ),
-                                    )
-                                  ],
-                                ),
-                              ),
-                            );
-                          }
-                      );
+                      return CategorySongs(categoryAllSongs: categoryAllSongs, state: state, categoryID: widget.categoryID);
                     }else if(state.status.isError){
                       return Center();
                     }

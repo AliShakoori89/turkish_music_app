@@ -69,10 +69,6 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer> {
                               child: InkWell(
                                 onTap: () {
 
-                                  context
-                                      .read<PlayButtonStateBloc>()
-                                      .add(SetPlayButtonStateEvent(playButtonState: true));
-
                                   SongDataModel songDataModel = SongDataModel(
                                       id : currentSong.song!.songID,
                                       name: currentSong.song!.songName,

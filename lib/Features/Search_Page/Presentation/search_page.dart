@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:turkish_music_app/Features/Search_Page/Presentation/Component/album_box.dart';
+import 'package:turkish_music_app/Features/Search_Page/Presentation/Component/search_text_field.dart';
 import '../../Song_Page/Presentation/Bloc/song_bloc/bloc.dart';
 import '../../Song_Page/Presentation/Bloc/song_bloc/event.dart';
 import '../../Singer_Page/Presentation/Bloc/album_bloc/bloc.dart';
@@ -7,6 +9,7 @@ import '../../Singer_Page/Presentation/Bloc/album_bloc/event.dart';
 import 'Component/debouncer.dart';
 import 'Component/find_album_box.dart';
 import 'Component/find_songs_box.dart';
+import 'Component/song_box.dart';
 
 class SearchPage extends StatefulWidget {
   static const routeName = "SearchPage";
@@ -22,7 +25,7 @@ class _SearchPageState extends State<SearchPage>
 
   final songCharController = TextEditingController();
   final albumCharController = TextEditingController();
-  final _searchFocus = FocusNode();
+  final searchFocus = FocusNode();
   final _scrollController = ScrollController();
 
   Debouncer debouncer = Debouncer(milliseconds: 500);
@@ -34,7 +37,7 @@ class _SearchPageState extends State<SearchPage>
   void dispose() {
     songCharController.dispose();
     albumCharController.dispose();
-    _searchFocus.dispose();
+    searchFocus.dispose();
     debouncer.reset();
     super.dispose();
   }
@@ -43,7 +46,6 @@ class _SearchPageState extends State<SearchPage>
   Widget build(BuildContext context) {
     super.build(context); // ضروری برای AutomaticKeepAliveClientMixin
 
-    final orientation = MediaQuery.of(context).orientation;
     final height = MediaQuery.of(context).size.height;
 
     return Scaffold(
@@ -60,69 +62,18 @@ class _SearchPageState extends State<SearchPage>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
-              height: 45,
-              child: TextField(
-                controller: songCharController,
-                focusNode: _searchFocus,
-                decoration: InputDecoration(
-                  filled: true,
-                  fillColor: Colors.black,
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: Colors.black, width: 0.5),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: Colors.purple, width: 1),
-                  ),
-                  hintText: "Search for Items",
-                  prefixIcon: const Icon(Icons.search, color: Colors.white),
-                ),
-                onChanged: (val) {
-                  if (val.trim().isNotEmpty) {
-                    debouncer.run(() {
-                      BlocProvider.of<SongBloc>(context).add(FetchAllSongsEvent(char: val));
-                      BlocProvider.of<AlbumBloc>(context).add(GetAllAlbumEvent(char: val));
-                    });
-                  }
-                },
-              ),
-            ),
+            SearchTextField(songCharController: songCharController ,searchFocus: searchFocus ,debouncer: debouncer, ),
             const SizedBox(height: 20),
             const Padding(
               padding: EdgeInsets.only(top: 20),
               child: Text("Song :"),
             ),
-            Container(
-              height: orientation == Orientation.portrait
-                  ? (height / 2) - 200
-                  : MediaQuery.of(context).size.width / 2,
-              margin: EdgeInsets.only(
-                left: 10,
-                right: orientation == Orientation.portrait ? 10 : 100,
-                top: 20,
-              ),
-              decoration: BoxDecoration(border: Border.all(color: Colors.purple)),
-              child: const FindSongsBox(),
-            ),
+            SongBox(),
             const Padding(
               padding: EdgeInsets.only(top: 20),
               child: Text("Album :"),
             ),
-            Container(
-              height: orientation == Orientation.portrait
-                  ? (height / 2) - 200
-                  : MediaQuery.of(context).size.width / 2,
-              margin: EdgeInsets.only(
-                left: 10,
-                right: orientation == Orientation.portrait ? 10 : 100,
-                top: 20,
-              ),
-              decoration: BoxDecoration(border: Border.all(color: Colors.purple)),
-              child: const FindAlbumBox(),
-            ),
+            AlbumBox(),
             SizedBox(height: height * 0.09),
           ],
         ),
