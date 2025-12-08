@@ -8,7 +8,6 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:turkish_music_app/Core/Utils/widgets/error_internet_connection_page.dart';
-import 'package:flutter/foundation.dart';
 import 'Core/Const/app_router.dart';
 import 'Core/Servises/permission_service.dart';
 import 'Core/Utils/helpers/audio_handler.dart';
@@ -26,15 +25,14 @@ import 'Features/Main_Page/Presentation/Bloc/internet_conection_bloc/bloc.dart';
 import 'Features/Main_Page/Presentation/main_page.dart';
 import 'Features/New_Song_Page/Domain/new_song_repository.dart';
 import 'Features/New_Song_Page/Presentation/Bloc/new_song_bloc/bloc.dart';
+import 'Features/Play_Song_Page/Domain/loop_button_state_repository.dart';
 import 'Features/Play_Song_Page/Domain/play_button_state_repository.dart';
-import 'Features/Play_Song_Page/Domain/play_song_repository.dart';
+import 'Features/Play_Song_Page/Presentation/Bloc/loop_button_state_bloc/bloc.dart';
 import 'Features/Play_Song_Page/Presentation/Bloc/play_button_state_bloc/bloc.dart';
-import 'Features/Play_Song_Page/Presentation/Bloc/playing_song_bloc/bloc.dart';
 import 'Features/Play_Song_Page/Presentation/Bloc/song_control_bloc/audio_control_bloc.dart';
 import 'Features/Playlist_Page/Domain/play_list_repository.dart';
 import 'Features/Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import 'Features/Privacy_Screen_Page/privacy_screen.dart';
-import 'package:device_preview/device_preview.dart';
 import 'Features/Profile_Page/Presentation/Bloc/user_bloc/fetch_user_bloc/bloc.dart';
 import 'Features/Profile_Page/Presentation/Bloc/user_bloc/login_user_bloc/bloc.dart';
 import 'Features/Profile_Page/Presentation/Bloc/user_bloc/login_user_exist_bloc/login_user_bloc.dart';
@@ -215,13 +213,13 @@ class _AppStartDeciderState extends State<AppStartDecider > with WidgetsBindingO
         BlocProvider(create: (_) => AlbumBloc(AlbumRepository())),
         BlocProvider(create: (_) => SingerBloc(SingerRepository())),
         BlocProvider(create: (_) => InternetConnectionBloc(InternetConnectionRepository())),
-        BlocProvider(create: (_) => PlayingSongBloc(IsPlayingMusicRepository())),
         BlocProvider(create: (_) => AudioControlBloc(audioHandler: widget.audioHandler)),
         BlocProvider(create: (_) => CategoryBloc(CategoryRepository())),
         BlocProvider(create: (_) => PlaylistBloc(PlayListRepository())),
         BlocProvider(create: (_) => DownloadBloc(DownloadRepository())),
         BlocProvider(create: (_) => RecentlyPlaySongBloc(RecentlyPlaySongRepository())),
         BlocProvider(create: (_) => PlayButtonStateBloc(PlayButtonStateRepository())),
+        BlocProvider(create: (_) => LoopButtonStateBloc(LoopButtonStateRepository())),
         BlocProvider(create: (_) => CategoryItemBloc(CategoryItemRepository())),
         BlocProvider(create: (_) => CategorySongForMiniPlayerBloc(CategoryItemRepository())),
       ],

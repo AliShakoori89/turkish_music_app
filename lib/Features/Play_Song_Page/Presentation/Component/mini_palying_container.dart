@@ -9,6 +9,7 @@ import '../../Data/song_model.dart';
 import '../../play_song_page.dart';
 import '../Bloc/play_button_state_bloc/bloc.dart';
 import '../Bloc/play_button_state_bloc/event.dart';
+import '../Bloc/song_control_bloc/audio_control_bloc.dart';
 
 class MiniPlayingContainer extends StatefulWidget {
   const MiniPlayingContainer({super.key});
@@ -68,6 +69,9 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer> {
                               flex: 3,
                               child: InkWell(
                                 onTap: () {
+
+                                  BlocProvider.of<AudioControlBloc>(context).add(ResumeSongEvent());
+                                  BlocProvider.of<PlayButtonStateBloc>(context).add(SetPlayButtonStateEvent(playButtonState: true));
 
                                   SongDataModel songDataModel = SongDataModel(
                                       id : currentSong.song!.songID,

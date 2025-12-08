@@ -24,7 +24,7 @@ class _PlayButtonState extends State<PlayButton> {
 
         return IconButton(
             padding: const EdgeInsets.all(1),
-            onPressed: () async {
+            onPressed: () {
 
                 if(playStatus){
                   BlocProvider.of<AudioControlBloc>(context).add(PauseSongEvent());

@@ -45,14 +45,33 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
 
   MediaItem? _currentMediaItem;
 
+  bool _isHandlingCompletion = false;
+
+
 
   AudioControlBloc({required this.audioHandler}) : super(AudioControlInitial()) {
 
-    _audioStream = audioHandler.playbackState.listen((playbackState) {
+    _audioStream = audioHandler.playbackState.listen((playbackState) async {
       if (playbackState.processingState == AudioProcessingState.completed) {
+
+        print("playbackState.toString()");
+        print(playbackState.repeatMode.toString());
+        print("playbackState.toString()");
+
+        // if (playbackState.repeatMode == AudioServiceRepeatMode.none){
+        if (_isHandlingCompletion) return;
+        _isHandlingCompletion = true;
         add(SongCompletedEvent());
-      }
-    });
+
+        // بعد از یک لحظه اجازه بده دوباره اجرا بشه
+        await Future.delayed(const Duration(milliseconds: 300));
+        _isHandlingCompletion = false;
+      // }else{
+      //     await audioHandler.seek(Duration.zero);
+      //     await audioHandler.play();
+      //     return;
+      //   }
+    }});
 
 
     on<PlaySongEvent>((event, emit) async {
@@ -315,8 +334,6 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
   Future<void> _playCurrentSong(Emitter<AudioControlState> emit) async {
     if (_currentSelectedSong == null) return;
 
-    print("🎵 URL to play => ${_currentSelectedSong!.fileSource}");
-
     // ذخیره در Recently Played
     await recentlyPlaySongRepository.saveRecentlyPlayedSong(
       SaveSongModel(
@@ -360,7 +377,10 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
     try {
 
       // فقط وقتی آهنگ جدید است load کنیم
-      if (_currentMediaItem?.id != mediaItemToPlay.id) {
+      if (_currentMediaItem == null || _currentMediaItem?.id != _currentSelectedSong!.id) {
+        await audioHandler.setQueue(queue, nowIndex);
+
+        final mediaItemToPlay = queue[nowIndex];
         _currentMediaItem = mediaItemToPlay;
         await audioHandler.loadSong(mediaItemToPlay); // <-- load آهنگ جدید
       }
@@ -369,7 +389,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
       await audioHandler.play();
 
       // queue و current index را به audioHandler بدهیم
-      await audioHandler.setQueue(queue, nowIndex);
+      // await audioHandler.setQueue(queue, nowIndex);
     } catch (e) {
       print("🚨 Error in play: $e");
     }
