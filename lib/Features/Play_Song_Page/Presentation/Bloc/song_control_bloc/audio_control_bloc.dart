@@ -10,7 +10,7 @@ import '../../../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import '../../../../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
 import '../../../Domain/mini_playing_container_repository.dart';
 import '../../../../Singer_Page/Data/album_model.dart';
-import '../../../Data/miniplayer_model.dart';
+import '../../../Data/mini_player_model.dart';
 import '../../../Data/save_song_model.dart';
 import '../../../Data/song_model.dart';
 import '../play_button_state_bloc/bloc.dart';

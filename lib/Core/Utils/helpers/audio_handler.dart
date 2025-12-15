@@ -1,6 +1,6 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:just_audio/just_audio.dart';
-import '../../../Features/Play_Song_Page/Data/miniplayer_model.dart';
+import '../../../Features/Play_Song_Page/Data/mini_player_model.dart';
 import '../../../Features/Play_Song_Page/Data/song_model.dart';
 import '../../../Features/Singer_Page/Data/album_model.dart';
 import '../../../Features/Play_Song_Page/Domain/mini_playing_container_repository.dart';

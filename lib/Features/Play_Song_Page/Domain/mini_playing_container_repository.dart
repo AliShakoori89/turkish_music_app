@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../Data/miniplayer_model.dart';
+import '../Data/mini_player_model.dart';
 
 class MiniPlayerRepo{
   static final MiniPlayerRepo _miniPlayer = MiniPlayerRepo._internal();
