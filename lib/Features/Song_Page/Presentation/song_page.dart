@@ -24,37 +24,33 @@ class SongPage extends StatelessWidget {
     var width = double.infinity;
 
     return Scaffold(
+        backgroundColor: Colors.transparent,
         body: SafeArea(
           child: Container(
             height: double.infinity,
-            margin: EdgeInsets.only(
-              right: MediaQuery.of(context).size.width * 0.033,
-              left: MediaQuery.of(context).size.width * 0.033,
+            margin: EdgeInsets.symmetric(
+              horizontal: MediaQuery.of(context).size.width * 0.033,
             ),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(
-                    flex: orientation == Orientation.portrait
-                        ? width < 400 ? 3 : 4
-                        : 5,
-                    child: CustomPageWithCards(
-                        title: title,
-                        customIcon: customIcon,
-                        rowNumber: title.length,
-                        customColor: Colors.white)),
-                SizedBox(
-                  height: 20,
-                ),
-                Expanded(
-                  flex: 1,
-                  child: Align(
-                      alignment: Alignment.topLeft,
-                      child: Text("Recently Playlist",
-                        style: TextStyle(
-                            color: Colors.grey
-                        ),
-                      )
+                if (orientation == Orientation.portrait) ...[
+                  Expanded(
+                      flex: width < 400 ? 3 : 4,
+                      child: CustomPageWithCards(
+                          title: title,
+                          customIcon: customIcon,
+                          rowNumber: title.length,
+                          customColor: Colors.white)),
+                  const SizedBox(height: 20),
+                ],
+                const Align(
+                  alignment: Alignment.topLeft,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 8.0),
+                    child: Text(
+                      "Recently Playlist",
+                      style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold),
+                    ),
                   ),
                 ),
                 Expanded(
@@ -62,12 +58,13 @@ class SongPage extends StatelessWidget {
                   child: RecentlyPlaylist(),
                 ),
                 SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.09 + 50,
+                  height: orientation == Orientation.portrait 
+                      ? MediaQuery.of(context).size.height * 0.09 + 50
+                      : 20,
                 )
               ],
-            )
-          )
-        )
-      );
+            ),
+          ),
+        ));
   }
 }

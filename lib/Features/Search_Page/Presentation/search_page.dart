@@ -56,7 +56,10 @@ class _SearchPageState extends State<SearchPage> with AutomaticKeepAliveClientMi
   Widget build(BuildContext context) {
     super.build(context);
 
+    Orientation orientation = MediaQuery.of(context).orientation;
+
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.transparent,
       body: DynamicBackground(
         child: SafeArea(

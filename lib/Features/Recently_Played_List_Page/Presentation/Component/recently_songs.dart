@@ -23,47 +23,26 @@ class RecentlySongs extends StatelessWidget {
         children: List.generate(
             state.allRecentlySongs.length,
                 (index) => GestureDetector(
-                child: Container(
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20.0),
-                      color: Colors.black87,
-                      boxShadow: [
-                        BoxShadow(
-                          offset: Offset(0, 0.5),
-                          color: Colors.purple.withValues(alpha: 0.5),
-                        )
-                      ]
-                  ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Row(
-                    mainAxisAlignment:
-                    MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Flexible(
-                        flex: 10,
-                        child: SizedBox(
-                          width: double.infinity,
-                          height: orientation == Orientation.portrait
-                              ? MediaQuery.of(context).size.height * 0.08
-                              : 50,
-                          child: SongCard(
-                            songName: state.allRecentlySongs[index].name!,
-                            imgPath: state.allRecentlySongs[index].imageSource!,
-                            singerName: state.allRecentlySongs[index].singerName ?? "",),
+                      Expanded(
+                        child: SongCard(
+                          songName: state.allRecentlySongs[index].name!,
+                          imgPath: state.allRecentlySongs[index].imageSource!,
+                          singerName: state.allRecentlySongs[index].singerName ?? "",
                         ),
                       ),
-                      Flexible(
-                        flex: 1,
-                        child: IconButton(
-                            onPressed: () => BottomDialog(
-                                songImage: state.allRecentlySongs[index].imageSource!,
-                                singerName: state.allRecentlySongs[index].name!,
-                                songName: state.allRecentlySongs[index].singerName!,
-                                orientation: orientation
-                            ).showBottomDialog(context),
-                            icon: const Icon(Icons.more_vert, size: 20,
-                            )),
-                      )
+                      IconButton(
+                        onPressed: () => BottomDialog(
+                          songImage: state.allRecentlySongs[index].imageSource!,
+                          singerName: state.allRecentlySongs[index].name!,
+                          songName: state.allRecentlySongs[index].singerName!,
+                          orientation: orientation,
+                        ).showBottomDialog(context),
+                        icon: const Icon(Icons.more_vert, color: Colors.white54, size: 20),
+                      ),
                     ],
                   ),
                 ),

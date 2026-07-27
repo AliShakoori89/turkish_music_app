@@ -206,16 +206,21 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList> with Sing
                                     flex: 4,
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
                                         Text(
                                           widget.categoryAllSongs[index].name!,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(
-                                              fontSize: 16,
+                                              fontSize: 14,
                                               fontWeight: FontWeight.bold
                                           ),),
                                         Text(widget.categoryAllSongs[index].singerName!,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(
-                                              fontSize: 14,
+                                              fontSize: 12,
                                               color: Colors.white54
                                           ),)
                                       ],
@@ -225,8 +230,10 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList> with Sing
                                     flex: 4,
                                     child: Text(
                                       widget.categoryAllSongs[index].name!,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
-                                          fontSize: 16,
+                                          fontSize: 14,
                                           fontWeight: FontWeight.bold
                                       ),),
                                   )
@@ -234,16 +241,21 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList> with Sing
                                     flex: 4,
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
                                         Text(
                                           widget.categoryAllSongs[index].name!,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(
-                                              fontSize: 16,
+                                              fontSize: 14,
                                               fontWeight: FontWeight.bold
                                           ),),
                                         Text(widget.categoryAllSongs[index].singerName!,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(
-                                              fontSize: 14,
+                                              fontSize: 12,
                                               color: Colors.white54
                                           ),)
                                       ],

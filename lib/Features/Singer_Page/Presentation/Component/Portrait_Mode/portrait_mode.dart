@@ -1,7 +1,7 @@
+import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../../../Play_Song_Page/Data/song_model.dart';
 import '../../../../Play_Song_Page/play_song_page.dart';
 import '../../../Data/album_model.dart';
@@ -10,7 +10,13 @@ import '../../Bloc/album_bloc/state.dart';
 import '../singer_page_shimmer_container.dart';
 
 class PortraitMode extends StatelessWidget {
-  const PortraitMode({super.key, required this.artistDetail, required this.singerAllAlbum, required this.state, required this.orientation});
+  const PortraitMode({
+    super.key,
+    required this.artistDetail,
+    required this.singerAllAlbum,
+    required this.state,
+    required this.orientation,
+  });
 
   final SingerDataModel artistDetail;
   final List<AlbumDataModel> singerAllAlbum;
@@ -19,152 +25,197 @@ class PortraitMode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            title: Text(artistDetail.name),
-            backgroundColor: Colors.black,
-            expandedHeight: orientation == Orientation.portrait
-                ? MediaQuery.of(context).size.height / 4.2
-                : MediaQuery.of(context).size.height / 1.5,
-            stretch: true,
-            stretchTriggerOffset: 40,
-            pinned: true,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.vertical(
-                bottom: Radius.circular(30),
+    return CustomScrollView(
+      physics: const BouncingScrollPhysics(),
+      slivers: [
+        SliverAppBar(
+          expandedHeight: 350,
+          pinned: true,
+          stretch: true,
+          backgroundColor: const Color(0xff192028),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+            onPressed: () => context.pop(),
+          ),
+          flexibleSpace: FlexibleSpaceBar(
+            stretchModes: const [
+              StretchMode.zoomBackground,
+              StretchMode.blurBackground,
+            ],
+            title: Text(
+              artistDetail.name,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 22,
+                shadows: [Shadow(color: Colors.black, blurRadius: 15)],
               ),
             ),
-            flexibleSpace: FlexibleSpaceBar(
-                collapseMode: CollapseMode.parallax,
-                background: CachedNetworkImage(
-                  placeholderFadeInDuration: Duration(milliseconds: 1),
-                  fadeInDuration: Duration(milliseconds: 1),
-                  useOldImageOnUrlChange: false,
+            background: Stack(
+              fit: StackFit.expand,
+              children: [
+                CachedNetworkImage(
                   imageUrl: artistDetail.imageSource,
-                  imageBuilder: (context, imageProvider) => Container(
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(25),
-                        image: DecorationImage(
-                            image: NetworkImage(
-                              artistDetail.imageSource,
-                            ),
-                            fit: BoxFit.cover
-                        )
-                    ),
-                    margin: EdgeInsets.only(
-                        // left: 50,
-                        // right: 50,
-                        top: 40,
-                        bottom: 10
-                    ),
-                  ),
-                  errorWidget: (context, url, error) => Icon(Icons.error),
-                )
-            ),
-
-          ),
-          SliverGrid(
-            gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: MediaQuery.of(context).size.width / 1.5,
-                mainAxisSpacing: 0.0,
-                crossAxisSpacing: 0.0,
-                childAspectRatio: 1.0,
-                mainAxisExtent: MediaQuery.of(context).size.width / 2),
-            delegate: SliverChildBuilderDelegate((context, index) {
-
-              if(state.status.isLoading){
-                return SingerPageShimmerContainer();
-              }else if(state.status.isSuccess){
-                return GestureDetector(
-                  onTap: (){
-
-                    SongDataModel songDataModel = SongDataModel(
-                        id : state.singerAllAlbum[index].musics![0].id,
-                        name: state.singerAllAlbum[index].musics![0].name,
-                        imageSource: state.singerAllAlbum[index].musics![0].imageSource,
-                        fileSource: state.singerAllAlbum[index].musics![0].fileSource,
-                        minute: state.singerAllAlbum[index].musics![0].minute,
-                        second: state.singerAllAlbum[index].musics![0].second,
-                        singerName: artistDetail.name,
-                        album: null,
-                        albumId: state.singerAllAlbum[index].id,
-                        categories: null,
-                        translation: state.singerAllAlbum[index].musics![0].translation
-                    );
-
-                    context.push(
-                      '/'+PlaySongPage.routeName,
-                      extra: {
-                        'songName': songDataModel.name,
-                        'songFile': songDataModel.fileSource,
-                        'songID': songDataModel.id!,
-                        'singerName': artistDetail.name,
-                        'songImage': state.singerAllAlbum[index].imageSource,
-                        'albumID': songDataModel.albumId!,
-                        'pageName': "SingerPage",
-                        'albumSongList': state.singerAllAlbum[index].musics!,
-                        'songDataModel': songDataModel,
-                        'categoryID': 0,
-                        'translation': songDataModel.translation ?? '',
-                        'isMiniPlaying': false
-                      },
-                    );
-                  },
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      top: MediaQuery.of(context).size.height * 0.02,
-                    ),
-                    child: Column(
-                      children: [
-                        Flexible(
-                          flex: 5,
-                          child: CachedNetworkImage(
-                            useOldImageOnUrlChange: false,
-                            imageUrl: singerAllAlbum[index]
-                                .imageSource!,
-                            imageBuilder: (context, imageProvider) =>
-                                Container(
-                                  width: MediaQuery.of(context).size.width * 0.3,
-                                  height: MediaQuery.of(context).size.width * 0.6,
-                                  decoration: BoxDecoration(
-                                      borderRadius: const BorderRadius.all(Radius.circular(8)),
-                                      image: DecorationImage(
-                                        image: NetworkImage(
-                                            singerAllAlbum[index]
-                                                .imageSource!),
-                                        fit: BoxFit.fill,
-                                      )
-                                  ),
-                                ),
-                            placeholder: (context, url) =>
-                                SingerPageShimmerContainer(),
-                            errorWidget: (context, url, error) =>
-                                Icon(Icons.error),
-                          ),
-                        ),
-                        SizedBox(
-                          height: MediaQuery.of(context).size.width * 0.02,
-                        ),
-                        Flexible(
-                            flex: 1,
-                            child: Text(singerAllAlbum[index].name!,
-                              maxLines: 1,))
+                  fit: BoxFit.cover,
+                ),
+                // Modern Gradient Overlay
+                Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        const Color(0xff0f0f0f).withOpacity(0.5),
+                        const Color(0xff0f0f0f).withOpacity(0.9),
+                        const Color(0xff0f0f0f),
                       ],
                     ),
                   ),
-                );
-              }else if(state.status.isError){
-                return Center(child: Text("error"),);
-              }
-              return Container();
-            },
-                childCount: singerAllAlbum.length
-
+                ),
+              ],
             ),
+          ),
+        ),
+        
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+          sliver: SliverToBoxAdapter(
+            child: Row(
+              children: [
+                const Text(
+                  "Albums",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  "${singerAllAlbum.length} Items",
+                  style: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 14),
+                ),
+              ],
+            ),
+          ),
+        ),
 
-          )
+        state.status.isLoading
+            ? SliverFillRemaining(child: SingerPageShimmerContainer())
+            : SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 120),
+                sliver: SliverGrid(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 20,
+                    crossAxisSpacing: 15,
+                    childAspectRatio: 0.75,
+                  ),
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      final album = singerAllAlbum[index];
+                      return _AlbumCard(
+                        album: album,
+                        artistName: artistDetail.name,
+                      );
+                    },
+                    childCount: singerAllAlbum.length,
+                  ),
+                ),
+              ),
+      ],
+    );
+  }
+}
+
+class _AlbumCard extends StatelessWidget {
+  final AlbumDataModel album;
+  final String artistName;
+
+  const _AlbumCard({required this.album, required this.artistName});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        if (album.musics != null && album.musics!.isNotEmpty) {
+          SongDataModel songDataModel = SongDataModel(
+            id: album.musics![0].id,
+            name: album.musics![0].name,
+            imageSource: album.musics![0].imageSource,
+            fileSource: album.musics![0].fileSource,
+            minute: album.musics![0].minute,
+            second: album.musics![0].second,
+            singerName: artistName,
+            album: null,
+            albumId: album.id,
+            categories: null,
+            translation: album.musics![0].translation,
+          );
+
+          context.push(
+            '/' + PlaySongPage.routeName,
+            extra: {
+              'songName': songDataModel.name,
+              'songFile': songDataModel.fileSource,
+              'songID': songDataModel.id!,
+              'singerName': artistName,
+              'songImage': album.imageSource,
+              'albumID': songDataModel.albumId!,
+              'pageName': "SingerPage",
+              'albumSongList': album.musics!,
+              'songDataModel': songDataModel,
+              'categoryID': 0,
+              'translation': songDataModel.translation ?? '',
+              'isMiniPlaying': false,
+            },
+          );
+        }
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xffb188ef).withOpacity(0.1),
+                    blurRadius: 10,
+                    spreadRadius: 1,
+                  )
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: CachedNetworkImage(
+                  imageUrl: album.imageSource!,
+                  fit: BoxFit.cover,
+                  placeholder: (context, url) => Container(color: Colors.white10),
+                  errorWidget: (context, url, error) => const Icon(Icons.error),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            album.name!,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 15,
+            ),
+          ),
+          Text(
+            artistName,
+            style: TextStyle(
+              color: Colors.white.withOpacity(0.5),
+              fontSize: 13,
+            ),
+          ),
         ],
       ),
     );

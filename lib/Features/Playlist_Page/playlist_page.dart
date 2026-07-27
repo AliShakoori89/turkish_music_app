@@ -106,37 +106,23 @@ class _PlaylistPageState extends State<PlaylistPage> {
                           },
                         );
                       },
-                      child: Container(
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20.0),
-                            color: Colors.black87,
-                            boxShadow: [
-                              BoxShadow(
-                                  offset: Offset(0, 0.5),
-                                  color: Colors.purple.withValues(alpha: 0.5),
-                              )
-                            ]),
-                        margin: const EdgeInsets.only(
-                          top: 15,
-                        ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Flexible(
+                            Expanded(
                               child: SongCard(
                                 songName: state.playlistSongs[index].name!,
                                 imgPath: state.playlistSongs[index].imageSource!,
-                                singerName: state.playlistSongs[index].singerName!,),
+                                singerName: state.playlistSongs[index].singerName!,
+                              ),
                             ),
-                            Flexible(
-                              child: IconButton(
-                                  onPressed: (){
-                                    BlocProvider.of<PlaylistBloc>(context).add(
-                                        RemoveMusicFromPlaylistEvent(songID: state.playlistSongs[index].id!));
-                                  },
-                                  icon: Icon(Icons.close,
-                                    size: 15,)),
+                            IconButton(
+                              onPressed: () {
+                                BlocProvider.of<PlaylistBloc>(context).add(
+                                    RemoveMusicFromPlaylistEvent(songID: state.playlistSongs[index].id!));
+                              },
+                              icon: const Icon(Icons.close, color: Colors.white54, size: 20),
                             )
                           ],
                         ),

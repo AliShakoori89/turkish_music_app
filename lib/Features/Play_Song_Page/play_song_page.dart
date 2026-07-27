@@ -154,7 +154,7 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
                             recentlyPlayedSongIdModel: recentlyPlayedSongIdModel));
 
                     return ImagePixels(
-                        imageProvider: NetworkImage(state.songModel.imageSource!),
+                        imageProvider: NetworkImage(state.songModel.imageSource ?? ""),
                         builder: (context, img) {
 
                           Orientation orientation = MediaQuery.of(context).orientation;
@@ -171,7 +171,7 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
                                   end: Alignment.bottomCenter
                               ),
                               image: DecorationImage(
-                                image: NetworkImage(state.songModel.imageSource!,),
+                                image: NetworkImage(state.songModel.imageSource ?? ""),
                                 fit: BoxFit.fitHeight,
                                 colorFilter: ColorFilter.mode(
                                     Colors.black.withValues(alpha: 0.2),
@@ -181,35 +181,35 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
                             child: orientation == Orientation.portrait
                                 ? PortraitPlaySongPage(
                               controller: _controller,
-                              songID: state.songModel.id!,
-                              songName: state.songModel.name!,
-                              singerName: state.songModel.singerName ?? "",
-                              songFilePath: state.songModel.fileSource!,
+                              songID: state.songModel.id ?? 0,
+                              songName: state.songModel.name ?? "Unknown",
+                              singerName: state.songModel.singerName ?? "Unknown Artist",
+                              songFilePath: state.songModel.fileSource ?? "",
                               saveSongModel: recentlyPlayedSongIdModel,
-                              minute: state.songModel.minute!,
-                              second: state.songModel.second!,
-                              songImagePath: state.songModel.imageSource!,
+                              minute: state.songModel.minute ?? "0",
+                              second: state.songModel.second ?? "0",
+                              songImagePath: state.songModel.imageSource ?? "",
                               albumAllSongsList: albumSongList,
                               albumID: albumID,
                               categoryID: categoryID,
-                              translation: state.songModel.translation ?? "This song no translation",
+                              translation: state.songModel.translation ?? "This song has no translation",
                             )
                                 : LandscapePlaySongPage(
                                 controller: _controller,
-                                songID: state.songModel.id!,
-                                songName: state.songModel.name!,
-                                singerName: state.songModel.singerName ?? "",
-                                songFilePath: state.songModel.fileSource!,
+                                songID: state.songModel.id ?? 0,
+                                songName: state.songModel.name ?? "Unknown",
+                                singerName: state.songModel.singerName ?? "Unknown Artist",
+                                songFilePath: state.songModel.fileSource ?? "",
                                 saveSongModel: recentlyPlayedSongIdModel,
-                                minute: state.songModel.minute!,
-                                second: state.songModel.second!,
-                                songImagePath: state.songModel.imageSource!,
+                                minute: state.songModel.minute ?? "0",
+                                second: state.songModel.second ?? "0",
+                                songImagePath: state.songModel.imageSource ?? "",
                                 albumAllSongsList: albumSongList,
                                 albumID: albumID,
                                 categoryID: categoryID,
                                 orientation: orientation,
                                 pageName: pageName,
-                                translation: state.songModel.translation!),
+                                translation: state.songModel.translation ?? "This song has no translation"),
                           );
                         }
                     );

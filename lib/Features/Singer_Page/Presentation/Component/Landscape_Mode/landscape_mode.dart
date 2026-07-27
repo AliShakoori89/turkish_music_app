@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,109 +19,130 @@ class LandscapeMode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-    Size size = MediaQuery.of(context).size;
-
-    return Container(
-        margin: EdgeInsets.all(15),
-        child: BlocBuilder<AlbumBloc, AlbumState>(
-            builder: (context, state) {
-              var singerAllAlbum = state.singerAllAlbum;
-              return GridView.builder(
-                  itemCount: singerAllAlbum.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 4,
-                      crossAxisSpacing: 30,
-                      mainAxisSpacing: 10,
-                      childAspectRatio: 0.8,
-                      mainAxisExtent: size.width / 3),
-                  itemBuilder: (context, index) {
-                    return GestureDetector(
-                      onTap: () {
-                        var newPath = state
-                            .singerAllAlbum[index].musics![0].fileSource!
-                            .replaceAll(" ", "%20");
-
-                        SongDataModel songDataModel = SongDataModel(
-                            id: state.singerAllAlbum[index].musics![0].id,
-                            name: state
-                                .singerAllAlbum[index].musics![0].name,
-                            imageSource: state.singerAllAlbum[index]
-                                .musics![0].imageSource,
-                            fileSource: newPath,
-                            minute: state
-                                .singerAllAlbum[index].musics![0].minute,
-                            second: state
-                                .singerAllAlbum[index].musics![0].second,
-                            singerName: artistDetail.name,
-                            album: null,
-                            albumId: state.singerAllAlbum[index].id,
-                            categories: null,
-                            translation: state.singerAllAlbum[index]
-                                .musics![0].translation);
-
-                        context.push(
-                          '/' + PlaySongPage.routeName,
-                          extra: {
-                            'songName': songDataModel.name,
-                            'songFile': newPath,
-                            'songID': songDataModel.id!,
-                            'singerName': artistDetail.name,
-                            'songImage':
-                            state.singerAllAlbum[index].imageSource,
-                            'albumID': songDataModel.albumId!,
-                            'pageName': "SingerPage",
-                            'albumSongList':
-                            state.singerAllAlbum[index].musics!,
-                            'songDataModel': songDataModel,
-                            'categoryID': 0,
-                            'translation':
-                            songDataModel.translation ?? '',
-                            'isMiniPlaying': false
-                          },
-                        );
-                      },
-                      child: Column(
-                        children: [
-                          Flexible(
-                            flex: 5,
-                            child: CachedNetworkImage(
-                              imageUrl:
-                              singerAllAlbum[index].imageSource!,
-                              imageBuilder: (context, imageProvider) =>
-                                  Container(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.3,
-                                    height:
-                                    MediaQuery.of(context).size.width *
-                                        0.6,
-                                    decoration: BoxDecoration(
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(8)),
-                                        image: DecorationImage(
-                                          image: NetworkImage(
-                                              singerAllAlbum[index]
-                                                  .imageSource!),
-                                          fit: BoxFit.fill,
-                                        )),
-                                  ),
-                              placeholder: (context, url) =>
-                                  SingerPageShimmerContainer(),
-                              errorWidget: (context, url, error) =>
-                                  Icon(Icons.error),
-                            ),
-                          ),
-                          SizedBox(
-                            height:
-                            MediaQuery.of(context).size.width * 0.02,
-                          ),
-                          Flexible(
-                              flex: 1,
-                              child: Text(singerAllAlbum[index].name!))
-                        ],
+    return BlocBuilder<AlbumBloc, AlbumState>(
+      builder: (context, state) {
+        var albums = state.singerAllAlbum;
+        return CustomScrollView(
+          physics: const BouncingScrollPhysics(),
+          slivers: [
+            SliverAppBar(
+              expandedHeight: 200,
+              pinned: true,
+              backgroundColor: const Color(0xff192028),
+              flexibleSpace: FlexibleSpaceBar(
+                title: Text(artistDetail.name),
+                background: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    CachedNetworkImage(
+                      imageUrl: artistDetail.imageSource,
+                      fit: BoxFit.cover,
+                    ),
+                    Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.transparent,
+                            const Color(0xff0f0f0f).withOpacity(0.8),
+                            const Color(0xff0f0f0f),
+                          ],
+                        ),
                       ),
-                    );
-                  });
-            }));
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.all(20),
+              sliver: SliverGrid(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 4,
+                  mainAxisSpacing: 20,
+                  crossAxisSpacing: 20,
+                  childAspectRatio: 0.8,
+                ),
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) {
+                    final album = albums[index];
+                    return _AlbumLandscapeItem(album: album, artistName: artistDetail.name);
+                  },
+                  childCount: albums.length,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _AlbumLandscapeItem extends StatelessWidget {
+  final AlbumDataModel album;
+  final String artistName;
+
+  const _AlbumLandscapeItem({required this.album, required this.artistName});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        if (album.musics != null && album.musics!.isNotEmpty) {
+          SongDataModel songDataModel = SongDataModel(
+            id: album.musics![0].id,
+            name: album.musics![0].name,
+            imageSource: album.musics![0].imageSource,
+            fileSource: album.musics![0].fileSource!,
+            minute: album.musics![0].minute,
+            second: album.musics![0].second,
+            singerName: artistName,
+            albumId: album.id,
+            translation: album.musics![0].translation,
+          );
+
+          context.push(
+            '/' + PlaySongPage.routeName,
+            extra: {
+              'songName': songDataModel.name,
+              'songFile': songDataModel.fileSource,
+              'songID': songDataModel.id!,
+              'singerName': artistName,
+              'songImage': album.imageSource,
+              'albumID': songDataModel.albumId!,
+              'pageName': "SingerPage",
+              'albumSongList': album.musics!,
+              'songDataModel': songDataModel,
+              'categoryID': 0,
+              'translation': songDataModel.translation ?? '',
+              'isMiniPlaying': false,
+            },
+          );
+        }
+      },
+      child: Column(
+        children: [
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(15),
+              child: CachedNetworkImage(
+                imageUrl: album.imageSource!,
+                fit: BoxFit.cover,
+                placeholder: (context, url) => SingerPageShimmerContainer(),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            album.name!,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          ),
+        ],
+      ),
+    );
   }
 }

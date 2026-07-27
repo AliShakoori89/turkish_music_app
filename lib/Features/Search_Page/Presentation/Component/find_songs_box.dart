@@ -106,46 +106,49 @@ class _SearchItemTile extends StatelessWidget {
           filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.05),
+              color: Colors.white.withOpacity(0.05),
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+              border: Border.all(color: Colors.white.withOpacity(0.1)),
             ),
-            child: ListTile(
-              onTap: onTap,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              leading: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: imageUrl.isNotEmpty
-                    ? CachedNetworkImage(
-                        imageUrl: imageUrl,
-                        width: 50,
-                        height: 50,
-                        fit: BoxFit.cover,
-                        errorWidget: (_, __, ___) => Container(
+            child: Material(
+              color: Colors.transparent,
+              child: ListTile(
+                onTap: onTap,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                leading: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: imageUrl.isNotEmpty
+                      ? CachedNetworkImage(
+                          imageUrl: imageUrl,
+                          width: 50,
+                          height: 50,
+                          fit: BoxFit.cover,
+                          errorWidget: (_, __, ___) => Container(
+                            color: Colors.white10,
+                            child: const Icon(Icons.music_note_rounded, color: Colors.white24),
+                          ),
+                        )
+                      : Container(
+                          width: 50,
+                          height: 50,
                           color: Colors.white10,
                           child: const Icon(Icons.music_note_rounded, color: Colors.white24),
                         ),
-                      )
-                    : Container(
-                        width: 50,
-                        height: 50,
-                        color: Colors.white10,
-                        child: const Icon(Icons.music_note_rounded, color: Colors.white24),
-                      ),
+                ),
+                title: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+                ),
+                subtitle: Text(
+                  subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.5), fontSize: 13),
+                ),
+                trailing: const Icon(Icons.play_circle_fill_rounded, color: Color(0xffb188ef), size: 32),
               ),
-              title: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
-              ),
-              subtitle: Text(
-                subtitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.5), fontSize: 13),
-              ),
-              trailing: const Icon(Icons.play_circle_fill_rounded, color: Color(0xffb188ef), size: 32),
             ),
           ),
         ),

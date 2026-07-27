@@ -79,25 +79,11 @@ class _CategorySongsState extends State<CategorySongs> {
                   SizedBox(
                     width: 10,
                   ),
-                  SizedBox(
-                    width: MediaQuery.sizeOf(context).width - 70,
-                    child: Container(
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(15),
-                            boxShadow: [
-                              BoxShadow(
-                                spreadRadius: 2,
-                                blurRadius: 1,
-                                offset: Offset(0, 2),
-                                color: Colors.purple.withValues(alpha: 0.5),
-                              )
-                            ]
-                        ),
-                        child: SongCard(
-                            songName: widget.categoryAllSongs[index].name!,
-                            imgPath: widget.categoryAllSongs[index].imageSource!,
-                            singerName: widget.categoryAllSongs[index].singerName!)
+                  Expanded(
+                    child: SongCard(
+                      songName: widget.categoryAllSongs[index].name!,
+                      imgPath: widget.categoryAllSongs[index].imageSource!,
+                      singerName: widget.categoryAllSongs[index].singerName!,
                     ),
                   )
                 ],
