@@ -81,7 +81,7 @@ class _CategorySongPageState extends State<CategorySongPage> {
                               end: Alignment.bottomCenter,
                               colors: [
                                 Colors.transparent,
-                                const Color(0xff0f0f0f).withOpacity(0.8),
+                                const Color(0xff0f0f0f).withValues(alpha: 0.8),
                                 const Color(0xff0f0f0f),
                               ],
                             ),
@@ -151,7 +151,7 @@ class _CategorySongPageState extends State<CategorySongPage> {
                                   Text(
                                     (index + 1).toString().padLeft(2, '0'),
                                     style: TextStyle(
-                                      color: Colors.white.withOpacity(0.3),
+                                      color: Colors.white.withValues(alpha: 0.3),
                                       fontWeight: FontWeight.bold,
                                       fontSize: 14,
                                     ),
