@@ -53,7 +53,7 @@ class SongCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xffb188ef).withOpacity(0.15),
+                        color: const Color(0xffb188ef).withValues(alpha: 0.15),
                         blurRadius: 10,
                         spreadRadius: 1,
                       ),
@@ -101,7 +101,7 @@ class SongCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.6),
+                          color: Colors.white.withValues(alpha: 0.6),
                           fontSize: 12,
                         ),
                       ),
@@ -112,7 +112,7 @@ class SongCard extends StatelessWidget {
                 // Play Icon
                 Icon(
                   Icons.play_circle_fill_rounded,
-                  color: const Color(0xffb188ef).withOpacity(0.8),
+                  color: const Color(0xffb188ef).withValues(alpha: 0.8),
                   size: 28,
                 ),
               ],
