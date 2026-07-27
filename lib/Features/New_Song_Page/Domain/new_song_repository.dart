@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import '../../../Core/Const/base_url.dart';
@@ -53,7 +52,7 @@ class NewSongRepository {
       } else {
         return [];
       }
-    } on DioException catch (e) {
+    } on DioException {
       return [];
     } catch (e) {
       return [];
@@ -83,7 +82,7 @@ class NewSongRepository {
       } else {
         return [];
       }
-    } on DioException catch (e) {
+    } on DioException {
       return [];
     } catch (e) {
       return [];

@@ -5,27 +5,60 @@ class AppHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 20),
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset("assets/logo/tMusic.png",
-            width: 40,
-            height: 40,),
-          const SizedBox(width: 15,),
-          const Text("Turkish Music",
-          style: TextStyle(
-              shadows: <Shadow>[
-                Shadow(
-                  offset: Offset(2.0, 2.0),
-                  blurRadius: 3.0,
-                  color: Colors.purple,
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.05),
+              borderRadius: BorderRadius.circular(15),
+              border: Border.all(color: Colors.white.withOpacity(0.1)),
+            ),
+            child: Image.asset(
+              "assets/logo/tMusic.png",
+              width: 32,
+              height: 32,
+            ),
+          ),
+          const SizedBox(width: 16),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Welcome to",
+                style: TextStyle(
+                  color: Colors.white.withOpacity(0.5),
+                  fontSize: 12,
+                  letterSpacing: 1,
                 ),
-              ],
-            fontFamily: "Dancing Script",
-            fontSize: 35
-          )),
+              ),
+              const Text(
+                "Turkish Music",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontFamily: "Dancing Script",
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  shadows: [
+                    Shadow(
+                      color: Color(0xffb188ef),
+                      blurRadius: 15,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const Spacer(),
+          IconButton(
+            onPressed: () {},
+            icon: Icon(
+              Icons.notifications_none_rounded,
+              color: Colors.white.withOpacity(0.7),
+            ),
+          ),
         ],
       ),
     );

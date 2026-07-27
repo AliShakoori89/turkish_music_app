@@ -29,6 +29,7 @@ class CustomTextField extends StatelessWidget {
           sigmaX: 15,
         ),
         child: Container(
+          width: 400,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.1),

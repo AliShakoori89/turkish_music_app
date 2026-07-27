@@ -1,6 +1,5 @@
-
 import '../../Category_Songs_Page/Data/category_model.dart';
-import '../../Main_Page/Data/new_album_model.dart';
+import '../../Home_Page/Data/new_album_model.dart';
 import '../../New_Song_Page/Data/new-song_model.dart';
 
 class AlbumModel {

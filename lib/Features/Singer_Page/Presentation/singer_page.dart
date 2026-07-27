@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:turkish_music_app/Features/Singer_Page/Presentation/Component/Landscape_Mode/landscape_mode.dart';
 import 'package:turkish_music_app/Features/Singer_Page/Presentation/Component/Portrait_Mode/portrait_mode.dart';
 import '../../../Core/Utils/widgets/custom_indicator.dart';
-import '../../Main_Page/Presentation/main_page.dart';
 import '../Data/singer_model.dart';
 import 'Bloc/album_bloc/bloc.dart';
 import 'Bloc/album_bloc/event.dart';
@@ -40,13 +39,13 @@ class _SingerPageState extends State<SingerPage> {
 
     var artistDetail = GoRouterState.of(context).extra! as SingerDataModel;
 
-    Size size = MediaQuery.of(context).size;
     Orientation orientation = MediaQuery.of(context).orientation;
 
-    return WillPopScope(
-      onWillPop: () async {
-        context.pop(MainPage.routeName);
-        return false;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        context.pop();
       },
       child: Scaffold(
           body: BlocBuilder<AlbumBloc, AlbumState>(builder: (context, state) {

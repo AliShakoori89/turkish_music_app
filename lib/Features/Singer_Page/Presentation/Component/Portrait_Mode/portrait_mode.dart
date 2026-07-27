@@ -54,8 +54,8 @@ class PortraitMode extends StatelessWidget {
                         )
                     ),
                     margin: EdgeInsets.only(
-                        left: 50,
-                        right: 50,
+                        // left: 50,
+                        // right: 50,
                         top: 40,
                         bottom: 10
                     ),

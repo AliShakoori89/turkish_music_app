@@ -43,7 +43,7 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
         // Deferring the Bloc event call until after the widget is fully built
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final Map<String, dynamic> data = GoRouterState.of(context).extra as Map<String, dynamic>;
-      SongDataModel songDataModel = data['songDataModel'] as SongDataModel;
+      SongDataModel songDataModel = data['songDataModel'];
       List<AlbumDataMusicModel> albumSongList = data['albumSongList'] as List<AlbumDataMusicModel>;
 
       final audioBloc = BlocProvider.of<AudioControlBloc>(context);
@@ -122,10 +122,11 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
     String pageName = data["pageName"] as String;
     int categoryID = data["categoryID"] as int;
 
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
         context.pop();
-        return false;
       },
       child: Scaffold(
           body: SafeArea(
@@ -208,7 +209,7 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
                                 categoryID: categoryID,
                                 orientation: orientation,
                                 pageName: pageName,
-                                translation: state.songModel.translation! ?? ""),
+                                translation: state.songModel.translation!),
                           );
                         }
                     );

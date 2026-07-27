@@ -1,10 +1,9 @@
+import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../Play_Song_Page/Presentation/Bloc/play_button_state_bloc/bloc.dart';
-import '../../../../Play_Song_Page/Presentation/Bloc/play_button_state_bloc/event.dart';
 import '../custom_error_text.dart';
 import 'new_music_shimmer_container.dart';
 import '../../../../New_Song_Page/Data/new-song_model.dart';
@@ -60,7 +59,7 @@ class _NewSongState extends State<NewSong>{
                   orientation == Orientation.portrait ? width < 700 ? 0.7 : 0.3 : 0.3,
                   enlargeStrategy: CenterPageEnlargeStrategy.zoom,
                   clipBehavior: Clip. hardEdge,
-                  autoPlay: false,
+                  autoPlay: true,
                   enlargeCenterPage: true,
                   pageSnapping: true,
                   autoPlayInterval: const Duration(seconds: 10),
@@ -120,34 +119,79 @@ class _NewSongState extends State<NewSong>{
                       child: CachedNetworkImage(
                         imageUrl: newSong[index].imageSource!,
                         imageBuilder: (context, imageProvider) => Container(
-                            width: orientation == Orientation.portrait
-                                ? null
-                                : MediaQuery.of(context).size.width / 2,
-                            decoration: BoxDecoration(
-                                border: Border.all(
-                                    width: 1,
-                                    color: Colors.purple.withValues(alpha: 0.5),
-                                    strokeAlign: BorderSide.strokeAlignOutside),
-                                borderRadius: BorderRadius.circular(25.0),
-                                image: DecorationImage(
-                                    filterQuality: FilterQuality.low,
-                                    image: NetworkImage(newSong[index].imageSource!),
-                                    colorFilter: ColorFilter.mode(Colors.grey, BlendMode.multiply),
-                                    fit: BoxFit.fitWidth)),
-                            child: CachedNetworkImage(
-                                imageUrl: newSong[index].imageSource!,
-                                imageBuilder: (context, imageProvider) =>
-                                    Container(
-                                      decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(25.0),
-                                          image: DecorationImage(
-                                            image: NetworkImage(
-                                                newSong[index].imageSource!),
-                                            fit: BoxFit.contain,
-                                          )),
-                                    ))),
+                          width: orientation == Orientation.portrait
+                              ? null
+                              : MediaQuery.of(context).size.width / 2,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              width: 1,
+                              color: Colors.purple.withValues(alpha: 0.5),
+                              strokeAlign: BorderSide.strokeAlignOutside,
+                            ),
+                            borderRadius: BorderRadius.circular(25),
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(25),
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+
+                                // بک گراند
+                                Transform.scale(
+                                  scale: 1.3,
+                                  child: ImageFiltered(
+                                    imageFilter: ImageFilter.blur(
+                                      sigmaX: 30,
+                                      sigmaY: 30,
+                                    ),
+                                    child: Image(
+                                      image: imageProvider,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                ),
+
+                                // لایه تیره
+                                Container(
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        Colors.black.withValues(alpha: 0.2),
+                                        Colors.black.withValues(alpha: 0.8),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+
+                                // کاور اصلی
+                                Center(
+                                  child: Container(
+                                    width: 220,
+                                    height: 220,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(20),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withValues(alpha: 0.4),
+                                          blurRadius: 30,
+                                          offset: const Offset(0, 15),
+                                        ),
+                                      ],
+                                      image: DecorationImage(
+                                        image: imageProvider,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                         placeholder: (context, url) => NewSongShimmerContainer(),
-                        errorWidget: (context, url, error) => Icon(Icons.error),
+                        errorWidget: (context, url, error) => const Icon(Icons.error),
                       ),
                     ),
                   );

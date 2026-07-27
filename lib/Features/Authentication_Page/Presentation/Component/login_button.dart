@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -37,6 +38,34 @@ class LoginButton extends StatefulWidget {
 class _LoginButtonState extends State<LoginButton> {
   bool _isLoading = false;
   String message = '';
+  int _timerSeconds = 0;
+  Timer? _timer;
+
+  void _startTimer() {
+    _timer?.cancel();
+    setState(() {
+      _timerSeconds = 30;
+    });
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      setState(() {
+        if (_timerSeconds > 0) {
+          _timerSeconds--;
+        } else {
+          _timer?.cancel();
+        }
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 
   void _handleFirstStepSuccess(BuildContext context) {
     Fluttertoast.showToast(
@@ -47,113 +76,151 @@ class _LoginButtonState extends State<LoginButton> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (_) {
-        return AlertDialog(
-          title: SizedBox(
-            width: 300,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text('Enter Code:'),
-                    IconButton(
-                      onPressed: () => Navigator.pop(context),
-                      icon: const Icon(Icons.close),
-                    ),
-                  ],
-                ),
-                const Text(
-                  "Please check your email and enter the code",
-                  style: TextStyle(fontSize: 14, color: Colors.grey),
-                ),
-              ],
-            ),
-          ),
-          content: BlocListener<LoginUserBloc, LoginUserState>(
-            listener: (context, state) {
-              if (state.status.isLoading) return;
-
-              setState(() {
-                _isLoading = false;
-              });
-
-              if (state.status.isSuccess && state.secondRegisterStatus) {
-                Fluttertoast.showToast(
-                  msg: "Authentication Success... Welcome.",
-                  backgroundColor: const Color(0xFF00B01E),
-                );
-                Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (_) => MainPage()),
-                );
-              } else if (state.status.isSuccess && !state.secondRegisterStatus) {
-                Fluttertoast.showToast(
-                  msg: "Verification code is not true.",
-                  backgroundColor: const Color(0xFFC20808),
-                );
-              } else if (state.status.isError) {
-                Fluttertoast.showToast(
-                  msg: "Something went wrong.",
-                  backgroundColor: const Color(0xFFC20808),
-                );
-              }
-            },
-            child: SizedBox(
-              height: 200,
+      builder: (context) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+            child: Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1A1A1A).withValues(alpha: 0.85),
+                borderRadius: BorderRadius.circular(28),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+              ),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Spacer(),
-                  PinCodeTextField(
-                    appContext: context,
-                    length: 6,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    autoFocus: true,
-                    textStyle: const TextStyle(
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18,
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: const Color(0xffb188ef).withValues(alpha: 0.1),
+                      shape: BoxShape.circle,
                     ),
-                    pinTheme: PinTheme(
-                      shape: PinCodeFieldShape.box,
-                      borderRadius: BorderRadius.circular(5),
-                      fieldHeight: 40,
-                      fieldWidth: 35,
-                      activeColor: const Color(0xffb188ef),
-                      selectedColor: Colors.white,
-                      inactiveColor: Colors.white.withOpacity(0.5),
-                      activeFillColor: Colors.white,
-                      selectedFillColor: Colors.white,
-                      inactiveFillColor: Colors.white.withOpacity(0.5),
-                    ),
-                    animationType: AnimationType.fade,
-                    animationDuration: const Duration(milliseconds: 300),
-                    enableActiveFill: true,
-                    onCompleted: (code) {
-                      context.read<LoginUserBloc>().add(
-                        SecondLoginEvent(
-                          email: widget.emailController.text,
-                          verificationToken: code,
-                        ),
-                      );
-                      setState(() {
-                        _isLoading = true;
-                      });
-                    },
-                    onChanged: (_) {},
+                    child: const Icon(Icons.mark_email_read_outlined, color: Color(0xffb188ef), size: 32),
                   ),
-                  const Spacer(),
-                  OtpTimerButton(
-                    controller: widget.controller,
-                    onPressed: () {
-                      widget.controller.startTimer();
-                      context.read<LoginUserBloc>().add(
-                        FirstLoginEvent(email: widget.emailController.text),
-                      );
+                  const SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Verification',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1,
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        icon: const Icon(Icons.close, color: Colors.white70),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    "We've sent a 6-digit code to your email. Please enter it below to continue.",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 14, color: Colors.white60, height: 1.5),
+                  ),
+                  const SizedBox(height: 32),
+                  BlocListener<LoginUserBloc, LoginUserState>(
+                    listener: (context, state) {
+                      if (state.status.isLoading) return;
+
+                      setState(() {
+                        _isLoading = false;
+                      });
+
+                      if (state.status.isSuccess && state.secondRegisterStatus) {
+                        Fluttertoast.showToast(
+                          msg: "Authentication Success... Welcome.",
+                          backgroundColor: const Color(0xFF00B01E),
+                        );
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(builder: (_) => MainPage()),
+                        );
+                      } else if (state.status.isSuccess && !state.secondRegisterStatus) {
+                        Fluttertoast.showToast(
+                          msg: "Verification code is not correct.",
+                          backgroundColor: const Color(0xFFC20808),
+                        );
+                      } else if (state.status.isError) {
+                        Fluttertoast.showToast(
+                          msg: "Something went wrong.",
+                          backgroundColor: const Color(0xFFC20808),
+                        );
+                      }
                     },
-                    text: const Text('Resend OTP'),
-                    duration: 120,
+                    child: PinCodeTextField(
+                      appContext: context,
+                      length: 6,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      autoFocus: true,
+                      textStyle: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 22,
+                      ),
+                      pinTheme: PinTheme(
+                        shape: PinCodeFieldShape.box,
+                        borderRadius: BorderRadius.circular(12),
+                        fieldHeight: 50,
+                        fieldWidth: 42,
+                        activeColor: const Color(0xffb188ef),
+                        selectedColor: Colors.white,
+                        inactiveColor: Colors.white24,
+                        activeFillColor: Colors.white.withValues(alpha: 0.1),
+                        selectedFillColor: Colors.white.withValues(alpha: 0.15),
+                        inactiveFillColor: Colors.white.withValues(alpha: 0.05),
+                      ),
+                      cursorColor: const Color(0xffb188ef),
+                      animationType: AnimationType.scale,
+                      animationDuration: const Duration(milliseconds: 300),
+                      enableActiveFill: true,
+                      onCompleted: (code) {
+                        context.read<LoginUserBloc>().add(
+                          SecondLoginEvent(
+                            email: widget.emailController.text,
+                            verificationToken: code,
+                          ),
+                        );
+                        setState(() {
+                          _isLoading = true;
+                        });
+                      },
+                      onChanged: (_) {},
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text(
+                        "Didn't receive the code? ",
+                        style: TextStyle(color: Colors.white54, fontSize: 13),
+                      ),
+                      OtpTimerButton(
+                        controller: widget.controller,
+                        onPressed: () {
+                          widget.controller.startTimer();
+                          _startTimer();
+                          context.read<LoginUserBloc>().add(
+                            FirstLoginEvent(email: widget.emailController.text),
+                          );
+                        },
+                        text: const Text(
+                          'Resend',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        duration: 30,
+                        backgroundColor: Colors.transparent,
+                        textColor: const Color(0xffb188ef),
+                        buttonType: ButtonType.text_button,
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -163,7 +230,6 @@ class _LoginButtonState extends State<LoginButton> {
       },
     );
   }
-
   @override
   Widget build(BuildContext context) {
     return BlocListener<LoginUserBloc, LoginUserState>(
@@ -178,6 +244,7 @@ class _LoginButtonState extends State<LoginButton> {
           });
 
           if (state.firstLoginStatus) {
+            _startTimer();
             _handleFirstStepSuccess(context);
           } else {
 
@@ -206,7 +273,7 @@ class _LoginButtonState extends State<LoginButton> {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaY: 15, sigmaX: 15),
           child: InkWell(
-            onTap: _isLoading
+            onTap: _isLoading || _timerSeconds > 0
                 ? null
                 : () {
               if (widget.emailFormKey.currentState!.validate()) {
@@ -224,15 +291,19 @@ class _LoginButtonState extends State<LoginButton> {
               height: 40,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(15),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    widget.buttonTitle,
-                    style: TextStyle(color: Colors.white.withAlpha(200)),
+                    _timerSeconds > 0 ? 'Wait $_timerSeconds s' : widget.buttonTitle,
+                    style: TextStyle(
+                      color: _timerSeconds > 0 ? Colors.white38 : Colors.white.withAlpha(200),
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.2,
+                    ),
                   ),
                   if (_isLoading) ...[
                     const SizedBox(width: 10),

@@ -1,13 +1,12 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class UnderImageSingerAndSongName extends StatelessWidget {
 
   final String? singerName;
-  String? albumName;
+  final String? albumName;
   final bool isArtist;
 
-  UnderImageSingerAndSongName({
+  const UnderImageSingerAndSongName({
     super.key, required this.singerName,
     this.albumName, required this.isArtist});
 

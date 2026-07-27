@@ -4,8 +4,6 @@ abstract class AlbumEvent {
   List<Object> get props => [];
 }
 
-class GetNewAlbumEvent extends AlbumEvent{}
-
 class GetAllAlbumEvent extends AlbumEvent{
   final String char;
 

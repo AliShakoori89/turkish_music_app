@@ -18,6 +18,7 @@ class HomePage extends StatelessWidget {
 
     return SafeArea(
       child: Scaffold(
+          backgroundColor: Colors.transparent,
           body: Container(
             width: double.infinity,
             height: double.infinity,

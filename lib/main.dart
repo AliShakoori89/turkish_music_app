@@ -8,6 +8,8 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:turkish_music_app/Core/Utils/widgets/error_internet_connection_page.dart';
+import 'package:turkish_music_app/Features/Home_Page/Domain/new_album_repository.dart';
+import 'package:turkish_music_app/Features/Home_Page/Presentation/Bloc/New_Album_Bloc/bloc.dart';
 import 'Core/Const/app_router.dart';
 import 'Core/Servises/permission_service.dart';
 import 'Core/Utils/helpers/audio_handler.dart';
@@ -210,6 +212,7 @@ class _AppStartDeciderState extends State<AppStartDecider > with WidgetsBindingO
         BlocProvider(create: (_) => FetchUserBloc(UserRepository())),
         BlocProvider(create: (_) => SongBloc(SongRepository())),
         BlocProvider(create: (_) => NewSongBloc(NewSongRepository())),
+        BlocProvider(create: (_) => NewAlbumBloc(NewAlbumRepository())),
         BlocProvider(create: (_) => AlbumBloc(AlbumRepository())),
         BlocProvider(create: (_) => SingerBloc(SingerRepository())),
         BlocProvider(create: (_) => InternetConnectionBloc(InternetConnectionRepository())),

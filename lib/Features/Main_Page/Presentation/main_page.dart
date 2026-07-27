@@ -1,9 +1,8 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import '../../Home_Page/Presentation/home_page.dart';
-import '../../New_Song_Page/Presentation/Bloc/new_song_bloc/bloc.dart';
-import '../../New_Song_Page/Presentation/Bloc/new_song_bloc/event.dart';
 import '../../Play_Song_Page/Presentation/Component/mini_palying_container.dart';
 import '../../Play_Song_Page/Domain/mini_playing_container_repository.dart';
 import '../../Profile_Page/Presentation/profile_page.dart';
@@ -12,6 +11,7 @@ import '../../Recently_Played_List_Page/Presentation/Bloc/recently_play_song_blo
 import '../../Search_Page/Presentation/search_page.dart';
 import '../../Song_Page/Presentation/song_page.dart';
 import 'Component/custom_vertical_nav_bar.dart';
+import '../../../Core/Utils/widgets/dynamic_background.dart';
 
 class MainPage extends StatefulWidget {
   static const routeName = "MainPage";
@@ -24,50 +24,77 @@ class MainPage extends StatefulWidget {
 
 class _MainPageState extends State<MainPage> {
   int currentRoute = 0;
+  DateTime? lastPressedAt;
 
   @override
   void initState() {
     super.initState();
     MiniPlayerRepo().loadLastSong();
-    BlocProvider.of<NewSongBloc>(context).add(GetAllNewSongEvent());
   }
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
-        exit(0);
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+
+        final now = DateTime.now();
+        if (lastPressedAt == null || now.difference(lastPressedAt!) > const Duration(seconds: 2)) {
+          lastPressedAt = now;
+          Fluttertoast.showToast(
+            msg: "Press back again to exit",
+            backgroundColor: Colors.black87,
+            textColor: Colors.white,
+          );
+        } else {
+          SystemNavigator.pop();
+        }
       },
       child: Scaffold(
         resizeToAvoidBottomInset: false,
-        body: Stack(
-          children: [
-            IndexedStack(
-              index: currentRoute,
-              children: [
+        body: DynamicBackground(
+          child: Stack(
+            children: [
+              IndexedStack(
+                index: currentRoute,
+                children: [
                 const HomePage(key: PageStorageKey('HomePage')),
                 const ProfilePage(key: PageStorageKey('ProfilePage')),
                 SongPage(key: const PageStorageKey('SongPage')),
                 const SearchPage(key: PageStorageKey('SearchPage')),
               ],
             ),
-            CustomVerticalNavBar(
-              currentRoute: currentRoute,
-              onItemSelected: (index) {
-                setState(() {
-                  currentRoute = index;
-                });
+            // دکمه شناور ناوبری با مدیریت موقعیت
+            StreamBuilder(
+              stream: MiniPlayerRepo().getMiniPlayerStream(),
+              builder: (context, snapshot) {
+                // اگر آهنگ در حال پخش باشد، دکمه را بالاتر می‌بریم
+                bool hasSong = MiniPlayerRepo().song != null;
+                return AnimatedPositioned(
+                  duration: const Duration(milliseconds: 500),
+                  curve: Curves.easeOutBack,
+                  bottom: hasSong ? 110 : 30, 
+                  right: 20,
+                  child: CustomVerticalNavBar(
+                    currentRoute: currentRoute,
+                    onItemSelected: (index) {
+                      setState(() {
+                        currentRoute = index;
+                      });
 
-                // هر بار که به تب SongPage (Recently Playlist) میری، دوباره فچ کن
-                if (index == 2) { // یا هر اندیسی که SongPage هست
-                  context.read<RecentlyPlaySongBloc>().add(GetAllPlayedSongsEvent());
-                }
+                      if (index == 2) {
+                        context.read<RecentlyPlaySongBloc>().add(GetAllPlayedSongsEvent());
+                      }
+                    },
+                  ),
+                );
               },
             ),
             MiniPlayingContainer(),
           ],
         ),
       ),
-    );
+    ));
   }
 }
