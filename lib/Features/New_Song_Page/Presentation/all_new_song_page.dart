@@ -1,6 +1,9 @@
+import 'dart:ui';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:turkish_music_app/Core/Utils/widgets/dynamic_background.dart';
 import '../../../Core/Utils/widgets/song_card.dart';
 import '../../Play_Song_Page/Data/song_model.dart';
 import '../../Play_Song_Page/play_song_page.dart';
@@ -10,7 +13,6 @@ import 'Bloc/new_song_bloc/event.dart';
 import 'Bloc/new_song_bloc/state.dart';
 
 class AllNewSongsPage extends StatefulWidget {
-
   static String routeName = "AllNewSongsPage";
 
   const AllNewSongsPage({super.key});
@@ -20,116 +22,165 @@ class AllNewSongsPage extends StatefulWidget {
 }
 
 class _AllNewSongsPageState extends State<AllNewSongsPage> {
-
   @override
   void initState() {
-    BlocProvider.of<NewSongBloc>(context).add(GetAllNewSongEvent());
     super.initState();
+    BlocProvider.of<NewSongBloc>(context).add(GetAllNewSongEvent());
   }
 
   @override
   Widget build(BuildContext context) {
-
-    var width = double.infinity;
-
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('New Songs'),
-        centerTitle: true,
-      ),
-      body: BlocBuilder<NewSongBloc, NewSongState>(
-
+      backgroundColor: Colors.transparent,
+      body: DynamicBackground(
+        child: BlocBuilder<NewSongBloc, NewSongState>(
           builder: (context, state) {
+            final allNewSongs = state.allNewSong;
 
-            return ListView.builder(
-                shrinkWrap: true,
-                physics: const ClampingScrollPhysics(),
-                itemCount: state.allNewSong.length,
-                itemBuilder: (context, index){
-                  return InkWell(
-                    onTap: (){
-
-                      SongDataModel songDataModel = SongDataModel(
-                        id : state.allNewSong[index].id,
-                        name: state.allNewSong[index].name,
-                        imageSource: state.allNewSong[index].imageSource,
-                        fileSource: state.allNewSong[index].fileSource,
-                        minute: state.allNewSong[index].minute,
-                        second: state.allNewSong[index].second,
-                        singerName: state.allNewSong[index].singerName,
-                        album: null,
-                        albumId: state.allNewSong[index].albumId,
-                        categories: null,
-                        translation: state.allNewSong[index].translation
-                      );
-
-                      context.push(
-                        '/'+PlaySongPage.routeName,
-                        extra: {
-                          'songName': songDataModel.name,
-                          'songFile': songDataModel.fileSource,
-                          'songID': songDataModel.id!,
-                          'singerName': songDataModel.singerName,
-                          'songImage': songDataModel.imageSource,
-                          'albumID': songDataModel.albumId!,
-                          'pageName': "AllNewSongsPage",
-                          'albumSongList': state.allNewSong.map((categoryMusic) => AlbumDataMusicModel.fromNewSongDataModel(categoryMusic))
-                              .toList(),
-                          'songDataModel': songDataModel,
-                          'translation': songDataModel.translation ?? '',
-                          'categoryID': 0,
-                          'isMiniPlaying': false
-                        },
-                      );
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                          bottom: 15
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                              flex: 2,
-                              child: Padding(
-                                padding: EdgeInsets.only(
-                                  top: 15,
-                                  left: 15
-                                ),
-                                child: Text((index+1).toString()),
-                              )),
-                          SizedBox(
-                            width: 10,
-                          ),
-                          Expanded(
-                            flex: width > 800 ? 25 : width > 600 ? 15  : 28,
-                            child: Container(
-                                width: double.infinity,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(15),
-                                    boxShadow: [
-                                      BoxShadow(
-                                          spreadRadius: 2,
-                                          blurRadius: 1,
-                                          offset: Offset(0, 2),
-                                          color: Colors.purple.withValues(alpha: 0.5),
-                                      )
-                                    ]
-                                ),
-                                child: SongCard(
-                                    songName: state.allNewSong[index].name!,
-                                    imgPath: state.allNewSong[index].imageSource!,
-                                    singerName: state.allNewSong[index].singerName!)
-                            ),
-                          ),
-                        ],
+            return CustomScrollView(
+              slivers: [
+                // Collapsing App Bar for New Songs
+                SliverAppBar(
+                  expandedHeight: 300,
+                  pinned: true,
+                  stretch: true,
+                  backgroundColor: const Color(0xff192028),
+                  flexibleSpace: FlexibleSpaceBar(
+                    title: const Text(
+                      'New Releases',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 22,
+                        shadows: [Shadow(color: Colors.black, blurRadius: 10)],
                       ),
                     ),
-                  );
-                }
-            );
-          })
+                    background: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        if (allNewSongs.isNotEmpty)
+                          CachedNetworkImage(
+                            imageUrl: allNewSongs[0].imageSource!,
+                            fit: BoxFit.cover,
+                          )
+                        else
+                          Container(color: Colors.black),
+                        // Overlay Gradient
+                        Container(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Colors.transparent,
+                                const Color(0xff0f0f0f).withOpacity(0.8),
+                                const Color(0xff0f0f0f),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  leading: IconButton(
+                    icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+                    onPressed: () => context.pop(),
+                  ),
+                ),
 
+                // Song List
+                if (state.status.isLoading)
+                  const SliverFillRemaining(
+                    child: Center(child: CircularProgressIndicator(color: Color(0xffb188ef))),
+                  )
+                else if (state.status.isSuccess && allNewSongs.isNotEmpty)
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(16, 20, 16, 120),
+                    sliver: SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (context, index) {
+                          final song = allNewSongs[index];
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: InkWell(
+                              onTap: () {
+                                SongDataModel songDataModel = SongDataModel(
+                                  id: song.id,
+                                  name: song.name,
+                                  imageSource: song.imageSource,
+                                  fileSource: song.fileSource,
+                                  minute: song.minute,
+                                  second: song.second,
+                                  singerName: song.singerName,
+                                  album: null,
+                                  albumId: song.albumId,
+                                  categories: null,
+                                  translation: song.translation,
+                                );
+
+                                context.push(
+                                  '/' + PlaySongPage.routeName,
+                                  extra: {
+                                    'songName': songDataModel.name,
+                                    'songFile': songDataModel.fileSource,
+                                    'songID': songDataModel.id!,
+                                    'singerName': songDataModel.singerName,
+                                    'songImage': songDataModel.imageSource,
+                                    'albumID': songDataModel.albumId!,
+                                    'pageName': "AllNewSongsPage",
+                                    'albumSongList': state.allNewSong
+                                        .map((categoryMusic) => AlbumDataMusicModel.fromNewSongDataModel(categoryMusic))
+                                        .toList(),
+                                    'songDataModel': songDataModel,
+                                    'translation': songDataModel.translation ?? '',
+                                    'categoryID': 0,
+                                    'isMiniPlaying': false,
+                                  },
+                                );
+                              },
+                              child: Row(
+                                children: [
+                                  Text(
+                                    (index + 1).toString().padLeft(2, '0'),
+                                    style: TextStyle(
+                                      color: Colors.white.withOpacity(0.3),
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 15),
+                                  Expanded(
+                                    child: SongCard(
+                                      songName: song.name!,
+                                      imgPath: song.imageSource!,
+                                      singerName: song.singerName!,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                        childCount: allNewSongs.length,
+                      ),
+                    ),
+                  )
+                else if (state.status.isError)
+                  const SliverFillRemaining(
+                    child: Center(
+                      child: Text("Error loading new songs", style: TextStyle(color: Colors.white54)),
+                    ),
+                  )
+                else
+                  const SliverFillRemaining(
+                    child: Center(
+                      child: Text("No new songs found", style: TextStyle(color: Colors.white54)),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }
