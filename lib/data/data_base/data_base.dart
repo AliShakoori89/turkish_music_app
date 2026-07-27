@@ -74,18 +74,20 @@ class DatabaseHelper {
   Future<bool> saveRecentlyPlayedSong(SaveSongModel song) async {
     var db = await database;
 
-    // // اول آهنگ تکراری رو حذف کن (بر اساس مسیر فایل)
-    // await db.delete(
-    //   recentlyPlaylistTable,
-    //   where: '$columnRecentlyPlayedAudioFilePath = ?',
-    //   whereArgs: [song.audioFilePath],
-    // );
+    // ۱. حذف نسخه قبلی همین آهنگ (بر اساس مسیر فایل) برای جلوگیری از تکرار و بروزرسانی ترتیب
+    await db.delete(
+      recentlyPlaylistTable,
+      where: '$columnRecentlyPlayedAudioFilePath = ?',
+      whereArgs: [song.audioFilePath],
+    );
 
-    // بعد دوباره اضافه کن (جدیدترین میشه)
+    // ۲. اضافه کردن مجدد با زمان جدید
+    Map<String, dynamic> songMap = song.toJson();
+    songMap['played_at'] = DateTime.now().millisecondsSinceEpoch;
+
     await db.insert(
       recentlyPlaylistTable,
-      song.toJson()..['played_at'] = DateTime.now().millisecondsSinceEpoch, // زمان فعلی
-      conflictAlgorithm: ConflictAlgorithm.ignore,
+      songMap,
     );
 
     return true;
