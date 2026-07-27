@@ -45,7 +45,7 @@ class LandscapeMode extends StatelessWidget {
                           end: Alignment.bottomCenter,
                           colors: [
                             Colors.transparent,
-                            const Color(0xff0f0f0f).withOpacity(0.8),
+                            const Color(0xff0f0f0f).withValues(alpha: 0.8),
                             const Color(0xff0f0f0f),
                           ],
                         ),

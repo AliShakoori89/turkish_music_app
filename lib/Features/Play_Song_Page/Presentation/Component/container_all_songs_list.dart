@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import '../../../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
@@ -67,9 +68,8 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList> with Sing
             index: tabController.index,
             children: [
               ListView.builder(
-                itemCount: widget.categoryAllSongs.length,
+                scrollCacheExtent: ScrollCacheExtent.pixels(1000), itemCount: widget.categoryAllSongs.length,
                 physics: const NeverScrollableScrollPhysics(),
-                cacheExtent: 1000,
                 shrinkWrap: true,
                 itemBuilder: (BuildContext context, int index) {
 

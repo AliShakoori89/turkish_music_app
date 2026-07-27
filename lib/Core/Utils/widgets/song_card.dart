@@ -22,7 +22,7 @@ class SongCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -35,10 +35,10 @@ class SongCard extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.05),
+              color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 width: 1,
               ),
             ),
@@ -53,7 +53,7 @@ class SongCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xffb188ef).withOpacity(0.15),
+                        color: const Color(0xffb188ef).withValues(alpha: 0.15),
                         blurRadius: 8,
                         spreadRadius: 1,
                       ),
@@ -100,7 +100,7 @@ class SongCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                           fontSize: 10,
                         ),
                       ),
@@ -111,7 +111,7 @@ class SongCard extends StatelessWidget {
                 // Play Icon
                 Icon(
                   Icons.play_circle_fill_rounded,
-                  color: const Color(0xffb188ef).withOpacity(0.7),
+                  color: const Color(0xffb188ef).withValues(alpha: 0.7),
                   size: 22,
                 ),
               ],

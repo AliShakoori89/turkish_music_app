@@ -65,8 +65,8 @@ class PortraitMode extends StatelessWidget {
                       end: Alignment.bottomCenter,
                       colors: [
                         Colors.transparent,
-                        const Color(0xff0f0f0f).withOpacity(0.5),
-                        const Color(0xff0f0f0f).withOpacity(0.9),
+                        const Color(0xff0f0f0f).withValues(alpha: 0.5),
+                        const Color(0xff0f0f0f).withValues(alpha: 0.9),
                         const Color(0xff0f0f0f),
                       ],
                     ),
@@ -93,7 +93,7 @@ class PortraitMode extends StatelessWidget {
                 const Spacer(),
                 Text(
                   "${singerAllAlbum.length} Items",
-                  style: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 14),
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.5), fontSize: 14),
                 ),
               ],
             ),
@@ -181,7 +181,7 @@ class _AlbumCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xffb188ef).withOpacity(0.1),
+                    color: const Color(0xffb188ef).withValues(alpha: 0.1),
                     blurRadius: 10,
                     spreadRadius: 1,
                   )
@@ -212,7 +212,7 @@ class _AlbumCard extends StatelessWidget {
           Text(
             artistName,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.5),
+              color: Colors.white.withValues(alpha: 0.5),
               fontSize: 13,
             ),
           ),

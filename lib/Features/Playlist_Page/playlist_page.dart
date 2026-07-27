@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../Core/Utils/widgets/custom_indicator.dart';
@@ -47,8 +48,7 @@ class _PlaylistPageState extends State<PlaylistPage> {
               return CustomIndicator();
             }else if(state.status.isSuccess){
               return ListView.builder(
-                  scrollDirection: Axis.vertical,
-                  cacheExtent: 1000,
+                  scrollCacheExtent: ScrollCacheExtent.pixels(1000), scrollDirection: Axis.vertical,
                   itemCount: state.playlistSongs.length,
                   itemBuilder: (BuildContext context, int index) {
                     return GestureDetector(
