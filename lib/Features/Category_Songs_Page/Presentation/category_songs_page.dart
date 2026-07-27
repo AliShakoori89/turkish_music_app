@@ -1,8 +1,9 @@
+import 'dart:ui';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:turkish_music_app/Features/Category_Songs_Page/Presentation/Component/category_image_widget.dart';
-import 'package:turkish_music_app/Features/Category_Songs_Page/Presentation/Component/category_songs.dart';
+import 'package:turkish_music_app/Core/Utils/widgets/dynamic_background.dart';
 import '../../../Core/Utils/widgets/custom_indicator.dart';
 import '../../../Core/Utils/widgets/song_card.dart';
 import '../../Play_Song_Page/Data/song_model.dart';
@@ -14,90 +15,178 @@ import 'Bloc/category_item_bloc/event.dart';
 import 'Bloc/category_item_bloc/state.dart';
 
 class CategorySongPage extends StatefulWidget {
-
   static String routeName = "CategorySongPage";
 
   final String imageSource;
   final String categoryName;
   final int categoryID;
 
-  const CategorySongPage({super.key,
+  const CategorySongPage({
+    super.key,
     required this.imageSource,
     required this.categoryName,
-    required this.categoryID});
+    required this.categoryID,
+  });
 
   @override
   State<CategorySongPage> createState() => _CategorySongPageState();
 }
 
 class _CategorySongPageState extends State<CategorySongPage> {
-
   @override
   void initState() {
+    super.initState();
     BlocProvider.of<CategoryItemBloc>(context).add(ResetCategorySongsEvent());
     BlocProvider.of<CategoryItemBloc>(context).add(GetCategorySongsByIDEvent(categoryID: widget.categoryID));
-    super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-
-    var height = MediaQuery.of(context).size.height;
-    Orientation orientation = MediaQuery.of(context).orientation;
-
     return Scaffold(
-      appBar: orientation != Orientation.portrait
-          ? AppBar(
-        centerTitle: true,
-        title: Text(widget.categoryName,
-        style: TextStyle(
-          color: Colors.white
-        ),),
-      )
-          : null,
-      body: SafeArea(
-        child: Container(
-          margin: EdgeInsets.only(
-              top: 15,
-              left: 15,
-              right: 15
-          ),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.vertical,
-            child: Column(
-              children: [
-                orientation == Orientation.portrait
-                    ? CategoryImageWidget(imageSource: widget.imageSource)
-                    : Container(),
-                SizedBox(
-                  height: 10,
-                ),
-                BlocBuilder<CategoryItemBloc, CategoryItemState>(
-                  builder: (context, state) {
+      backgroundColor: Colors.transparent,
+      body: DynamicBackground(
+        child: BlocBuilder<CategoryItemBloc, CategoryItemState>(
+          builder: (context, state) {
+            List<CategoryMusicsModel>? categoryAllSongs = state.category.musics;
 
-                    List<CategoryMusicsModel>? categoryAllSongs = state.category.musics;
-
-                    if(state.status.isLoading){
-                      return Padding(
-                          padding: EdgeInsets.only(
-                            top: height / 5
+            return CustomScrollView(
+              slivers: [
+                // Collapsing App Bar
+                SliverAppBar(
+                  expandedHeight: 300,
+                  pinned: true,
+                  stretch: true,
+                  backgroundColor: const Color(0xff192028),
+                  flexibleSpace: FlexibleSpaceBar(
+                    title: Text(
+                      widget.categoryName,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
+                        shadows: [Shadow(color: Colors.black, blurRadius: 10)],
+                      ),
+                    ),
+                    background: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        CachedNetworkImage(
+                          imageUrl: widget.imageSource,
+                          fit: BoxFit.cover,
+                        ),
+                        // Overlay Gradient
+                        Container(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Colors.transparent,
+                                const Color(0xff0f0f0f).withOpacity(0.8),
+                                const Color(0xff0f0f0f),
+                              ],
+                            ),
                           ),
-                          child: Align(
-                              alignment: Alignment.bottomCenter,
-                              child: CustomIndicator()));
-                    }else if(state.status.isSuccess && categoryAllSongs != null){
+                        ),
+                      ],
+                    ),
+                  ),
+                  leading: IconButton(
+                    icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+                    onPressed: () => context.pop(),
+                  ),
+                ),
 
-                      return CategorySongs(categoryAllSongs: categoryAllSongs, state: state, categoryID: widget.categoryID);
-                    }else if(state.status.isError){
-                      return Center();
-                    }
-                    return Center();
-                  })
+                // Loading or Song List
+                if (state.status.isLoading)
+                  const SliverFillRemaining(
+                    child: Center(child: CustomIndicator()),
+                  )
+                else if (state.status.isSuccess && categoryAllSongs != null)
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(16, 20, 16, 120),
+                    sliver: SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (context, index) {
+                          final song = categoryAllSongs[index];
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: InkWell(
+                              onTap: () {
+                                SongDataModel songDataModel = SongDataModel(
+                                  id: song.id,
+                                  name: song.name,
+                                  imageSource: song.imageSource,
+                                  fileSource: song.fileSource,
+                                  minute: song.minute,
+                                  second: song.second,
+                                  singerName: song.singerName,
+                                  album: null,
+                                  albumId: song.albumId,
+                                  categories: null,
+                                  translation: song.translation,
+                                );
+
+                                context.push(
+                                  '/' + PlaySongPage.routeName,
+                                  extra: {
+                                    'songName': songDataModel.name,
+                                    'songFile': songDataModel.fileSource,
+                                    'songID': songDataModel.id!,
+                                    'singerName': songDataModel.singerName,
+                                    'songImage': songDataModel.imageSource,
+                                    'albumID': songDataModel.albumId!,
+                                    'pageName': "CategorySongPage",
+                                    'albumSongList': state.category.musics!
+                                        .map((categoryMusic) => AlbumDataMusicModel.fromCategoryMusicModel(categoryMusic))
+                                        .toList(),
+                                    'songDataModel': songDataModel,
+                                    'categoryID': widget.categoryID,
+                                    'translation': songDataModel.translation ?? '',
+                                    'isMiniPlaying': false
+                                  },
+                                );
+                              },
+                              child: Row(
+                                children: [
+                                  Text(
+                                    (index + 1).toString().padLeft(2, '0'),
+                                    style: TextStyle(
+                                      color: Colors.white.withOpacity(0.3),
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 15),
+                                  Expanded(
+                                    child: SongCard(
+                                      songName: song.name!,
+                                      imgPath: song.imageSource!,
+                                      singerName: song.singerName!,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                        childCount: categoryAllSongs.length,
+                      ),
+                    ),
+                  )
+                else
+                  const SliverFillRemaining(
+                    child: Center(
+                      child: Text(
+                        "No songs found in this category",
+                        style: TextStyle(color: Colors.white54),
+                      ),
+                    ),
+                  ),
               ],
-            ),
-          ),
+            );
+          },
         ),
-      )
+      ),
     );
   }
 }

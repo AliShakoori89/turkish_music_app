@@ -15,17 +15,17 @@ class DynamicBackground extends StatelessWidget {
         
         // هاله بنفش در بالا چپ
         Positioned(
-          top: -100,
+          top: -150,
           left: -100,
           child: Container(
-            width: 300,
-            height: 300,
+            width: 400,
+            height: 400,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: const Color(0xffb188ef).withOpacity(0.15),
+              color: const Color(0xffb188ef).withOpacity(0.08),
             ),
             child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 80, sigmaY: 80),
+              filter: ImageFilter.blur(sigmaX: 120, sigmaY: 120),
               child: Container(),
             ),
           ),
@@ -33,17 +33,17 @@ class DynamicBackground extends StatelessWidget {
         
         // هاله آبی/صورتی در پایین راست
         Positioned(
-          bottom: 100,
-          right: -50,
+          bottom: 50,
+          right: -100,
           child: Container(
-            width: 250,
-            height: 250,
+            width: 350,
+            height: 350,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Colors.purple.withOpacity(0.1),
+              color: Colors.purple.withOpacity(0.05),
             ),
             child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 70, sigmaY: 70),
+              filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
               child: Container(),
             ),
           ),
