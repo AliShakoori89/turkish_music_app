@@ -6,11 +6,11 @@ class SongPage extends StatelessWidget {
 
   static String routeName = "/musicPage";
 
-  List customIcon = [
+  final List customIcon = [
     Icons.playlist_play_outlined,
     Icons.download,
   ];
-  List title = [
+  final List title = [
     "Playlist",
     "Downloads",
   ];
