@@ -19,7 +19,8 @@ class PortraitPlaySongPage extends StatefulWidget {
     required this.songID, required this.controller, required this.songFilePath,
     required this.saveSongModel, required this.minute, required this.second,
     required this.songImagePath, required this.albumAllSongsList,
-    required this.albumID, required this.categoryID, required this.translation});
+    required this.albumID, required this.categoryID, required this.translation,
+    required this.pageName});
 
   final String songName;
   final String singerName;
@@ -34,6 +35,7 @@ class PortraitPlaySongPage extends StatefulWidget {
   final int categoryID;
   final List<AlbumDataMusicModel> albumAllSongsList;
   final String translation;
+  final String pageName;
 
   @override
   State<PortraitPlaySongPage> createState() => _PortraitPlaySongPageState();
@@ -156,6 +158,7 @@ class _PortraitPlaySongPageState extends State<PortraitPlaySongPage> {
                 songName: widget.songName,
                 songID: widget.songID,
                 translation: widget.translation,
+                pageName: widget.pageName,
               )
             ],
           )

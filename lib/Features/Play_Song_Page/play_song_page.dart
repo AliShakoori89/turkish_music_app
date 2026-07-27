@@ -193,6 +193,7 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
                               albumID: albumID,
                               categoryID: categoryID,
                               translation: state.songModel.translation ?? "This song has no translation",
+                              pageName: pageName,
                             )
                                 : LandscapePlaySongPage(
                                 controller: _controller,

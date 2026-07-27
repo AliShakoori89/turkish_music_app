@@ -70,6 +70,12 @@ class SongDataModel {
         : [];
     albumId = json['albumId'];
     album = json['album'] != null ? new SongDataAlbumModel.fromJson(json['album']) : null;
+    
+    // Fallback for singerName
+    if (singerName == null || singerName == "null" || singerName!.isEmpty) {
+      singerName = album?.singer?.name;
+    }
+
     translation = json['translation'];
   }
 

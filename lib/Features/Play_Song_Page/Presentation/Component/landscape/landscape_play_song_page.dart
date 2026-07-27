@@ -170,6 +170,7 @@ class LandscapePlaySongPage extends StatelessWidget {
                             songName: songName,
                             songID: songID,
                             translation: translation,
+                            pageName: pageName,
                           ),
                         ),
                       ),

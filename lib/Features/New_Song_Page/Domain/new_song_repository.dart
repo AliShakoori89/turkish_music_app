@@ -76,7 +76,8 @@ class NewSongRepository {
         final newSongModel = NewSongModel.fromJson(data);
 
         // تمام آهنگ‌ها به ترتیب معکوس
-        final allSongs = newSongModel.data?.reversed.toList() ?? [];
+        final allSongs = (newSongModel.data?.reversed.toList() ?? []).take(60)
+            .toList();
 
         return allSongs;
       } else {

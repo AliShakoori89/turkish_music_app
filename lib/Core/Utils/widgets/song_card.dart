@@ -47,20 +47,20 @@ class SongCard extends StatelessWidget {
               children: [
                 // Image with Glow
                 Container(
-                  height: 40,
-                  width: 40,
+                  height: 55,
+                  width: 55,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(12),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xffb188ef).withValues(alpha: 0.15),
-                        blurRadius: 8,
+                        color: const Color(0xffb188ef).withOpacity(0.15),
+                        blurRadius: 10,
                         spreadRadius: 1,
                       ),
                     ],
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(12),
                     child: CachedNetworkImage(
                       imageUrl: imgPath,
                       fit: BoxFit.cover,
@@ -68,17 +68,17 @@ class SongCard extends StatelessWidget {
                         color: Colors.white10,
                         child: const Center(
                           child: SizedBox(
-                            width: 15,
-                            height: 15,
+                            width: 20,
+                            height: 20,
                             child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xffb188ef)),
                           ),
                         ),
                       ),
-                      errorWidget: (context, url, error) => const Icon(Icons.music_note, color: Colors.white24, size: 18),
+                      errorWidget: (context, url, error) => const Icon(Icons.music_note, color: Colors.white24, size: 24),
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 15),
                 // Text Information
                 Expanded(
                   child: Column(
@@ -91,28 +91,29 @@ class SongCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13,
+                          fontSize: 15,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
+                      const SizedBox(height: 2),
                       Text(
                         singerName,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.5),
-                          fontSize: 10,
+                          color: Colors.white.withOpacity(0.6),
+                          fontSize: 12,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 5),
+                const SizedBox(width: 10),
                 // Play Icon
                 Icon(
                   Icons.play_circle_fill_rounded,
-                  color: const Color(0xffb188ef).withValues(alpha: 0.7),
-                  size: 22,
+                  color: const Color(0xffb188ef).withOpacity(0.8),
+                  size: 28,
                 ),
               ],
             ),

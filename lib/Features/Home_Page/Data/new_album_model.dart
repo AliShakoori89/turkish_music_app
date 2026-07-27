@@ -157,6 +157,12 @@ class NewAlbumMusicsModel {
     }
     albumId = json['albumId'];
     album = json['album'] != null ? new NewAlbumAlbumModel.fromJson(json['album']) : null;
+    
+    // Fallback for singerName
+    if (singerName == null || singerName == "null" || singerName!.isEmpty) {
+      singerName = album?.singer?.name;
+    }
+
     creationDate = json['creationDate'];
     translation = json['translation'];
   }

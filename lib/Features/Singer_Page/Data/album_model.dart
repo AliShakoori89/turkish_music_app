@@ -186,7 +186,7 @@ class AlbumDataMusicModel {
       fileSource: model.fileSource,
       minute: model.minute,
       second: model.second,
-      singerName: model.singerName,
+      singerName: model.singerName ?? model.album?.singer?.name ?? "",
       albumId: model.albumId,
       translation: model.translation
     );
@@ -200,7 +200,7 @@ class AlbumDataMusicModel {
       fileSource: model.fileSource,
       minute: model.minute,
       second: model.second,
-      singerName: model.singerName,
+      singerName: model.singerName ?? model.album?.singer?.name ?? "",
       albumId: model.albumId,
       translation: model.translation
     );
@@ -214,7 +214,7 @@ class AlbumDataMusicModel {
       fileSource: model.fileSource,
       minute: model.minute,
       second: model.second,
-      singerName: model.singerName,
+      singerName: model.singerName ?? model.album?.singer?.name ?? "",
       albumId: model.albumId,
       translation: model.translation
     );

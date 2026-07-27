@@ -19,10 +19,11 @@ class ContainerAllSongsList extends StatefulWidget {
   final String singerName;
   final int songID;
   final String translation;
+  final String pageName;
 
 
   ContainerAllSongsList({super.key, required this.categoryAllSongs, required this.songName,
-    required this.singerName, required this.songID, required this.translation});
+    required this.singerName, required this.songID, required this.translation, required this.pageName});
 
   @override
   State<ContainerAllSongsList> createState() => _ContainerAllSongsListState();
@@ -83,7 +84,7 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList> with Sing
                         fileSource: widget.categoryAllSongs[index].fileSource,
                         minute: widget.categoryAllSongs[index].minute,
                         second: widget.categoryAllSongs[index].second,
-                        singerName: widget.singerName,
+                        singerName: widget.categoryAllSongs[index].singerName,
                         album: null,
                         albumId: widget.categoryAllSongs[index].albumId,
                         categories: null,
@@ -127,13 +128,7 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList> with Sing
                               flex: 5,
                               child: Row(
                                 children: [
-                                  widget.categoryAllSongs.length != 1
-                                      ? widget.categoryAllSongs.first.name == widget.categoryAllSongs[1].name &&
-                                      widget.categoryAllSongs.first.singerName == widget.categoryAllSongs.last.singerName
-                                      ? Container(
-                                    height: 50,
-                                  )
-                                      : Expanded(
+                                  Expanded(
                                     flex: 1,
                                     child: Container(
                                       height: 50,
@@ -141,7 +136,7 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList> with Sing
                                       margin: const EdgeInsets.only(right: 5),
                                       child: CachedNetworkImage(
                                           fit: BoxFit.fill,
-                                          imageUrl: widget.categoryAllSongs[index].imageSource!,
+                                          imageUrl: widget.categoryAllSongs[index].imageSource ?? "",
                                           imageBuilder: (context, imageProvider) =>
                                               Container(
                                                 decoration: BoxDecoration(
@@ -155,54 +150,10 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList> with Sing
                                           placeholder: (context, url) =>
                                               PlayingPageAlbumSongListShimmer(),
                                           errorWidget: (context, url, error) => NoImage()),
-                                      decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(15),
-                                          image: DecorationImage(
-                                              image: NetworkImage(
-                                                  widget.categoryAllSongs[index]
-                                                      .imageSource!),
-                                              fit: BoxFit.cover)),
                                     ),
-                                  )
-                                      : Expanded(
-                                    flex: 1,
-                                    child: Container(
-                                      height: 50,
-                                      width: 40,
-                                      margin: const EdgeInsets.only(right: 5),
-                                      child: CachedNetworkImage(
-                                          fit: BoxFit.fill,
-                                          imageUrl: widget.categoryAllSongs[index].imageSource!,
-                                          imageBuilder: (context, imageProvider) =>
-                                              Container(
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                  BorderRadius.circular(15),
-                                                  image: DecorationImage(
-                                                      image: imageProvider,
-                                                      fit: BoxFit.fill),
-                                                ),
-                                              ),
-                                          placeholder: (context, url) =>
-                                              PlayingPageAlbumSongListShimmer(),
-                                          errorWidget: (context, url, error) => NoImage()),
-                                      decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(15),
-                                          image: DecorationImage(
-                                              image: NetworkImage(
-                                                  widget.categoryAllSongs[index]
-                                                      .imageSource!),
-                                              fit: BoxFit.cover)),
-                                    ),
-                                  ) ,
+                                  ),
                                   const SizedBox(width: 5,),
-                                  widget.categoryAllSongs.length > 2 ?
-                                  widget.categoryAllSongs.isNotEmpty &&
-                                      widget.categoryAllSongs.first.name != widget.categoryAllSongs[1].name &&
-                                      widget.categoryAllSongs.first.name != widget.categoryAllSongs[2].name &&
-                                      widget.categoryAllSongs.first.singerName != widget.categoryAllSongs[2].singerName &&
-                                      widget.categoryAllSongs.first.singerName != widget.categoryAllSongs.last.singerName
-                                      ? Expanded(
+                                  Expanded(
                                     flex: 4,
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -215,49 +166,15 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList> with Sing
                                           style: const TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold
-                                          ),),
-                                        Text(widget.categoryAllSongs[index].singerName!,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
-                                              fontSize: 12,
-                                              color: Colors.white54
-                                          ),)
-                                      ],
-                                    ),
-                                  )
-                                      : Expanded(
-                                    flex: 4,
-                                    child: Text(
-                                      widget.categoryAllSongs[index].name!,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.bold
-                                      ),),
-                                  )
-                                      : Expanded(
-                                    flex: 4,
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          widget.categoryAllSongs[index].name!,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.bold
-                                          ),),
-                                        Text(widget.categoryAllSongs[index].singerName!,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
-                                              fontSize: 12,
-                                              color: Colors.white54
-                                          ),)
+                                          ),
+                                        ),
+                                        if (widget.pageName != "SingerPage")
+                                          Text(
+                                            widget.categoryAllSongs[index].singerName ?? "",
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(fontSize: 12, color: Colors.white54),
+                                          )
                                       ],
                                     ),
                                   )
