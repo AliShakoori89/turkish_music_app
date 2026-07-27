@@ -2,6 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sleek_circular_slider/sleek_circular_slider.dart';
+import '../Bloc/play_button_state_bloc/bloc.dart';
+import '../Bloc/play_button_state_bloc/state.dart';
 import 'playing_page_image_shimmer.dart';
 import '../../../../Core/Utils/widgets/no_image.dart';
 import '../Bloc/song_control_bloc/audio_control_bloc.dart';
@@ -20,7 +22,6 @@ class Progressbar extends StatefulWidget {
 class _ProgressbarState extends State<Progressbar> with SingleTickerProviderStateMixin {
 
   late AnimationController _controller;
-  late Animation<double> _animation;
 
   @override
   void initState() {
@@ -32,14 +33,22 @@ class _ProgressbarState extends State<Progressbar> with SingleTickerProviderStat
       duration: Duration(seconds: 20), // Set the duration of the animation
     );
 
-    // Create a Tween for the rotation angle
-    _animation = Tween<double>(
-      begin: 0, // Start rotation angle
-      end: 2 * 3.141, // End rotation angle (2 * pi for a full circle)
-    ).animate(_controller);
-
     // Repeat the animation indefinitely
-    _controller.repeat();
+    if (context.read<PlayButtonStateBloc>().state.playButtonState) {
+      _controller.repeat();
+    }
+  }
+
+  void _handleRotation(bool isPlaying) {
+    if (isPlaying) {
+      if (!_controller.isAnimating) {
+        _controller.repeat();
+      }
+    } else {
+      if (_controller.isAnimating) {
+        _controller.stop();
+      }
+    }
   }
 
   @override
@@ -74,30 +83,30 @@ class _ProgressbarState extends State<Progressbar> with SingleTickerProviderStat
                       onChange: (val) {
                         BlocProvider.of<AudioControlBloc>(context).seekTo(Duration(seconds: val.toInt()));
                       },
-                      innerWidget: (double value) => Align(child: Padding(
-                          padding: const EdgeInsets.all(15),
-                          child: AnimatedBuilder(
-                              animation: _animation,
-                              builder: (context, child) {
-                                return Transform.rotate(
-                                  angle: _animation.value,
-                                  child: CachedNetworkImage(
-                                    imageUrl: widget.songImage,
-                                    imageBuilder: (context, imageProvider) => Container(
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        image: DecorationImage(
-                                            image: imageProvider,
-                                            fit: BoxFit.contain),
-                                      ),
-                                    ),
-                                    placeholder: (context, url) => PlayingPageImageShimmer(),
-                                    errorWidget: (context, url, error) => NoImage(),
-                                  ),
-                                );
-                              }
-                          )
-                      )),
+      innerWidget: (double value) => Align(
+        child: Padding(
+          padding: const EdgeInsets.all(15),
+          child: BlocListener<PlayButtonStateBloc, PlayButtonState>(
+            listener: (context, state) {
+              _handleRotation(state.playButtonState);
+            },
+            child: RotationTransition(
+              turns: _controller,
+              child: CachedNetworkImage(
+                imageUrl: widget.songImage,
+                imageBuilder: (context, imageProvider) => Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    image: DecorationImage(image: imageProvider, fit: BoxFit.contain),
+                  ),
+                ),
+                placeholder: (context, url) => PlayingPageImageShimmer(),
+                errorWidget: (context, url, error) => NoImage(),
+              ),
+            ),
+          ),
+        ),
+      ),
                     ),
                   ),
                   Align(
