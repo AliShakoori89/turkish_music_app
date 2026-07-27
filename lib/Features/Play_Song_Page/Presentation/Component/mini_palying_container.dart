@@ -141,13 +141,13 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer> with Single
                               ),
                               child: FractionallySizedBox(
                                 alignment: Alignment.centerLeft,
-                                widthFactor: 0.4, // این باید به استریم موزیک وصل شود
+                                widthFactor: 1, // این باید به استریم موزیک وصل شود
                                 child: Container(
                                   decoration: const BoxDecoration(
-                                    color: Color(0xffb188ef),
+                                    color: Color(0xff05020a),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Color(0xffb188ef),
+                                        color: Color(0xff0f0917),
                                         blurRadius: 4,
                                         spreadRadius: 1,
                                       )
