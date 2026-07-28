@@ -41,9 +41,9 @@ class _SingerContainerState extends State<SingerContainer> {
 
       Orientation orientation = MediaQuery.of(context).orientation;
 
-      if(state.status.isLoading){
+      if(state.status.isLoading && artistList.isEmpty){
         return SingerShimmerContainer();
-      }else if(state.status.isSuccess){
+      }else if(state.status.isSuccess || (state.status.isLoading && artistList.isNotEmpty)){
         return Column(
           children: [
             const SizedBox(
@@ -95,7 +95,7 @@ class _SingerContainerState extends State<SingerContainer> {
                           Expanded(
                             flex: 3,
                             child: CachedNetworkImage(
-                              imageUrl: artistList[index].imageSource,
+                              imageUrl: artistList[index].imageSource ?? "",
                               imageBuilder: (context, imageProvider) => Container(
                                 decoration: BoxDecoration(
                                     border: Border.all(
@@ -104,7 +104,7 @@ class _SingerContainerState extends State<SingerContainer> {
                                         strokeAlign: BorderSide.strokeAlignOutside),
                                     shape: BoxShape.circle,
                                     image: DecorationImage(
-                                        image: NetworkImage(artistList[index].imageSource),
+                                        image: NetworkImage(artistList[index].imageSource ?? ""),
                                         fit: BoxFit.fitWidth
                                     )),
                               ),
@@ -118,7 +118,7 @@ class _SingerContainerState extends State<SingerContainer> {
                           Expanded(
                             flex: 1,
                             child: UnderImageSingerAndSongName(
-                                singerName: artistList[index].name,
+                                singerName: artistList[index].name ?? "Unknown",
                                 isArtist: false),
                           ),
                         ],

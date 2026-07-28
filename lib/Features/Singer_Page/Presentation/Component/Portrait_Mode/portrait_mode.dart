@@ -43,7 +43,7 @@ class PortraitMode extends StatelessWidget {
               StretchMode.blurBackground,
             ],
             title: Text(
-              artistDetail.name,
+              artistDetail.name ?? "Unknown",
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 22,
@@ -54,7 +54,7 @@ class PortraitMode extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 CachedNetworkImage(
-                  imageUrl: artistDetail.imageSource,
+                  imageUrl: artistDetail.imageSource ?? "",
                   fit: BoxFit.cover,
                 ),
                 // Modern Gradient Overlay
@@ -116,7 +116,7 @@ class PortraitMode extends StatelessWidget {
                       final album = singerAllAlbum[index];
                       return _AlbumCard(
                         album: album,
-                        artistName: artistDetail.name,
+                        artistName: artistDetail.name ?? "Unknown",
                       );
                     },
                     childCount: singerAllAlbum.length,

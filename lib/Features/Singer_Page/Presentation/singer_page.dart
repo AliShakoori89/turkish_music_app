@@ -31,7 +31,7 @@ class _SingerPageState extends State<SingerPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       var artistDetail = GoRouterState.of(context).extra! as SingerDataModel;
       BlocProvider.of<AlbumBloc>(context).add(ResetAlbumStateEvent()); // Reset state on navigation.
-      BlocProvider.of<AlbumBloc>(context).add(GetSingerAllAlbumEvent(id: artistDetail.id));
+      BlocProvider.of<AlbumBloc>(context).add(GetSingerAllAlbumEvent(id: artistDetail.id!));
     });
   }
 

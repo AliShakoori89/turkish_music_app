@@ -30,12 +30,12 @@ class LandscapeMode extends StatelessWidget {
               pinned: true,
               backgroundColor: const Color(0xff192028),
               flexibleSpace: FlexibleSpaceBar(
-                title: Text(artistDetail.name),
+                title: Text(artistDetail.name ?? "Unknown"),
                 background: Stack(
                   fit: StackFit.expand,
                   children: [
                     CachedNetworkImage(
-                      imageUrl: artistDetail.imageSource,
+                      imageUrl: artistDetail.imageSource ?? "",
                       fit: BoxFit.cover,
                     ),
                     Container(
@@ -67,7 +67,7 @@ class LandscapeMode extends StatelessWidget {
                 delegate: SliverChildBuilderDelegate(
                   (context, index) {
                     final album = albums[index];
-                    return _AlbumLandscapeItem(album: album, artistName: artistDetail.name);
+                    return _AlbumLandscapeItem(album: album, artistName: artistDetail.name ?? "Unknown");
                   },
                   childCount: albums.length,
                 ),

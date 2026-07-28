@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
@@ -23,23 +22,11 @@ class _AllSingerPageState extends State<AllSingerPage>{
   final ItemPositionsListener _itemPositionsListener = ItemPositionsListener.create();
 
   @override
-  void initState() {
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final Map<String, dynamic> data = GoRouterState.of(context).extra as Map<String, dynamic>;
-      List<String> allSingerName = data['allSingerName'] as List<String>;
-      allSingerName.sort((a, b) => a.toUpperCase().compareTo(b.toUpperCase()));
-    });
-    // TODO: implement initState
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
 
     final Map<String, dynamic> data = GoRouterState.of(context).extra as Map<String, dynamic>;
-    List<SingerDataModel> allSinger = data['allSinger'] as List<SingerDataModel>;
-
+    List<SingerDataModel> allSinger = List<SingerDataModel>.from(data['allSinger'] as List<SingerDataModel>);
+    allSinger.sort((a, b) => (a.name ?? "").toUpperCase().compareTo((b.name ?? "").toUpperCase()));
 
     return Scaffold(
       appBar: AppBar(
@@ -77,12 +64,12 @@ class _AllSingerPageState extends State<AllSingerPage>{
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 SingersImageWidget(
-                                  imgFileSource: allSinger[index].imageSource,
+                                  imgFileSource: allSinger[index].imageSource ?? "",
                                 ),
                                 SizedBox(
                                   width: 15,
                                 ),
-                                SingerNameWidget(singerName: allSinger[index].name),
+                                SingerNameWidget(singerName: allSinger[index].name ?? "Unknown"),
                               ],
                             ),
                           ),
@@ -96,7 +83,10 @@ class _AllSingerPageState extends State<AllSingerPage>{
                   ),
                 )),
           ),
-          AlphabetWidget(itemScrollController: _itemScrollController,)
+          AlphabetWidget(
+            itemScrollController: _itemScrollController,
+            allSinger: allSinger,
+          )
         ],
       ),
     );

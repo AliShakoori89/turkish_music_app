@@ -22,10 +22,13 @@ class SingerModel {
   });
 
   factory SingerModel.fromJson(Map<String, dynamic> json) => SingerModel(
-    data: List<SingerDataModel>.from(json["data"].map((x) => SingerDataModel.fromJson(x)))..sort((a, b) => a.name.compareTo(b.name)),
-    success: json["success"],
-    message: json["message"],
-    lastPage: json["lastPage"],
+    data: json["data"] == null 
+        ? [] 
+        : List<SingerDataModel>.from(json["data"].map((x) => SingerDataModel.fromJson(x)))
+          ..sort((a, b) => (a.name ?? "").compareTo(b.name ?? "")),
+    success: json["success"] ?? false,
+    message: json["message"] ?? "",
+    lastPage: json["lastPage"] ?? 0,
   );
 
   Map<String, dynamic> toJson() => {
@@ -37,16 +40,16 @@ class SingerModel {
 }
 
 class SingerDataModel {
-  int id;
-  String name;
-  String imageSource;
-  bool isBest;
+  int? id;
+  String? name;
+  String? imageSource;
+  bool? isBest;
 
   SingerDataModel({
-    required this.id,
-    required this.name,
-    required this.imageSource,
-    required this.isBest,
+    this.id,
+    this.name,
+    this.imageSource,
+    this.isBest,
   });
 
   factory SingerDataModel.fromJson(Map<String, dynamic> json) => SingerDataModel(
