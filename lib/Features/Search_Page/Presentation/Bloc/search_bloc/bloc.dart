@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:turkish_music_app/Features/Search_Page/Presentation/Bloc/search_bloc/state.dart';
+import 'package:ritim/Features/Search_Page/Presentation/Bloc/search_bloc/state.dart';
 import '../../../../Play_Song_Page/Data/get_all_musics_model.dart';
 import '../../../Domain/search_repository.dart';
 import 'event.dart';

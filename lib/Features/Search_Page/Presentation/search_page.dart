@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:turkish_music_app/Core/Utils/widgets/dynamic_background.dart';
+import 'package:ritim/Core/Utils/widgets/dynamic_background.dart';
 import '../../Song_Page/Presentation/Bloc/song_bloc/bloc.dart';
 import '../../Song_Page/Presentation/Bloc/song_bloc/event.dart';
 import '../../Singer_Page/Presentation/Bloc/album_bloc/bloc.dart';

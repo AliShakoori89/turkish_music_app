@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:turkish_music_app/Features/Song_Page/Presentation/Bloc/song_bloc/state.dart';
-import 'package:turkish_music_app/Features/Song_Page/Domain/song_repository.dart';
+import 'package:ritim/Features/Song_Page/Presentation/Bloc/song_bloc/state.dart';
 import '../../../../Play_Song_Page/Data/song_model.dart';
 import '../../../../Singer_Page/Data/album_model.dart';
+import '../../../Domain/song_repository.dart';
 import 'event.dart';
 
 class SongBloc extends Bloc<SongEvent, SongState> {

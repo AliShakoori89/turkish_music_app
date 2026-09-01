@@ -3,7 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:turkish_music_app/Core/Utils/widgets/dynamic_background.dart';
+import 'package:ritim/Core/Utils/widgets/dynamic_background.dart';
 import '../../../Core/Utils/widgets/custom_indicator.dart';
 import '../../../Core/Utils/widgets/song_card.dart';
 import '../../Play_Song_Page/Data/song_model.dart';
@@ -134,7 +134,7 @@ class _CategorySongPageState extends State<CategorySongPage> {
                                     'songID': songDataModel.id!,
                                     'singerName': songDataModel.singerName,
                                     'songImage': songDataModel.imageSource,
-                                    'albumID': songDataModel.albumId!,
+                                    'albumID': songDataModel.albumId ?? 0,
                                     'pageName': "CategorySongPage",
                                     'albumSongList': state.category.musics!
                                         .map((categoryMusic) => AlbumDataMusicModel.fromCategoryMusicModel(categoryMusic))
@@ -161,7 +161,7 @@ class _CategorySongPageState extends State<CategorySongPage> {
                                     child: SongCard(
                                       songName: song.name!,
                                       imgPath: song.imageSource!,
-                                      singerName: song.singerName!,
+                                      singerName: song.singerName ?? '',
                                     ),
                                   ),
                                 ],

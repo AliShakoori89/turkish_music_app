@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:turkish_music_app/Features/Play_Song_Page/Presentation/Bloc/play_button_state_bloc/state.dart';
-import 'package:turkish_music_app/Features/Play_Song_Page/Domain/play_button_state_repository.dart';
+import 'package:ritim/Features/Play_Song_Page/Presentation/Bloc/play_button_state_bloc/state.dart';
+import 'package:ritim/Features/Play_Song_Page/Domain/play_button_state_repository.dart';
 import 'event.dart';
 
 class PlayButtonStateBloc extends Bloc<PlayButtonEvent, PlayButtonState> {

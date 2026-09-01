@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_pixels/image_pixels.dart';
-import 'package:turkish_music_app/Features/Play_Song_Page/Domain/mini_playing_container_repository.dart';
+import 'package:ritim/Features/Play_Song_Page/Domain/mini_playing_container_repository.dart';
 import '../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import '../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
 import '../Recently_Played_List_Page/Presentation/Bloc/recently_play_song_bloc/bloc.dart';
@@ -166,7 +166,7 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
                                 left: MediaQuery.of(context).size.width * 0.05),
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
-                                  colors: [Colors.black, Colors.white, Colors.black, Colors.black],
+                                  colors: [Colors.black, Colors.grey, Colors.black, Colors.black],
                                   begin: Alignment.topCenter,
                                   end: Alignment.bottomCenter
                               ),

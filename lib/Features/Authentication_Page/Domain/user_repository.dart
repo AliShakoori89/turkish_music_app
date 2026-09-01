@@ -4,8 +4,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:turkish_music_app/Features/Authentication_Page/Data/register_model.dart';
-import 'package:turkish_music_app/Features/Authentication_Page/Data/user_exist_model.dart';
+import 'package:ritim/Features/Authentication_Page/Data/register_model.dart';
+import 'package:ritim/Features/Authentication_Page/Data/user_exist_model.dart';
 import '../../../Core/Const/base_url.dart';
 import '../Data/user_model.dart';
 

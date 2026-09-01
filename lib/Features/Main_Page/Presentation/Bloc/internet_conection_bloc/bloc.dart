@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:turkish_music_app/Features/Main_Page/Presentation/Bloc/internet_conection_bloc/state.dart';
-import 'package:turkish_music_app/Features/Main_Page/Domain/internet_repository.dart';
+import 'package:ritim/Features/Main_Page/Presentation/Bloc/internet_conection_bloc/state.dart';
+import 'package:ritim/Features/Main_Page/Domain/internet_repository.dart';
 import 'event.dart';
 
 class InternetConnectionBloc extends Bloc<InternetConnectionEvent, InternetConnectionState> {

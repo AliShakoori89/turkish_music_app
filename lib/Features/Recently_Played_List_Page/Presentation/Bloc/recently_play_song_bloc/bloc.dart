@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:turkish_music_app/Features/Recently_Played_List_Page/Presentation/Bloc/recently_play_song_bloc/state.dart';
-import 'package:turkish_music_app/Features/Recently_Played_List_Page/Domain/recently_play_song_repository.dart';
+import 'package:ritim/Features/Recently_Played_List_Page/Presentation/Bloc/recently_play_song_bloc/state.dart';
+import 'package:ritim/Features/Recently_Played_List_Page/Domain/recently_play_song_repository.dart';
 import '../../../../Singer_Page/Data/album_model.dart';
 import 'event.dart';
 

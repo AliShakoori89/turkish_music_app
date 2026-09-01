@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:turkish_music_app/Features/Home_Page/Data/new_album_model.dart';
+import 'package:ritim/Features/Home_Page/Data/new_album_model.dart';
 
 enum NewAlbumStatus { initial, success, error, loading }
 

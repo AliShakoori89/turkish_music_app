@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:turkish_music_app/Features/Download_Page/Presentation/Bloc/download_bloc/state.dart';
-import 'package:turkish_music_app/Features/Download_Page/Domain/download_repository.dart';
+import 'package:ritim/Features/Download_Page/Presentation/Bloc/download_bloc/state.dart';
+import 'package:ritim/Features/Download_Page/Domain/download_repository.dart';
 import 'event.dart';
 
 class DownloadBloc extends Bloc<DownloadEvent, DownloadState> {

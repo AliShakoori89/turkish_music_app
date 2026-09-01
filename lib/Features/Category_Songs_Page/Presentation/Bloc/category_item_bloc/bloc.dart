@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:turkish_music_app/Features/Category_Songs_Page/Presentation/Bloc/category_item_bloc/state.dart';
+import 'package:ritim/Features/Category_Songs_Page/Presentation/Bloc/category_item_bloc/state.dart';
 import '../../../Domain/category_item_repository.dart';
 import '../../../Data/category_model.dart';
 import 'event.dart';

@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:turkish_music_app/Core/Const/base_url.dart';
+import 'package:ritim/Core/Const/base_url.dart';
 import '../../Play_Song_Page/Data/song_model.dart';
 import '../../Singer_Page/Data/album_model.dart';
 import 'package:dio/dio.dart';

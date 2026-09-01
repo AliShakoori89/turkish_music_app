@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:turkish_music_app/Features/New_Song_Page/Presentation/Bloc/new_song_bloc/state.dart';
-import 'package:turkish_music_app/Features/New_Song_Page/Domain/new_song_repository.dart';
+import 'package:ritim/Features/New_Song_Page/Presentation/Bloc/new_song_bloc/state.dart';
+import 'package:ritim/Features/New_Song_Page/Domain/new_song_repository.dart';
 import '../../../Data/new-song_model.dart';
 import 'event.dart';
 

@@ -35,7 +35,7 @@ class AppHeader extends StatelessWidget {
                 ),
               ),
               const Text(
-                "Turkish Music",
+                "Ritim",
                 style: TextStyle(
                   color: Colors.white,
                   fontFamily: "Dancing Script",

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:restart_app/restart_app.dart';
-import 'package:turkish_music_app/Core/Utils/widgets/header.dart';
+import 'package:ritim/Core/Utils/widgets/header.dart';
 
 class ErrorInternetConnectionPage extends StatefulWidget {
   const ErrorInternetConnectionPage({super.key});

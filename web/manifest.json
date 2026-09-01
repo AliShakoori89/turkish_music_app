@@ -1,6 +1,6 @@
 {
-    "name": "turkish_music_app",
-    "short_name": "turkish_music_app",
+    "name": "Ritim",
+    "short_name": "Ritim",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

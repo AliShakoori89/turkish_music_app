@@ -3,7 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:turkish_music_app/Core/Utils/widgets/dynamic_background.dart';
+import 'package:ritim/Core/Utils/widgets/dynamic_background.dart';
 import '../../../Core/Utils/widgets/song_card.dart';
 import '../../Play_Song_Page/Data/song_model.dart';
 import '../../Play_Song_Page/play_song_page.dart';

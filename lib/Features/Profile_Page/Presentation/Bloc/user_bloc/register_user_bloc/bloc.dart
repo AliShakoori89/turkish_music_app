@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:turkish_music_app/Features/Profile_Page/Presentation/Bloc/user_bloc/register_user_bloc/state.dart';
+import 'package:ritim/Features/Profile_Page/Presentation/Bloc/user_bloc/register_user_bloc/state.dart';
 import '../../../../../Authentication_Page/Domain/user_repository.dart';
 import 'event.dart';
 

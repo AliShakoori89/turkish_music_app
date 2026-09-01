@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:turkish_music_app/Features/Home_Page/Data/new_album_model.dart';
-import 'package:turkish_music_app/Features/Home_Page/Domain/new_album_repository.dart';
-import 'package:turkish_music_app/Features/Home_Page/Presentation/Bloc/New_Album_Bloc/state.dart';
+import 'package:ritim/Features/Home_Page/Data/new_album_model.dart';
+import 'package:ritim/Features/Home_Page/Domain/new_album_repository.dart';
+import 'package:ritim/Features/Home_Page/Presentation/Bloc/New_Album_Bloc/state.dart';
 import 'event.dart';
 
 class NewAlbumBloc extends Bloc<NewAlbumEvent, NewAlbumState> {

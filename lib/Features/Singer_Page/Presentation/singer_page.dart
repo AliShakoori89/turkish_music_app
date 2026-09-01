@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:turkish_music_app/Core/Utils/widgets/dynamic_background.dart';
-import 'package:turkish_music_app/Features/Singer_Page/Presentation/Component/Landscape_Mode/landscape_mode.dart';
-import 'package:turkish_music_app/Features/Singer_Page/Presentation/Component/Portrait_Mode/portrait_mode.dart';
+import 'package:ritim/Core/Utils/widgets/dynamic_background.dart';
+import 'package:ritim/Features/Singer_Page/Presentation/Component/Landscape_Mode/landscape_mode.dart';
+import 'package:ritim/Features/Singer_Page/Presentation/Component/Portrait_Mode/portrait_mode.dart';
 import '../../../Core/Utils/widgets/custom_indicator.dart';
 import '../Data/singer_model.dart';
 import 'Bloc/album_bloc/bloc.dart';

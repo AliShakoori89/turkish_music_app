@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shaky_animated_listview/widgets/animated_listview.dart';
-import 'package:turkish_music_app/Features/Home_Page/Presentation/Component/Singer_Container/singer_shimmer_container.dart';
+import 'package:ritim/Features/Home_Page/Presentation/Component/Singer_Container/singer_shimmer_container.dart';
 import '../../../../Singer_Page/Presentation/Component/artist_shimmer_container.dart';
 import '../../../../../Core/Utils/widgets/title.dart';
 import '../../../../../Core/Utils/widgets/under_image_singer_and_song_name.dart';

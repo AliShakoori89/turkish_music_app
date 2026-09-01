@@ -4,7 +4,7 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:turkish_music_app/Features/Recently_Played_List_Page/Domain/recently_play_song_repository.dart';
+import 'package:ritim/Features/Recently_Played_List_Page/Domain/recently_play_song_repository.dart';
 import '../../../../../Core/Utils/helpers/audio_handler.dart';
 import '../../../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import '../../../../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';

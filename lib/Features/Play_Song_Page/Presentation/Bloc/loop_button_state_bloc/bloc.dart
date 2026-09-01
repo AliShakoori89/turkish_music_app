@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:turkish_music_app/Features/Play_Song_Page/Presentation/Bloc/loop_button_state_bloc/state.dart';
+import 'package:ritim/Features/Play_Song_Page/Presentation/Bloc/loop_button_state_bloc/state.dart';
 import '../../../Domain/loop_button_state_repository.dart';
 import 'event.dart';
 

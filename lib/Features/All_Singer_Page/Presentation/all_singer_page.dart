@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
-import 'package:turkish_music_app/Features/All_Singer_Page/Presentation/Component/alphabet_widget.dart';
-import 'package:turkish_music_app/Features/All_Singer_Page/Presentation/Component/custom_divider.dart';
-import 'package:turkish_music_app/Features/All_Singer_Page/Presentation/Component/singer_name_widget.dart';
+import 'package:ritim/Features/All_Singer_Page/Presentation/Component/alphabet_widget.dart';
+import 'package:ritim/Features/All_Singer_Page/Presentation/Component/custom_divider.dart';
+import 'package:ritim/Features/All_Singer_Page/Presentation/Component/singer_name_widget.dart';
 import '../../Singer_Page/Data/singer_model.dart';
 import '../../Singer_Page/Presentation/singer_page.dart';
 import 'Component/singers_image_widget.dart';

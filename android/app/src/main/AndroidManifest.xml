@@ -19,7 +19,7 @@
 
     <application
         android:name="${applicationName}"
-        android:label="Turkish Music"
+        android:label="Ritim"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true"
         android:requestLegacyExternalStorage="true"

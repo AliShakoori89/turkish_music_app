@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:turkish_music_app/Features/Home_Page/Data/new_album_model.dart';
+import 'package:ritim/Features/Home_Page/Data/new_album_model.dart';
 import '../../../Core/Const/base_url.dart';
 
 class NewAlbumRepository {
