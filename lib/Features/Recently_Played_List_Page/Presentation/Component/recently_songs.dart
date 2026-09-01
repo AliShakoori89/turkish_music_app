@@ -37,8 +37,8 @@ class RecentlySongs extends StatelessWidget {
                       IconButton(
                         onPressed: () => BottomDialog(
                           songImage: state.allRecentlySongs[index].imageSource!,
-                          singerName: state.allRecentlySongs[index].name!,
-                          songName: state.allRecentlySongs[index].singerName!,
+                          songName: state.allRecentlySongs[index].name!,
+                          singerName: state.allRecentlySongs[index].singerName ?? "",
                           orientation: orientation,
                         ).showBottomDialog(context),
                         icon: const Icon(Icons.more_vert, color: Colors.white54, size: 20),

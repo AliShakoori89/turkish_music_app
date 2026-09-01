@@ -60,121 +60,109 @@ class _ProgressbarState extends State<Progressbar> with SingleTickerProviderStat
 
   @override
   Widget build(BuildContext context) {
-
     Orientation orientation = MediaQuery.of(context).orientation;
 
-    return StreamBuilder(
-        stream: BlocProvider.of<AudioControlBloc>(context).positionStream,
-        builder: ((context, snapshot) {
-          if (snapshot.hasData) {
-            final currentDurationSecond = (snapshot.data?.inSeconds ?? 0);
-            final currentDurationMinute = (snapshot.data?.inMinutes ?? 0).toString().padLeft(2 , "0");
-            return Stack(
-                children: [
-                  SizedBox(
-                    width: double.infinity,
-                    height: 450,
-                    child: SleekCircularSlider(
+    return Column(
+      children: [
+        Expanded(
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              SizedBox(
+                width: double.infinity,
+                height: 450,
+                child: StreamBuilder<Duration>(
+                  stream: BlocProvider.of<AudioControlBloc>(context).positionStream,
+                  builder: (context, snapshot) {
+                    final currentSeconds = snapshot.data?.inSeconds.toDouble() ?? 0;
+                    final totalSeconds = double.tryParse(widget.minute)! * 60 + double.tryParse(widget.second)!;
+                    
+                    return SleekCircularSlider(
                       appearance: CircularSliderAppearance(
-                          customWidths: CustomSliderWidths(progressBarWidth: 10)),
+                        customWidths: CustomSliderWidths(progressBarWidth: 10),
+                      ),
                       min: 0,
-                      max: double.parse(widget.minute) * 60 + double.parse(widget.second),
-                      initialValue: (snapshot.data?.inSeconds)?.toDouble() ?? 0,
+                      max: totalSeconds > 0 ? totalSeconds : 1,
+                      initialValue: currentSeconds.clamp(0, totalSeconds > 0 ? totalSeconds : 1),
                       onChange: (val) {
                         BlocProvider.of<AudioControlBloc>(context).seekTo(Duration(seconds: val.toInt()));
                       },
-      innerWidget: (double value) => Align(
-        child: Padding(
-          padding: const EdgeInsets.all(15),
-          child: BlocListener<PlayButtonStateBloc, PlayButtonState>(
-            listener: (context, state) {
-              _handleRotation(state.playButtonState);
-            },
-            child: RotationTransition(
-              turns: _controller,
-              child: CachedNetworkImage(
-                imageUrl: widget.songImage,
-                imageBuilder: (context, imageProvider) => Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    image: DecorationImage(image: imageProvider, fit: BoxFit.contain),
+                      innerWidget: (_) => const SizedBox.shrink(),
+                    );
+                  },
+                ),
+              ),
+              // بخش تصویر چرخشی با RepaintBoundary برای جلوگیری از لگ
+              RepaintBoundary(
+                child: Padding(
+                  padding: const EdgeInsets.all(45),
+                  child: BlocListener<PlayButtonStateBloc, PlayButtonState>(
+                    listener: (context, state) {
+                      _handleRotation(state.playButtonState);
+                    },
+                    child: RotationTransition(
+                      turns: _controller,
+                      child: CachedNetworkImage(
+                        imageUrl: widget.songImage,
+                        imageBuilder: (context, imageProvider) => Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.5),
+                                blurRadius: 20,
+                                spreadRadius: 5,
+                              )
+                            ],
+                            image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                          ),
+                        ),
+                        placeholder: (context, url) => PlayingPageImageShimmer(),
+                        errorWidget: (context, url, error) => NoImage(),
+                      ),
+                    ),
                   ),
                 ),
-                placeholder: (context, url) => PlayingPageImageShimmer(),
-                errorWidget: (context, url, error) => NoImage(),
               ),
-            ),
+            ],
           ),
         ),
-      ),
+        // بخش نمایش زمان
+        Container(
+          height: 30,
+          margin: const EdgeInsets.symmetric(horizontal: 10),
+          child: StreamBuilder<Duration>(
+            stream: BlocProvider.of<AudioControlBloc>(context).positionStream,
+            builder: (context, snapshot) {
+              final duration = snapshot.data ?? Duration.zero;
+              final currentMin = duration.inMinutes.toString().padLeft(2, "0");
+              final currentSec = (duration.inSeconds % 60).toString().padLeft(2, "0");
+
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "$currentMin:$currentSec",
+                    style: TextStyle(
+                      fontSize: orientation == Orientation.portrait
+                          ? MediaQuery.of(context).size.height / 60
+                          : MediaQuery.of(context).size.height / 50,
                     ),
                   ),
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    // top: 300,
-                    child: Container(
-                      width: double.infinity,
-                      height: 30,
-                      margin: EdgeInsets.only(
-                        left: 10,
-                        right: 10
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Row(
-                            children: [
-                              Text(currentDurationMinute,
-                                style: TextStyle(
-                                    fontSize: orientation == Orientation.portrait
-                                        ? MediaQuery.of(context).size.height / 60
-                                        : MediaQuery.of(context).size.height / 50
-                                ),),
-                              Text(":",
-                                  style: TextStyle(
-                                      fontSize: orientation == Orientation.portrait
-                                          ? MediaQuery.of(context).size.height / 60
-                                          : MediaQuery.of(context).size.height / 50
-                                  )),
-                              Text((currentDurationSecond % 60).toString().padLeft(2 , "0"),
-                                  style: TextStyle(
-                                      fontSize: orientation == Orientation.portrait
-                                          ? MediaQuery.of(context).size.height / 60
-                                          : MediaQuery.of(context).size.height / 50
-                                  )),
-                            ],
-                          ),
-                          Row(
-                            children: [
-                              Text("${widget.minute}".padLeft(2 , "0"),
-                                  style: TextStyle(
-                                      fontSize: orientation == Orientation.portrait
-                                          ? MediaQuery.of(context).size.height / 60
-                                          : MediaQuery.of(context).size.height / 50
-                                  )),
-                              Text(":",
-                                  style: TextStyle(
-                                      fontSize: orientation == Orientation.portrait
-                                          ? MediaQuery.of(context).size.height / 60
-                                          : MediaQuery.of(context).size.height / 50
-                                  )),
-                              Text("${widget.second}".padLeft(2 , "0"),
-                                  style: TextStyle(
-                                      fontSize: orientation == Orientation.portrait
-                                          ? MediaQuery.of(context).size.height / 60
-                                          : MediaQuery.of(context).size.height / 50
-                                  )),
-                            ],
-                          )
-                        ],
-                      ),
+                  Text(
+                    "${widget.minute.padLeft(2, '0')}:${widget.second.padLeft(2, '0')}",
+                    style: TextStyle(
+                      fontSize: orientation == Orientation.portrait
+                          ? MediaQuery.of(context).size.height / 60
+                          : MediaQuery.of(context).size.height / 50,
                     ),
                   ),
-                ]);
-          } else {
-            return Container();
-          }
-        }));
+                ],
+              );
+            },
+          ),
+        ),
+      ],
+    );
   }
 }

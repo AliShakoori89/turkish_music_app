@@ -149,9 +149,9 @@ class PlaySongPageState extends State<PlaySongPage> with WidgetsBindingObserver 
                         translation: state.songModel.translation
                     );
 
-                    BlocProvider.of<RecentlyPlaySongBloc>(context).add(
-                        SavePlayedSongIDToRecentlyPlayedEvent(
-                            recentlyPlayedSongIdModel: recentlyPlayedSongIdModel));
+                    // BlocProvider.of<RecentlyPlaySongBloc>(context).add(
+                    //     SavePlayedSongIDToRecentlyPlayedEvent(
+                    //         recentlyPlayedSongIdModel: recentlyPlayedSongIdModel));
 
                     return ImagePixels(
                         imageProvider: NetworkImage(state.songModel.imageSource ?? ""),

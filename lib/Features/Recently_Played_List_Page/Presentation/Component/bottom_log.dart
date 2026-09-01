@@ -41,7 +41,7 @@ class BottomDialog {
                     SingerNameTrackNameImage(
                       songName: songName,
                       singerName: singerName,
-                      imagePath: "assets/images/tarkan.png",
+                      imagePath: songImage,
                       align: MainAxisAlignment.center,
                     ),
                     const SizedBox(height: 20,),

@@ -1,9 +1,18 @@
+import 'dart:async';
+
 import '../../../data/data_base/data_base.dart';
 import '../../Play_Song_Page/Data/save_song_model.dart';
 import '../../Singer_Page/Data/album_model.dart';
 
 class RecentlyPlaySongRepository {
+  static final RecentlyPlaySongRepository _instance = RecentlyPlaySongRepository._internal();
+  factory RecentlyPlaySongRepository() => _instance;
+  RecentlyPlaySongRepository._internal();
+
   final DatabaseHelper helper = DatabaseHelper.instance;
+
+  final StreamController<void> _updateController = StreamController<void>.broadcast();
+  Stream<void> get updateStream => _updateController.stream;
 
   Future<List<AlbumDataMusicModel>> getAllSongsRepo() async {
     var recentlyPlayedSong = await helper.getAllRecentlyPlayedSong();
@@ -28,6 +37,11 @@ class RecentlyPlaySongRepository {
   Future<void> saveRecentlyPlayedSong(SaveSongModel song) async {
     if (song.singerName != null && song.audioFilePath != null) {
       await helper.saveRecentlyPlayedSong(song);
+      _updateController.add(null);
     }
+  }
+
+  void dispose() {
+    _updateController.close();
   }
 }

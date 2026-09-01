@@ -176,77 +176,15 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
       if(currentIndex! < _currentAlbum!.length-1){
         final nextSong = _currentAlbum![currentIndex+1];
         _currentSelectedSong = _mapAlbumDataMusicModelToSongDataModel(nextSong);
-
-        SaveSongModel saveSongModel = SaveSongModel(
-            id: _currentSelectedSong!.id,
-            singerName: _currentSelectedSong!.singerName,
-            audioFileAlbumId: _currentSelectedSong!.albumId,
-            audioFileMin: _currentSelectedSong!.minute,
-            audioFilePath: _currentSelectedSong!.fileSource,
-            audioFileSec: _currentSelectedSong!.second,
-            imageFilePath: _currentSelectedSong!.imageSource,
-            songName: _currentSelectedSong!.name,
-            translation: _currentSelectedSong!.translation
-        );
-
-        MiniPlayerModel song = MiniPlayerModel(
-            songID: _currentSelectedSong!.id,
-            songName: _currentSelectedSong!.name,
-            songsSingerName: _currentSelectedSong!.singerName,
-            songImagePath: _currentSelectedSong!.imageSource,
-            songFilePath: _currentSelectedSong!.fileSource,
-            minute: _currentSelectedSong!.minute,
-            second: _currentSelectedSong!.second,
-            categoryID: 0,
-            albumID: _currentSelectedSong!.albumId,
-            songList: _currentAlbum,
-            translation: _currentSelectedSong!.translation
-        );
-
-        MiniPlayerRepo().saveToMiniPlayer(song);
-
-        await recentlyPlaySongRepository.saveRecentlyPlayedSong(saveSongModel);
-        await _playCurrentSong(emit);
-        await saveCurrentSongData(_currentSelectedSong!);
-        await readCurrentSongData();
       }else{
         currentIndex = 0;
         final nextSong = _currentAlbum![currentIndex];
         _currentSelectedSong = _mapAlbumDataMusicModelToSongDataModel(nextSong);
-        SaveSongModel saveSongModel = SaveSongModel(
-            id: _currentSelectedSong!.id,
-            singerName: _currentSelectedSong!.singerName,
-            audioFileAlbumId: _currentSelectedSong!.albumId,
-            audioFileMin: _currentSelectedSong!.minute,
-            audioFilePath: _currentSelectedSong!.fileSource,
-            audioFileSec: _currentSelectedSong!.second,
-            imageFilePath: _currentSelectedSong!.imageSource,
-            songName: _currentSelectedSong!.name,
-            translation: _currentSelectedSong!.translation
-        );
-
-        MiniPlayerModel song = MiniPlayerModel(
-            songID: _currentSelectedSong!.id,
-            songName: _currentSelectedSong!.name,
-            songsSingerName: _currentSelectedSong!.singerName,
-            songImagePath: _currentSelectedSong!.imageSource,
-            songFilePath: _currentSelectedSong!.fileSource,
-            minute: _currentSelectedSong!.minute,
-            second: _currentSelectedSong!.second,
-            categoryID: 0,
-            albumID: _currentSelectedSong!.albumId,
-            songList: _currentAlbum,
-            translation: _currentSelectedSong!.translation
-        );
-
-        MiniPlayerRepo().saveToMiniPlayer(song);
-
-        await recentlyPlaySongRepository.saveRecentlyPlayedSong(saveSongModel);
-        await _playCurrentSong(emit);
-        await saveCurrentSongData(_currentSelectedSong!);
-        await readCurrentSongData();
       }
-      // }
+
+      await _playCurrentSong(emit);
+      await saveCurrentSongData(_currentSelectedSong!);
+      await readCurrentSongData();
     }
   }
 
@@ -256,78 +194,15 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
       if(currentIndex! > 0){
         final nextSong = _currentAlbum![currentIndex-1];
         _currentSelectedSong = _mapAlbumDataMusicModelToSongDataModel(nextSong);
-        SaveSongModel saveSongModel = SaveSongModel(
-            id: _currentSelectedSong!.id,
-            singerName: _currentSelectedSong!.singerName,
-            audioFileAlbumId: _currentSelectedSong!.albumId,
-            audioFileMin: _currentSelectedSong!.minute,
-            audioFilePath: _currentSelectedSong!.fileSource,
-            audioFileSec: _currentSelectedSong!.second,
-            imageFilePath: _currentSelectedSong!.imageSource,
-            songName: _currentSelectedSong!.name,
-            translation: _currentSelectedSong!.translation
-        );
-
-        MiniPlayerModel song = MiniPlayerModel(
-            songID: _currentSelectedSong!.id,
-            songName: _currentSelectedSong!.name,
-            songsSingerName: _currentSelectedSong!.singerName,
-            songImagePath: _currentSelectedSong!.imageSource,
-            songFilePath: _currentSelectedSong!.fileSource,
-            minute: _currentSelectedSong!.minute,
-            second: _currentSelectedSong!.second,
-            categoryID: 0,
-            albumID: _currentSelectedSong!.albumId,
-            songList: _currentAlbum,
-            translation: _currentSelectedSong!.translation
-        );
-
-        MiniPlayerRepo().saveToMiniPlayer(song);
-
-        await recentlyPlaySongRepository.saveRecentlyPlayedSong(saveSongModel);
-        await _playCurrentSong(emit);
-        await saveCurrentSongData(_currentSelectedSong!);
-        await readCurrentSongData();
-
       }else{
-
         currentIndex = _currentAlbum!.length-1;
         final nextSong = _currentAlbum![currentIndex];
         _currentSelectedSong = _mapAlbumDataMusicModelToSongDataModel(nextSong);
-        SaveSongModel saveSongModel = SaveSongModel(
-            id: _currentSelectedSong!.id,
-            singerName: _currentSelectedSong!.singerName,
-            audioFileAlbumId: _currentSelectedSong!.albumId,
-            audioFileMin: _currentSelectedSong!.minute,
-            audioFilePath: _currentSelectedSong!.fileSource,
-            audioFileSec: _currentSelectedSong!.second,
-            imageFilePath: _currentSelectedSong!.imageSource,
-            songName: _currentSelectedSong!.name,
-            translation: _currentSelectedSong!.translation
-        );
-
-        MiniPlayerModel song = MiniPlayerModel(
-            songID: _currentSelectedSong!.id,
-            songName: _currentSelectedSong!.name,
-            songsSingerName: _currentSelectedSong!.singerName,
-            songImagePath: _currentSelectedSong!.imageSource,
-            songFilePath: _currentSelectedSong!.fileSource,
-            minute: _currentSelectedSong!.minute,
-            second: _currentSelectedSong!.second,
-            categoryID: 0,
-            albumID: _currentSelectedSong!.albumId,
-            songList: _currentAlbum,
-            translation: _currentSelectedSong!.translation
-        );
-
-        MiniPlayerRepo().saveToMiniPlayer(song);
-
-        await recentlyPlaySongRepository.saveRecentlyPlayedSong(saveSongModel);
-        await _playCurrentSong(emit);
-        await saveCurrentSongData(_currentSelectedSong!);
-        await readCurrentSongData();
-
       }
+
+      await _playCurrentSong(emit);
+      await saveCurrentSongData(_currentSelectedSong!);
+      await readCurrentSongData();
     }
   }
 
@@ -345,6 +220,23 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
         audioFileSec: _currentSelectedSong!.second,
         imageFilePath: _currentSelectedSong!.imageSource,
         songName: _currentSelectedSong!.name,
+        translation: _currentSelectedSong!.translation,
+      ),
+    );
+
+    // بروزرسانی مینی پلیر
+    MiniPlayerRepo().saveToMiniPlayer(
+      MiniPlayerModel(
+        songID: _currentSelectedSong!.id,
+        songName: _currentSelectedSong!.name,
+        songsSingerName: _currentSelectedSong!.singerName,
+        songImagePath: _currentSelectedSong!.imageSource,
+        songFilePath: _currentSelectedSong!.fileSource,
+        minute: _currentSelectedSong!.minute,
+        second: _currentSelectedSong!.second,
+        categoryID: 0,
+        albumID: _currentSelectedSong!.albumId,
+        songList: _currentAlbum,
         translation: _currentSelectedSong!.translation,
       ),
     );
