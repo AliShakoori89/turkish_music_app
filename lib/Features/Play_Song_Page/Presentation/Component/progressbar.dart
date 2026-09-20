@@ -92,7 +92,7 @@ class _ProgressbarState extends State<Progressbar> with SingleTickerProviderStat
                   },
                 ),
               ),
-              // بخش تصویر چرخشی با RepaintBoundary برای جلوگیری از لگ
+              // بخش تصویر چرخشی فوق‌العاده بهینه بدون ری‌بیلد کردن عکس
               RepaintBoundary(
                 child: Padding(
                   padding: const EdgeInsets.all(45),
@@ -100,8 +100,9 @@ class _ProgressbarState extends State<Progressbar> with SingleTickerProviderStat
                     listener: (context, state) {
                       _handleRotation(state.playButtonState);
                     },
-                    child: RotationTransition(
-                      turns: _controller,
+                    // استفاده از AnimatedBuilder و پارامتر child برای جلوگیری از ری‌بیلد ویجت عکس
+                    child: AnimatedBuilder(
+                      animation: _controller,
                       child: CachedNetworkImage(
                         imageUrl: widget.songImage,
                         imageBuilder: (context, imageProvider) => Container(
@@ -120,6 +121,12 @@ class _ProgressbarState extends State<Progressbar> with SingleTickerProviderStat
                         placeholder: (context, url) => PlayingPageImageShimmer(),
                         errorWidget: (context, url, error) => NoImage(),
                       ),
+                      builder: (context, cachedImageChild) {
+                        return Transform.rotate(
+                          angle: _controller.value * 2.0 * 3.141592653589793, // تبدیل مقدار انیمیشن به رادیان
+                          child: cachedImageChild, // عکسی که در بالا ساخته شده اینجا فقط می‌چرخد و دوباره رندر نمی‌شود
+                        );
+                      },
                     ),
                   ),
                 ),

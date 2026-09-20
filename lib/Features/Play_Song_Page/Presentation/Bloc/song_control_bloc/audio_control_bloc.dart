@@ -158,7 +158,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
   Future<void> saveCurrentSongData(SongDataModel songDataModel) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setInt('songID', songDataModel.id!);
-    await prefs.setInt('albumID', songDataModel.albumId!);
+    await prefs.setInt('albumID', songDataModel.albumId ?? 0);
   }
 
   FutureOr<List> readCurrentSongData() async{

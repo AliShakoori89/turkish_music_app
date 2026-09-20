@@ -69,7 +69,7 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer> with Single
         'songID': songDataModel.id!,
         'singerName': songDataModel.singerName,
         'songImage': songDataModel.imageSource!,
-        'albumID': songDataModel.albumId!,
+        'albumID': songDataModel.albumId ?? 0,
         'pageName': 'miniPlayingContainer',
         'albumSongList': currentSong.song!.songList,
         'songDataModel': songDataModel,
